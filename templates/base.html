@@ -171,7 +171,23 @@
           </form>
         </div>
 
-        <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="bg-green-600 text-white rounded-xl px-6 md:px-8 py-3 md:py-4 font-bold hover:bg-green-700 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight shadow-md">
+        <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block bg-green-600 text-white rounded-xl px-6 md:px-8 py-3 md:py-4 font-bold hover:bg-green-700 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight shadow-md">
+          {% trans "Join WhatsApp" %}
+        </a>
+
+        <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-gray-900 hover:bg-gray-100" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 px-6 pb-6">
+      <div class="flex flex-col gap-1 pt-4 font-['Plus_Jakarta_Sans'] font-bold">
+        <a class="py-3 text-gray-700 hover:text-gray-900" href="#opportunities">{% trans "Opportunities" %}</a>
+        <a class="py-3 text-gray-700 hover:text-gray-900" href="#why-aen">{% trans "Why AEN" %}</a>
+        <a class="py-3 text-gray-700 hover:text-gray-900" href="#community">{% trans "Community" %}</a>
+        <a class="py-3 text-gray-700 hover:text-gray-900" href="#join">{% trans "Join" %}</a>
+        <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="mt-3 bg-green-600 text-white rounded-xl px-6 py-3 text-center hover:bg-green-700 transition-colors">
           {% trans "Join WhatsApp" %}
         </a>
       </div>
@@ -202,7 +218,7 @@
           <span class="font-semibold text-gray-700">AEN</span>
         </div>
         <p class="text-gray-600 font-['Inter'] leading-relaxed text-sm max-w-md">
-          © {% now "Y" %} {% trans "Akademik Exchange Network. Connecting youth with meaningful opportunities." %}
+          © {% now "Y" %} {% trans "Academic Exchange Network. Connecting youth with meaningful opportunities." %}
         </p>
       </div>
 
@@ -219,5 +235,24 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if (!toggle || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.querySelector('span').textContent = open ? 'close' : 'menu';
+      }
+      toggle.addEventListener('click', function () {
+        setOpen(menu.classList.contains('hidden'));
+      });
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+    })();
+  </script>
 </body>
 </html>

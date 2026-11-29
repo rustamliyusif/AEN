@@ -95,7 +95,7 @@ msgstr "WhatsApp-a Qoşul"
 
 #: .\templates\base.html:202
 msgid ""
-"Akademik Exchange Network. Connecting youth with meaningful opportunities."
+"Academic Exchange Network. Connecting youth with meaningful opportunities."
 msgstr "Akademik Mübadilə Şəbəkəsi. Gəncləri mənalı fürsətlərlə birləşdirir."
 
 #: .\templates\base.html:208

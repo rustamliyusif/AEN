@@ -30,13 +30,9 @@ Go to your service's **Variables** tab and add the following keys.
 - `ALLOWED_HOSTS`: `your-app-name.up.railway.app` *(Replace with your actual Railway public domain)*
 - `CSRF_TRUSTED_ORIGINS`: `https://your-app-name.up.railway.app` *(Must match your public domain)*
 
-**Feedback System Email Variables (Optional):**
-- `EMAIL_HOST`: `smtp.gmail.com`
-- `EMAIL_PORT`: `587`
-- `EMAIL_USE_TLS`: `True`
-- `EMAIL_HOST_USER`: `your_email@gmail.com`
-- `EMAIL_HOST_PASSWORD`: `your_gmail_app_password`
-- `DEFAULT_FROM_EMAIL`: `your_email@gmail.com`
+**Feedback Email Variables (Resend):**
+- `RESEND_API_KEY`: `your_resend_api_key`
+- `DEFAULT_FROM_EMAIL`: `AEN <noreply@aenetwork.tech>` *(must be a domain verified in Resend)*
 - `FEEDBACK_RECEIVER_EMAIL`: `academicexchangenetwork@gmail.com`
 
 **WhatsApp Variables:**
@@ -52,22 +48,13 @@ Go to your service's **Variables** tab and add the following keys.
 2. Under **Networking**, click **Generate Domain** (or add your custom domain).
 3. *Make sure the generated domain matches what you put in `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.*
 
-## 6. Run Migrations and Collect Static Files
-Once the deployment finishes building, you need to set up your database tables and static assets.
+## 6. Migrations, Static Files and Admin
+`migrate` and `collectstatic` run automatically on every deploy (see `Procfile`).
 
-1. In Railway, open your service.
-2. Click the **>_ Terminal** tab.
-3. Run the following commands:
-   ```bash
-   # Create tables in your mounted volume database
-   python manage.py migrate
-
-   # Bundle CSS/JS for WhiteNoise to serve
-   python manage.py collectstatic --noinput
-
-   # Create an admin superuser automatically (using the environment variables you set)
-   python manage.py create_admin
-   ```
+To create the admin user once, open the service's **>_ Terminal** tab and run:
+```bash
+python manage.py create_admin
+```
 
 ## 7. Verification
 - Open your Railway public domain URL.
