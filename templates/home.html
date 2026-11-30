@@ -22,8 +22,8 @@
     </div>
 
     <div class="hero-brain relative min-h-[440px] bg-sand-pale sm:min-h-[480px] lg:min-h-0">
-      <div class="reveal-late absolute bottom-6 left-5 right-5 max-w-sm rounded-3xl bg-white p-6 shadow-[0_18px_40px_-18px_rgba(36,54,52,0.35)] sm:bottom-10 sm:left-10 lg:bottom-16 lg:left-auto lg:right-[max(2rem,calc((100vw-78rem)/2+2rem))]">
-        <p class="font-display text-base font-semibold text-pine">{% trans "What gets posted" %}</p>
+      <div class="reveal-late absolute bottom-6 left-5 right-5 max-w-sm rounded-3xl bg-surface p-6 dark:ring-1 dark:ring-white/10 shadow-[0_18px_40px_-18px_rgba(36,54,52,0.35)] sm:bottom-10 sm:left-10 lg:bottom-16 lg:left-auto lg:right-[max(2rem,calc((100vw-78rem)/2+2rem))]">
+        <p class="font-display text-base font-semibold text-brand">{% trans "What gets posted" %}</p>
         <p class="mt-3 border-t border-sand-light pt-3 text-[0.95rem] leading-relaxed text-ink">
           {% trans "Open calls you can apply to: scholarships, exchanges, trainings, hackathons and youth programs." %}
         </p>
@@ -40,7 +40,7 @@
         </p>
       </div>
 
-      <ul class="border-t-2 border-pine">
+      <ul class="border-t-2 border-brand">
         <li class="grid gap-2 border-b border-sand-light py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
           <h3 class="text-xl font-semibold leading-snug">{% trans "Scholarships" %}</h3>
           <p class="text-muted">{% trans "Fully and partially funded study programs abroad, and the calls to apply for them." %}</p>
@@ -74,28 +74,28 @@
 
       <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-teal dark:text-sand">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           </span>
           <h3 class="mt-5 text-lg font-semibold">{% trans "Picked with care" %}</h3>
           <p class="mt-2 text-muted">{% trans "We share calls that are open, relevant and come from a clear source." %}</p>
         </div>
         <div>
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-teal dark:text-sand">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
           </span>
           <h3 class="mt-5 text-lg font-semibold">{% trans "No spam" %}</h3>
           <p class="mt-2 text-muted">{% trans "No ads and no off-topic posts. Only opportunities." %}</p>
         </div>
         <div>
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-teal dark:text-sand">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></svg>
           </span>
           <h3 class="mt-5 text-lg font-semibold">{% trans "Local and abroad" %}</h3>
           <p class="mt-2 text-muted">{% trans "Programs in Azerbaijan and abroad, in one feed." %}</p>
         </div>
         <div>
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-teal dark:text-sand">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M14.5 15c2.6-.4 4.9.9 5.6 3.6"/></svg>
           </span>
           <h3 class="mt-5 text-lg font-semibold">{% trans "Free" %}</h3>
@@ -106,7 +106,7 @@
   </section>
 
   <section id="join" class="mx-auto max-w-page px-5 py-20 md:px-8 md:py-28">
-    <div class="relative overflow-hidden rounded-[2rem] bg-pine px-7 py-14 text-white sm:px-12 md:px-16 md:py-20">
+    <div class="relative overflow-hidden rounded-[2rem] bg-pine px-7 dark:ring-1 dark:ring-white/10 py-14 text-white sm:px-12 md:px-16 md:py-20">
       <img src="{% static 'images/logo-light.png' %}" alt="" aria-hidden="true" class="pointer-events-none absolute -right-16 top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.12] md:block" />
       <div class="relative max-w-xl">
         <h2 class="text-3xl font-bold leading-tight text-white md:text-[2.75rem]">{% trans "Don’t miss the next deadline" %}</h2>
@@ -124,7 +124,7 @@
     </div>
   </section>
 
-  <section id="feedback" class="border-t border-pine/10">
+  <section id="feedback" class="border-t border-line/10">
     <div class="mx-auto grid max-w-page gap-10 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <div>
         <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">{% trans "Write to us" %}</h2>

@@ -1,14 +1,21 @@
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 module.exports = {
+  darkMode: 'class',
   content: ['../templates/**/*.html', '../core/**/*.py'],
   theme: {
     extend: {
       colors: {
-        pine: { DEFAULT: '#2F4542', deep: '#243634' },
+        page: v('page'),
+        surface: v('surface'),
+        mist: v('mist'),
+        ink: v('ink'),
+        muted: v('muted'),
+        line: v('line'),
+        brand: v('brand'),
+        pine: { DEFAULT: '#2F4542', deep: v('pine-deep') },
         teal: '#48625F',
-        sand: { DEFAULT: '#B29D7E', light: '#E8DFD0', pale: '#F5F1EA' },
-        mist: '#EEF3F1',
-        ink: '#1C2826',
-        muted: '#55625F',
+        sand: { DEFAULT: '#B29D7E', light: v('sand-light'), pale: v('sand-pale') },
       },
       fontFamily: {
         display: ['Unbounded', 'system-ui', 'sans-serif'],

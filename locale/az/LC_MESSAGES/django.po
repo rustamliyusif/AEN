@@ -206,3 +206,6 @@ msgid ""
 msgstr ""
 "Xaricdə gənclər mübadilələri və qısamüddətli təlimlər. Çox vaxt yol və qalma"
 " xərcləri qarşılanır."
+
+msgid "Dark mode"
+msgstr "Qaranlıq rejim"

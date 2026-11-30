@@ -36,12 +36,38 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --c-page: 255 255 255;
+    --c-surface: 255 255 255;
+    --c-mist: 238 243 241;
+    --c-ink: 28 40 38;
+    --c-muted: 85 98 95;
+    --c-line: 47 69 66;
+    --c-brand: 47 69 66;
+    --c-pine-deep: 36 54 52;
+    --c-sand-light: 232 223 208;
+    --c-sand-pale: 245 241 234;
+    color-scheme: light;
+  }
+  .dark {
+    --c-page: 21 31 29;
+    --c-surface: 30 43 40;
+    --c-mist: 26 38 35;
+    --c-ink: 232 238 236;
+    --c-muted: 163 176 173;
+    --c-line: 210 224 220;
+    --c-brand: 232 223 208;
+    --c-pine-deep: 16 24 22;
+    --c-sand-light: 60 75 71;
+    --c-sand-pale: 27 39 36;
+    color-scheme: dark;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-white font-body text-ink antialiased;
+    @apply bg-page font-body text-ink antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
   }
@@ -71,7 +97,7 @@
     @apply btn bg-sand text-pine-deep hover:bg-sand-light;
   }
   .btn-pine {
-    @apply btn bg-pine text-white hover:bg-teal;
+    @apply btn bg-pine text-white hover:bg-teal dark:bg-teal dark:hover:bg-pine;
   }
   .btn-ghost {
     @apply btn border border-white/40 text-white hover:bg-white/10;
@@ -82,7 +108,7 @@
   }
 
   .field {
-    @apply block w-full rounded-2xl border border-pine/15 bg-white px-5 py-3.5 text-ink placeholder:text-muted/70 focus:border-teal focus:ring-2 focus:ring-teal/20;
+    @apply block w-full rounded-2xl border border-line/15 bg-surface px-5 py-3.5 text-ink placeholder:text-muted/70 focus:border-teal focus:ring-2 focus:ring-teal/20;
   }
   .feedback-form p { @apply mb-3; }
 

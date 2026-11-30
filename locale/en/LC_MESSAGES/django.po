@@ -209,3 +209,6 @@ msgid ""
 msgstr ""
 "Youth exchanges and short trainings abroad, often with travel and "
 "accommodation covered."
+
+msgid "Dark mode"
+msgstr "Dark mode"
