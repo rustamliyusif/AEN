@@ -39,9 +39,9 @@ def home(request):
                 send_feedback_email(feedback)
             except Exception:
                 logger.exception("Failed to send feedback email for feedback %s", feedback.pk)
-            messages.success(request, _('Your message has been sent successfully!'))
+            messages.success(request, _('Message sent. Thank you for writing to us.'))
             return redirect('core:home')
-        messages.error(request, _('There was an error with your submission. Please check the form.'))
+        messages.error(request, _('Message not sent. Write your message and try again.'))
     else:
         form = FeedbackForm()
 

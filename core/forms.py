@@ -11,21 +11,21 @@ class FeedbackForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'field',
-                'placeholder': _('Your Name (Optional)'),
-                'aria-label': _('Your Name (Optional)'),
+                'placeholder': _('Name (optional)'),
+                'aria-label': _('Name (optional)'),
                 'autocomplete': 'name',
             }),
             'email': forms.EmailInput(attrs={
                 'class': 'field',
-                'placeholder': _('Your Email (Optional)'),
-                'aria-label': _('Your Email (Optional)'),
+                'placeholder': _('Email (to get a reply)'),
+                'aria-label': _('Email (to get a reply)'),
                 'autocomplete': 'email',
             }),
             'message': forms.Textarea(attrs={
                 'class': 'field min-h-[160px] resize-y',
                 'rows': 6,
-                'placeholder': _('Your Message *'),
-                'aria-label': _('Your Message *'),
+                'placeholder': _('Your message'),
+                'aria-label': _('Your message'),
                 'required': 'required',
             }),
         }

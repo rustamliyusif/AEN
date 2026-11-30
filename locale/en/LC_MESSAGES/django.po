@@ -1,332 +1,211 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-20 01:58+0400\n"
-"PO-Revision-Date: 2026-04-20 01:00+0400\n"
+"Project-Id-Version: AEN\n"
 "Language: en\n"
-"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\aen\settings.py:114
-msgid "English"
-msgstr ""
-
-#: .\aen\settings.py:115
-msgid "Azerbaijani"
-msgstr ""
-
-#: .\core\forms.py:12
-msgid "Your Name (Optional)"
-msgstr ""
-
-#: .\core\forms.py:16
-msgid "Your Email (Optional)"
-msgstr ""
-
-#: .\core\forms.py:20
-msgid "Your Message *"
-msgstr ""
-
-#: .\core\models.py:5
-msgid "Name"
-msgstr ""
-
-#: .\core\models.py:6
-msgid "Email"
-msgstr ""
-
-#: .\core\models.py:7
-msgid "Message"
-msgstr ""
-
-#: .\core\models.py:11
-msgid "Feedback"
-msgstr "Feedback"
-
-#: .\core\models.py:12
-msgid "Feedbacks"
-msgstr "Feedbacks"
-
-#: .\core\models.py:16
-msgid "Anonymous"
-msgstr ""
-
-#: .\core\models.py:16
-msgid "No email"
-msgstr ""
-
-#: .\core\views.py:11
-msgid "Your message has been sent successfully!"
-msgstr ""
-
-#: .\core\views.py:14
-msgid "There was an error with your submission. Please check the form."
-msgstr ""
-
-#: .\templates\base.html:7
-msgid "AEN - Find Global Opportunities in One Place"
-msgstr "AEN - Find Global Opportunities in One Place"
-
-#: .\templates\base.html:141
-msgid "Opportunities"
-msgstr "Opportunities"
-
-#: .\templates\base.html:144
-msgid "Why AEN"
-msgstr "Why AEN"
-
-#: .\templates\base.html:147
-msgid "Community"
-msgstr "Community"
-
-#: .\templates\base.html:150
-msgid "Join"
-msgstr "Join"
-
-#: .\templates\base.html:175
-msgid "Join WhatsApp"
-msgstr "Join WhatsApp"
-
-#: .\templates\base.html:202
 msgid ""
-"Academic Exchange Network. Connecting youth with meaningful opportunities."
+"AEN finds scholarships, exchange programs, hackathons and volunteering calls"
+" and shares them in one WhatsApp channel, so you don’t have to check dozens "
+"of sites."
 msgstr ""
-"Academic Exchange Network. Connecting youth with meaningful opportunities."
+"AEN finds scholarships, exchange programs, hackathons and volunteering calls"
+" and shares them in one WhatsApp channel, so you don’t have to check dozens "
+"of sites."
 
-#: .\templates\base.html:208
-msgid "Privacy Policy"
-msgstr "Privacy Policy"
+msgid ""
+"AEN finds scholarships, exchange programs, hackathons and volunteering calls"
+" and shares them in one WhatsApp channel."
+msgstr ""
+"AEN finds scholarships, exchange programs, hackathons and volunteering calls"
+" and shares them in one WhatsApp channel."
 
-#: .\templates\base.html:211
-msgid "Terms"
-msgstr "Terms"
+msgid "AEN: scholarships, exchanges and opportunities for young people"
+msgstr "AEN: scholarships, exchanges and opportunities for young people"
 
-#: .\templates\base.html:214
+msgid "Anonymous"
+msgstr "Anonymous"
+
+msgid "Azerbaijani"
+msgstr "Azerbaijani"
+
 msgid "Contact"
 msgstr "Contact"
 
-#: .\templates\home.html:13
-msgid "Find Global Opportunities"
-msgstr "Find Global Opportunities"
+msgid "Don’t miss the next deadline"
+msgstr "Don’t miss the next deadline"
 
-#: .\templates\home.html:14
-msgid "in One Place"
-msgstr "in One Place"
+msgid "Email"
+msgstr "Email"
 
-#: .\templates\home.html:18
+msgid "Email (to get a reply)"
+msgstr "Email (to get a reply)"
+
+msgid "English"
+msgstr "English"
+
+msgid "Erasmus+ and trainings"
+msgstr "Erasmus+ and trainings"
+
+msgid "Feedback"
+msgstr "Feedback"
+
+msgid "Feedbacks"
+msgstr "Feedbacks"
+
 msgid ""
-"Scholarships, hackathons, volunteering programs, trainings, and more — "
-"curated for ambitious youth who want access to meaningful opportunities."
+"Follow the AEN channel on WhatsApp and see new opportunities as soon as "
+"they’re posted."
 msgstr ""
-"Scholarships, hackathons, volunteering programs, trainings, and more — "
-"curated for ambitious youth who want access to meaningful opportunities."
+"Follow the AEN channel on WhatsApp and see new opportunities as soon as "
+"they’re posted."
 
-#: .\templates\home.html:26
-msgid "Join WhatsApp Community"
-msgstr "Join WhatsApp Community"
-
-#: .\templates\home.html:34
-msgid "See What We Share"
-msgstr "See What We Share"
-
-#: .\templates\home.html:52 .\templates\home.html:188
-msgid "Curated Opportunities"
-msgstr "Curated Opportunities"
-
-#: .\templates\home.html:53
-msgid "Shared regularly with our community"
-msgstr "Shared regularly with our community"
-
-#: .\templates\home.html:57
 msgid ""
-"Scholarships, exchanges, trainings, hackathons, and youth programs selected "
-"for real value."
+"Found an opportunity we should share, or have a question? Send us a message."
 msgstr ""
-"Scholarships, exchanges, trainings, hackathons, and youth programs selected "
-"for real value."
+"Found an opportunity we should share, or have a question? Send us a message."
 
-#: .\templates\home.html:68
-msgid "What You’ll Find in AEN"
-msgstr "What You’ll Find in AEN"
+msgid "Four types of opportunities, chosen for students and young people."
+msgstr "Four types of opportunities, chosen for students and young people."
 
-#: .\templates\home.html:70
+msgid "Free"
+msgstr "Free"
+
 msgid ""
-"AEN shares curated opportunities and programs that help young people grow "
-"academically, professionally, and internationally."
+"Fully and partially funded study programs abroad, and the calls to apply for"
+" them."
 msgstr ""
-"AEN shares curated opportunities and programs that help young people grow "
-"academically, professionally, and internationally."
+"Fully and partially funded study programs abroad, and the calls to apply for"
+" them."
 
-#: .\templates\home.html:80
-msgid "SCHOLARSHIP"
-msgstr "SCHOLARSHIP"
+msgid "Hackathons and competitions"
+msgstr "Hackathons and competitions"
 
-#: .\templates\home.html:84
-msgid "International Scholarship Opportunities"
-msgstr "International Scholarship Opportunities"
+msgid "Join"
+msgstr "Join"
 
-#: .\templates\home.html:87
+msgid "Join WhatsApp"
+msgstr "Join WhatsApp"
+
+msgid "Join the WhatsApp channel"
+msgstr "Join the WhatsApp channel"
+
+msgid "Joining costs nothing, and you can leave anytime."
+msgstr "Joining costs nothing, and you can leave anytime."
+
+msgid "Local and abroad"
+msgstr "Local and abroad"
+
 msgid ""
-"Discover curated scholarship calls, academic programs, and funding "
-"opportunities for students seeking international growth."
+"Local and international volunteering that adds real experience to your CV."
 msgstr ""
-"Discover curated scholarship calls, academic programs, and funding "
-"opportunities for students seeking international growth."
+"Local and international volunteering that adds real experience to your CV."
 
-#: .\templates\home.html:91 .\templates\home.html:112
-#: .\templates\home.html:133 .\templates\home.html:154
-msgid "Learn More"
-msgstr "Learn More"
+msgid "Menu"
+msgstr "Menu"
 
-#: .\templates\home.html:101
-msgid "HACKATHON"
-msgstr "HACKATHON"
+msgid "Message"
+msgstr "Message"
 
-#: .\templates\home.html:105
-msgid "Student Hackathons & Competitions"
-msgstr "Student Hackathons & Competitions"
+msgid "Message not sent. Write your message and try again."
+msgstr "Message not sent. Write your message and try again."
 
-#: .\templates\home.html:108
+msgid "Message sent. Thank you for writing to us."
+msgstr "Message sent. Thank you for writing to us."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Name (optional)"
+msgstr "Name (optional)"
+
+msgid "No ads and no off-topic posts. Only opportunities."
+msgstr "No ads and no off-topic posts. Only opportunities."
+
+msgid "No email"
+msgstr "No email"
+
+msgid "No spam"
+msgstr "No spam"
+
 msgid ""
-"Explore curated tech competitions, innovation challenges, and startup-"
-"focused events shared with the AEN community."
+"Open calls you can apply to: scholarships, exchanges, trainings, hackathons "
+"and youth programs."
 msgstr ""
-"Explore curated tech competitions, innovation challenges, and startup-"
-"focused events shared with the AEN community."
+"Open calls you can apply to: scholarships, exchanges, trainings, hackathons "
+"and youth programs."
 
-#: .\templates\home.html:122
-msgid "VOLUNTEERING"
-msgstr "VOLUNTEERING"
+msgid "Opens in WhatsApp"
+msgstr "Opens in WhatsApp"
 
-#: .\templates\home.html:126
-msgid "Volunteering & Youth Initiatives"
-msgstr "Volunteering & Youth Initiatives"
+msgid "Opportunities"
+msgstr "Opportunities"
 
-#: .\templates\home.html:129
 msgid ""
-"Find local and international volunteering opportunities that help you build "
-"experience, impact, and community connections."
+"Opportunities are scattered across dozens of sites and pages. We go through "
+"them and share the ones worth your time."
 msgstr ""
-"Find local and international volunteering opportunities that help you build "
-"experience, impact, and community connections."
+"Opportunities are scattered across dozens of sites and pages. We go through "
+"them and share the ones worth your time."
 
-#: .\templates\home.html:144
-msgid "TRAININGS & EXCHANGES"
-msgstr "TRAININGS & EXCHANGES"
+msgid "Opportunities for young people, in one place"
+msgstr "Opportunities for young people, in one place"
 
-#: .\templates\home.html:148
-msgid "Erasmus+ and International Training Programs"
-msgstr "Erasmus+ and International Training Programs"
+msgid "Picked with care"
+msgstr "Picked with care"
 
-#: .\templates\home.html:151
-msgid ""
-"Access youth exchanges, short-term trainings, and international programs "
-"that expand your network and global exposure."
-msgstr ""
-"Access youth exchanges, short-term trainings, and international programs "
-"that expand your network and global exposure."
+msgid "Programs in Azerbaijan and abroad, in one feed."
+msgstr "Programs in Azerbaijan and abroad, in one feed."
 
-#: .\templates\home.html:176
-msgid "Designed for Focus."
-msgstr "Designed for Focus."
+msgid "Scholarships"
+msgstr "Scholarships"
 
-#: .\templates\home.html:176
-msgid "Built for Action."
-msgstr "Built for Action."
+msgid "See what we share"
+msgstr "See what we share"
 
-#: .\templates\home.html:179
-msgid ""
-"We reduce the noise and highlight meaningful opportunities so young people "
-"can focus on applying, participating, and growing."
-msgstr ""
-"We reduce the noise and highlight meaningful opportunities so young people "
-"can focus on applying, participating, and growing."
+msgid "Send message"
+msgstr "Send message"
 
-#: .\templates\home.html:190
-msgid ""
-"We focus on sharing opportunities with real academic, professional, and "
-"personal value."
-msgstr ""
-
-#: .\templates\home.html:198
-msgid "No Spam"
-msgstr "No Spam"
-
-#: .\templates\home.html:200
-msgid ""
-"No unnecessary clutter, no irrelevant posts — just useful and focused "
-"opportunity sharing."
-msgstr ""
-"No unnecessary clutter, no irrelevant posts — just useful and focused "
-"opportunity sharing."
-
-#: .\templates\home.html:208
-msgid "Local + Global Reach"
-msgstr "Local + Global Reach"
-
-#: .\templates\home.html:210
-msgid ""
-"From local initiatives to international programs, AEN connects youth with "
-"wider possibilities."
-msgstr ""
-"From local initiatives to international programs, AEN connects youth with "
-"wider possibilities."
-
-#: .\templates\home.html:218
-msgid "Community Support"
-msgstr "Community Support"
-
-#: .\templates\home.html:220
-msgid ""
-"Learn through a community that values growth, collaboration, and access to "
-"meaningful experiences."
-msgstr ""
-"Learn through a community that values growth, collaboration, and access to "
-"meaningful experiences."
-
-#: .\templates\home.html:236
-msgid "Curated updates for ambitious youth"
-msgstr "Curated updates for ambitious youth"
-
-#: .\templates\home.html:240
-msgid "Don’t Miss the Next Opportunity"
-msgstr "Don’t Miss the Next Opportunity"
-
-#: .\templates\home.html:244
-msgid ""
-"Join the AEN WhatsApp community to receive selected scholarships, trainings,"
-" hackathons, volunteering calls, and more."
-msgstr ""
-"Join the AEN WhatsApp community to receive selected scholarships, trainings,"
-" hackathons, volunteering calls, and more."
-
-#: .\templates\home.html:252
-msgid "Join WhatsApp Now"
-msgstr "Join WhatsApp Now"
-
-#: .\templates\home.html:256
-msgid "Free to join."
-msgstr "Free to join."
-
-#: .\templates\home.html:266
-msgid "Have something to share?"
-msgstr "Have something to share?"
-
-#: .\templates\home.html:267
-msgid "Leave your feedback below."
-msgstr "Leave your feedback below."
-
-#: .\templates\home.html:275
-msgid "Send Feedback"
-msgstr "Send Feedback"
-
-#: templates/base.html
 msgid "Skip to content"
 msgstr "Skip to content"
 
-#: templates/base.html
-msgid "Menu"
-msgstr "Menu"
+msgid ""
+"Tech, startup and innovation competitions where you build something with a "
+"team and gain experience."
+msgstr ""
+"Tech, startup and innovation competitions where you build something with a "
+"team and gain experience."
+
+msgid "Volunteering"
+msgstr "Volunteering"
+
+msgid "We share calls that are open, relevant and come from a clear source."
+msgstr "We share calls that are open, relevant and come from a clear source."
+
+msgid "What gets posted"
+msgstr "What gets posted"
+
+msgid "What we share"
+msgstr "What we share"
+
+msgid "Why AEN"
+msgstr "Why AEN"
+
+msgid "Why follow AEN"
+msgstr "Why follow AEN"
+
+msgid "Write to us"
+msgstr "Write to us"
+
+msgid "Your message"
+msgstr "Your message"
+
+msgid ""
+"Youth exchanges and short trainings abroad, often with travel and "
+"accommodation covered."
+msgstr ""
+"Youth exchanges and short trainings abroad, often with travel and "
+"accommodation covered."

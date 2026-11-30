@@ -6,28 +6,26 @@
     <div class="flex flex-col justify-center bg-pine px-5 py-16 text-white sm:px-10 md:py-20 lg:py-24 lg:pl-[max(2rem,calc((100vw-78rem)/2+2rem))] lg:pr-14">
       <div class="reveal max-w-xl">
         <h1 class="hero-headline text-white">
-          {% trans "Find Global Opportunities" %}
-          {% trans "in One Place" %}
+          {% trans "Opportunities for young people, in one place" %}
         </h1>
         <p class="mt-7 max-w-lg text-lg leading-relaxed text-white/80">
-          {% trans "Scholarships, hackathons, volunteering programs, trainings, and more — curated for ambitious youth who want access to meaningful opportunities." %}
+          {% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel, so you don’t have to check dozens of sites." %}
         </p>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row">
           <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary !px-7 !py-4 text-base">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19L4 19.5z"/></svg>
-            {% trans "Join WhatsApp Community" %}
+            {% trans "Join the WhatsApp channel" %}
           </a>
-          <a href="#opportunities" class="btn-ghost !px-7 !py-4 text-base">{% trans "See What We Share" %}</a>
+          <a href="#opportunities" class="btn-ghost !px-7 !py-4 text-base">{% trans "See what we share" %}</a>
         </div>
       </div>
     </div>
 
     <div class="hero-brain relative min-h-[440px] bg-sand-pale sm:min-h-[480px] lg:min-h-0">
       <div class="reveal-late absolute bottom-6 left-5 right-5 max-w-sm rounded-3xl bg-white p-6 shadow-[0_18px_40px_-18px_rgba(36,54,52,0.35)] sm:bottom-10 sm:left-10 lg:bottom-16 lg:left-auto lg:right-[max(2rem,calc((100vw-78rem)/2+2rem))]">
-        <p class="font-display text-base font-semibold text-pine">{% trans "Curated Opportunities" %}</p>
-        <p class="mt-0.5 text-sm text-muted">{% trans "Shared regularly with our community" %}</p>
-        <p class="mt-4 border-t border-sand-light pt-4 text-[0.95rem] leading-relaxed text-ink">
-          {% trans "Scholarships, exchanges, trainings, hackathons, and youth programs selected for real value." %}
+        <p class="font-display text-base font-semibold text-pine">{% trans "What gets posted" %}</p>
+        <p class="mt-3 border-t border-sand-light pt-3 text-[0.95rem] leading-relaxed text-ink">
+          {% trans "Open calls you can apply to: scholarships, exchanges, trainings, hackathons and youth programs." %}
         </p>
       </div>
     </div>
@@ -36,28 +34,28 @@
   <section id="opportunities" class="mx-auto max-w-page px-5 py-20 md:px-8 md:py-28">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <div>
-        <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">{% trans "What You’ll Find in AEN" %}</h2>
+        <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">{% trans "What we share" %}</h2>
         <p class="mt-5 max-w-md text-lg text-muted">
-          {% trans "AEN shares curated opportunities and programs that help young people grow academically, professionally, and internationally." %}
+          {% trans "Four types of opportunities, chosen for students and young people." %}
         </p>
       </div>
 
       <ul class="border-t-2 border-pine">
         <li class="grid gap-2 border-b border-sand-light py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-          <h3 class="text-xl font-semibold leading-snug">{% trans "International Scholarship Opportunities" %}</h3>
-          <p class="text-muted">{% trans "Discover curated scholarship calls, academic programs, and funding opportunities for students seeking international growth." %}</p>
+          <h3 class="text-xl font-semibold leading-snug">{% trans "Scholarships" %}</h3>
+          <p class="text-muted">{% trans "Fully and partially funded study programs abroad, and the calls to apply for them." %}</p>
         </li>
         <li class="grid gap-2 border-b border-sand-light py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-          <h3 class="text-xl font-semibold leading-snug">{% trans "Student Hackathons & Competitions" %}</h3>
-          <p class="text-muted">{% trans "Explore curated tech competitions, innovation challenges, and startup-focused events shared with the AEN community." %}</p>
+          <h3 class="text-xl font-semibold leading-snug">{% trans "Hackathons and competitions" %}</h3>
+          <p class="text-muted">{% trans "Tech, startup and innovation competitions where you build something with a team and gain experience." %}</p>
         </li>
         <li class="grid gap-2 border-b border-sand-light py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-          <h3 class="text-xl font-semibold leading-snug">{% trans "Volunteering & Youth Initiatives" %}</h3>
-          <p class="text-muted">{% trans "Find local and international volunteering opportunities that help you build experience, impact, and community connections." %}</p>
+          <h3 class="text-xl font-semibold leading-snug">{% trans "Volunteering" %}</h3>
+          <p class="text-muted">{% trans "Local and international volunteering that adds real experience to your CV." %}</p>
         </li>
         <li class="grid gap-2 border-b border-sand-light py-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-          <h3 class="text-xl font-semibold leading-snug">{% trans "Erasmus+ and International Training Programs" %}</h3>
-          <p class="text-muted">{% trans "Access youth exchanges, short-term trainings, and international programs that expand your network and global exposure." %}</p>
+          <h3 class="text-xl font-semibold leading-snug">{% trans "Erasmus+ and trainings" %}</h3>
+          <p class="text-muted">{% trans "Youth exchanges and short trainings abroad, often with travel and accommodation covered." %}</p>
         </li>
       </ul>
     </div>
@@ -67,10 +65,10 @@
     <div class="mx-auto max-w-page px-5 py-20 md:px-8 md:py-28">
       <div class="max-w-2xl">
         <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">
-          {% trans "Designed for Focus." %} {% trans "Built for Action." %}
+          {% trans "Why follow AEN" %}
         </h2>
         <p class="mt-5 text-lg text-muted">
-          {% trans "We reduce the noise and highlight meaningful opportunities so young people can focus on applying, participating, and growing." %}
+          {% trans "Opportunities are scattered across dozens of sites and pages. We go through them and share the ones worth your time." %}
         </p>
       </div>
 
@@ -79,29 +77,29 @@
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           </span>
-          <h3 class="mt-5 text-lg font-semibold">{% trans "Curated Opportunities" %}</h3>
-          <p class="mt-2 text-muted">{% trans "We focus on sharing opportunities with real academic, professional, and personal value." %}</p>
+          <h3 class="mt-5 text-lg font-semibold">{% trans "Picked with care" %}</h3>
+          <p class="mt-2 text-muted">{% trans "We share calls that are open, relevant and come from a clear source." %}</p>
         </div>
         <div>
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
           </span>
-          <h3 class="mt-5 text-lg font-semibold">{% trans "No Spam" %}</h3>
-          <p class="mt-2 text-muted">{% trans "No unnecessary clutter, no irrelevant posts — just useful and focused opportunity sharing." %}</p>
+          <h3 class="mt-5 text-lg font-semibold">{% trans "No spam" %}</h3>
+          <p class="mt-2 text-muted">{% trans "No ads and no off-topic posts. Only opportunities." %}</p>
         </div>
         <div>
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></svg>
           </span>
-          <h3 class="mt-5 text-lg font-semibold">{% trans "Local + Global Reach" %}</h3>
-          <p class="mt-2 text-muted">{% trans "From local initiatives to international programs, AEN connects youth with wider possibilities." %}</p>
+          <h3 class="mt-5 text-lg font-semibold">{% trans "Local and abroad" %}</h3>
+          <p class="mt-2 text-muted">{% trans "Programs in Azerbaijan and abroad, in one feed." %}</p>
         </div>
         <div>
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M14.5 15c2.6-.4 4.9.9 5.6 3.6"/></svg>
           </span>
-          <h3 class="mt-5 text-lg font-semibold">{% trans "Community Support" %}</h3>
-          <p class="mt-2 text-muted">{% trans "Learn through a community that values growth, collaboration, and access to meaningful experiences." %}</p>
+          <h3 class="mt-5 text-lg font-semibold">{% trans "Free" %}</h3>
+          <p class="mt-2 text-muted">{% trans "Joining costs nothing, and you can leave anytime." %}</p>
         </div>
       </div>
     </div>
@@ -111,16 +109,16 @@
     <div class="relative overflow-hidden rounded-[2rem] bg-pine px-7 py-14 text-white sm:px-12 md:px-16 md:py-20">
       <img src="{% static 'images/logo-light.png' %}" alt="" aria-hidden="true" class="pointer-events-none absolute -right-16 top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.12] md:block" />
       <div class="relative max-w-xl">
-        <h2 class="text-3xl font-bold leading-tight text-white md:text-[2.75rem]">{% trans "Don’t Miss the Next Opportunity" %}</h2>
+        <h2 class="text-3xl font-bold leading-tight text-white md:text-[2.75rem]">{% trans "Don’t miss the next deadline" %}</h2>
         <p class="mt-5 text-lg text-white/80">
-          {% trans "Join the AEN WhatsApp community to receive selected scholarships, trainings, hackathons, volunteering calls, and more." %}
+          {% trans "Follow the AEN channel on WhatsApp and see new opportunities as soon as they’re posted." %}
         </p>
         <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary !px-8 !py-4 text-base">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19L4 19.5z"/></svg>
-            {% trans "Join WhatsApp Now" %}
+            {% trans "Join the WhatsApp channel" %}
           </a>
-          <span class="text-sm text-white/70">{% trans "Free to join." %}</span>
+          <span class="text-sm text-white/70">{% trans "Opens in WhatsApp" %}</span>
         </div>
       </div>
     </div>
@@ -129,8 +127,8 @@
   <section id="feedback" class="border-t border-pine/10">
     <div class="mx-auto grid max-w-page gap-10 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <div>
-        <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">{% trans "Have something to share?" %}</h2>
-        <p class="mt-5 text-lg text-muted">{% trans "Leave your feedback below." %}</p>
+        <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">{% trans "Write to us" %}</h2>
+        <p class="mt-5 text-lg text-muted">{% trans "Found an opportunity we should share, or have a question? Send us a message." %}</p>
       </div>
       <form method="post" action="{% url 'core:home' %}#feedback" class="feedback-form">
         {% csrf_token %}
@@ -142,7 +140,7 @@
         {% if form.errors %}
           <div class="mt-3 text-sm text-red-700">{{ form.errors }}</div>
         {% endif %}
-        <button type="submit" class="btn-pine mt-5 w-full !py-4 text-base sm:w-auto sm:!px-10">{% trans "Send Feedback" %}</button>
+        <button type="submit" class="btn-pine mt-5 w-full !py-4 text-base sm:w-auto sm:!px-10">{% trans "Send message" %}</button>
       </form>
     </div>
   </section>

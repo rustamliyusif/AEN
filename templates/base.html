@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}{% trans "AEN - Find Global Opportunities in One Place" %}{% endblock %}</title>
-  <meta name="description" content="{% trans "Scholarships, hackathons, volunteering programs, trainings, and more — curated for ambitious youth who want access to meaningful opportunities." %}" />
+  <title>{% block title %}{% trans "AEN: scholarships, exchanges and opportunities for young people" %}{% endblock %}</title>
+  <meta name="description" content="{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}" />
   <meta name="theme-color" content="#2F4542" />
-  <meta property="og:title" content="{% trans "AEN - Find Global Opportunities in One Place" %}" />
-  <meta property="og:description" content="{% trans "Scholarships, hackathons, volunteering programs, trainings, and more — curated for ambitious youth who want access to meaningful opportunities." %}" />
+  <meta property="og:title" content="{% trans "AEN: scholarships, exchanges and opportunities for young people" %}" />
+  <meta property="og:description" content="{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}" />
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}" />
   <meta property="og:type" content="website" />
 
@@ -90,7 +90,7 @@
       <div class="flex items-center gap-4">
         <img src="{% static 'images/logo-light.png' %}" alt="" width="56" height="56" class="h-14 w-14" />
         <p class="max-w-sm text-sm leading-relaxed">
-          © {% now "Y" %} {% trans "Academic Exchange Network. Connecting youth with meaningful opportunities." %}
+          © {% now "Y" %} Academic Exchange Network
         </p>
       </div>
       <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
