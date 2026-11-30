@@ -61,3 +61,11 @@ python manage.py create_admin
 - The landing page should render with all styles intact.
 - Submit a test feedback to verify SQLite is writing successfully.
 - Go to `/en/admin/` to verify login functionality.
+
+## Styles (Tailwind)
+CSS is prebuilt into `static/css/site.css`. After changing classes in templates, rebuild it:
+```bash
+cd tailwind
+npm install
+npm run build
+```

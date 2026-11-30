@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
@@ -42,16 +43,12 @@ msgid "Message"
 msgstr ""
 
 #: .\core\models.py:11
-#, fuzzy
-#| msgid "Send Feedback"
 msgid "Feedback"
-msgstr "Send Feedback"
+msgstr "Feedback"
 
 #: .\core\models.py:12
-#, fuzzy
-#| msgid "Send Feedback"
 msgid "Feedbacks"
-msgstr "Send Feedback"
+msgstr "Feedbacks"
 
 #: .\core\models.py:16
 msgid "Anonymous"
@@ -179,8 +176,8 @@ msgstr ""
 "Discover curated scholarship calls, academic programs, and funding "
 "opportunities for students seeking international growth."
 
-#: .\templates\home.html:91 .\templates\home.html:112 .\templates\home.html:133
-#: .\templates\home.html:154
+#: .\templates\home.html:91 .\templates\home.html:112
+#: .\templates\home.html:133 .\templates\home.html:154
 msgid "Learn More"
 msgstr "Learn More"
 
@@ -300,11 +297,11 @@ msgstr "Don’t Miss the Next Opportunity"
 
 #: .\templates\home.html:244
 msgid ""
-"Join the AEN WhatsApp community to receive selected scholarships, trainings, "
-"hackathons, volunteering calls, and more."
+"Join the AEN WhatsApp community to receive selected scholarships, trainings,"
+" hackathons, volunteering calls, and more."
 msgstr ""
-"Join the AEN WhatsApp community to receive selected scholarships, trainings, "
-"hackathons, volunteering calls, and more."
+"Join the AEN WhatsApp community to receive selected scholarships, trainings,"
+" hackathons, volunteering calls, and more."
 
 #: .\templates\home.html:252
 msgid "Join WhatsApp Now"

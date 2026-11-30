@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
@@ -11,11 +12,11 @@ msgstr ""
 
 #: .\aen\settings.py:114
 msgid "English"
-msgstr ""
+msgstr "İngilis dili"
 
 #: .\aen\settings.py:115
 msgid "Azerbaijani"
-msgstr ""
+msgstr "Azərbaycan dili"
 
 #: core/forms.py:10
 msgid "Your Name (Optional)"
@@ -31,43 +32,39 @@ msgstr "Mesajınız *"
 
 #: .\core\models.py:5
 msgid "Name"
-msgstr ""
+msgstr "Ad"
 
 #: .\core\models.py:6
 msgid "Email"
-msgstr ""
+msgstr "E-poçt"
 
 #: .\core\models.py:7
 msgid "Message"
-msgstr ""
+msgstr "Mesaj"
 
 #: .\core\models.py:11
-#, fuzzy
-#| msgid "Send Feedback"
 msgid "Feedback"
-msgstr "Rəy Göndər"
+msgstr "Rəy"
 
 #: .\core\models.py:12
-#, fuzzy
-#| msgid "Send Feedback"
 msgid "Feedbacks"
-msgstr "Rəy Göndər"
+msgstr "Rəylər"
 
 #: .\core\models.py:16
 msgid "Anonymous"
-msgstr ""
+msgstr "Anonim"
 
 #: .\core\models.py:16
 msgid "No email"
-msgstr ""
+msgstr "E-poçt yoxdur"
 
 #: .\core\views.py:11
 msgid "Your message has been sent successfully!"
-msgstr ""
+msgstr "Mesajınız uğurla göndərildi!"
 
 #: .\core\views.py:14
 msgid "There was an error with your submission. Please check the form."
-msgstr ""
+msgstr "Göndərmə zamanı xəta baş verdi. Zəhmət olmasa, formu yoxlayın."
 
 #: .\templates\base.html:7
 msgid "AEN - Find Global Opportunities in One Place"
@@ -175,11 +172,11 @@ msgid ""
 "Discover curated scholarship calls, academic programs, and funding "
 "opportunities for students seeking international growth."
 msgstr ""
-"Beynəlxalq inkişaf axtaran tələbələr üçün seçilmiş təqaüd elanları, akademik "
-"proqramlar və maliyyə fürsətlərini kəşf edin."
+"Beynəlxalq inkişaf axtaran tələbələr üçün seçilmiş təqaüd elanları, akademik"
+" proqramlar və maliyyə fürsətlərini kəşf edin."
 
-#: .\templates\home.html:91 .\templates\home.html:112 .\templates\home.html:133
-#: .\templates\home.html:154
+#: .\templates\home.html:91 .\templates\home.html:112
+#: .\templates\home.html:133 .\templates\home.html:154
 msgid "Learn More"
 msgstr "Daha Çox Öyrən"
 
@@ -252,6 +249,8 @@ msgid ""
 "We focus on sharing opportunities with real academic, professional, and "
 "personal value."
 msgstr ""
+"Real akademik, peşəkar və şəxsi dəyəri olan fürsətləri paylaşmağa "
+"fokuslanırıq."
 
 #: .\templates\home.html:198
 msgid "No Spam"
@@ -299,11 +298,11 @@ msgstr "Növbəti Fürsəti Qaçırmayın"
 
 #: .\templates\home.html:244
 msgid ""
-"Join the AEN WhatsApp community to receive selected scholarships, trainings, "
-"hackathons, volunteering calls, and more."
+"Join the AEN WhatsApp community to receive selected scholarships, trainings,"
+" hackathons, volunteering calls, and more."
 msgstr ""
-"Seçilmiş təqaüdlər, təlimlər, hakatonlar, könüllü çağırışları və daha çoxunu "
-"almaq üçün AEN WhatsApp icmasına qoşulun."
+"Seçilmiş təqaüdlər, təlimlər, hakatonlar, könüllü çağırışları və daha çoxunu"
+" almaq üçün AEN WhatsApp icmasına qoşulun."
 
 #: .\templates\home.html:252
 msgid "Join WhatsApp Now"
