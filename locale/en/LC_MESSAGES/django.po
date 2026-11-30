@@ -212,3 +212,134 @@ msgstr ""
 
 msgid "Dark mode"
 msgstr "Dark mode"
+
+msgid "No deadline"
+msgstr "No deadline"
+
+msgid "ends today"
+msgstr "ends today"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Open opportunities"
+msgstr "Open opportunities"
+
+msgid ""
+"Calls that are still open, sorted by deadline. Expired ones are removed "
+"automatically."
+msgstr ""
+"Calls that are still open, sorted by deadline. Expired ones are removed "
+"automatically."
+
+msgid "Category"
+msgstr "Category"
+
+msgid "All"
+msgstr "All"
+
+msgid "No open opportunities here right now"
+msgstr "No open opportunities here right now"
+
+msgid ""
+"New calls are posted to the WhatsApp channel first. Join it to see them as "
+"soon as they come out."
+msgstr ""
+"New calls are posted to the WhatsApp channel first. Join it to see them as "
+"soon as they come out."
+
+msgid "Open right now"
+msgstr "Open right now"
+
+msgid "See all opportunities"
+msgstr "See all opportunities"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "Title"
+msgstr "Title"
+
+msgid "Organizer"
+msgstr "Organizer"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "Country, city or “Online”."
+msgstr "Country, city or “Online”."
+
+msgid "Short description"
+msgstr "Short description"
+
+msgid "Deadline"
+msgstr "Deadline"
+
+msgid ""
+"Leave empty if there is no deadline. Expired opportunities are hidden "
+"automatically."
+msgstr ""
+"Leave empty if there is no deadline. Expired opportunities are hidden "
+"automatically."
+
+msgid "Application link"
+msgstr "Application link"
+
+msgid "Published"
+msgstr "Published"
+
+msgid "Featured on home page"
+msgstr "Featured on home page"
+
+msgid "Added"
+msgstr "Added"
+
+msgid "Opportunity"
+msgstr "Opportunity"
+
+msgid "AEN admin"
+msgstr "AEN admin"
+
+msgid "Manage the site"
+msgstr "Manage the site"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Ends within 7 days"
+msgstr "Ends within 7 days"
+
+msgid "Expired"
+msgstr "Expired"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Visibility"
+msgstr "Visibility"
+
+msgid "expired"
+msgstr "expired"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Publish selected"
+msgstr "Publish selected"
+
+msgid "Unpublish selected"
+msgstr "Unpublish selected"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "%(days)s day left"
+msgstr[1] "%(days)s days left"
+
+msgid "Site content"
+msgstr "Site content"

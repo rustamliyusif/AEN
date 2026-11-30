@@ -1,5 +1,8 @@
 from django.db import models
+from django.db.models import Q
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+
 
 class Feedback(models.Model):
     name = models.CharField(_("Name"), max_length=150, blank=True)
@@ -14,3 +17,50 @@ class Feedback(models.Model):
 
     def __str__(self):
         return f"{self.name or _('Anonymous')} - {self.email or _('No email')}"
+
+
+class OpportunityQuerySet(models.QuerySet):
+    def visible(self):
+        today = timezone.localdate()
+        return self.filter(is_published=True).filter(Q(deadline__isnull=True) | Q(deadline__gte=today))
+
+
+class Opportunity(models.Model):
+    class Category(models.TextChoices):
+        SCHOLARSHIP = 'scholarship', _('Scholarships')
+        COMPETITION = 'competition', _('Hackathons and competitions')
+        VOLUNTEERING = 'volunteering', _('Volunteering')
+        EXCHANGE = 'exchange', _('Erasmus+ and trainings')
+        OTHER = 'other', _('Other')
+
+    title = models.CharField(_("Title"), max_length=200)
+    category = models.CharField(_("Category"), max_length=20, choices=Category.choices, default=Category.SCHOLARSHIP)
+    organizer = models.CharField(_("Organizer"), max_length=150, blank=True)
+    location = models.CharField(_("Location"), max_length=120, blank=True, help_text=_("Country, city or “Online”."))
+    summary = models.TextField(_("Short description"), max_length=600, blank=True)
+    deadline = models.DateField(_("Deadline"), null=True, blank=True, help_text=_("Leave empty if there is no deadline. Expired opportunities are hidden automatically."))
+    url = models.URLField(_("Application link"), max_length=500)
+    is_published = models.BooleanField(_("Published"), default=True)
+    is_featured = models.BooleanField(_("Featured on home page"), default=False)
+    created_at = models.DateTimeField(_("Added"), auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = OpportunityQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = _("Opportunity")
+        verbose_name_plural = _("Opportunities")
+        ordering = [models.F('deadline').asc(nulls_last=True), '-created_at']
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def is_expired(self):
+        return self.deadline is not None and self.deadline < timezone.localdate()
+
+    @property
+    def days_left(self):
+        if self.deadline is None:
+            return None
+        return (self.deadline - timezone.localdate()).days

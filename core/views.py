@@ -8,6 +8,7 @@ from django.utils.html import escape, linebreaks
 from django.utils.translation import gettext as _
 
 from .forms import FeedbackForm
+from .models import Opportunity
 
 logger = logging.getLogger(__name__)
 
@@ -45,4 +46,23 @@ def home(request):
     else:
         form = FeedbackForm()
 
-    return render(request, 'home.html', {'form': form})
+    featured = list(Opportunity.objects.visible().filter(is_featured=True)[:3])
+    if len(featured) < 3:
+        extra = Opportunity.objects.visible().exclude(pk__in=[o.pk for o in featured])[:3 - len(featured)]
+        featured += list(extra)
+    return render(request, 'home.html', {'form': form, 'latest_opportunities': featured})
+
+
+def opportunities(request):
+    category = request.GET.get('category', '')
+    valid = dict(Opportunity.Category.choices)
+    items = Opportunity.objects.visible()
+    if category in valid:
+        items = items.filter(category=category)
+    else:
+        category = ''
+    return render(request, 'opportunities.html', {
+        'opportunities': items,
+        'categories': Opportunity.Category.choices,
+        'active_category': category,
+    })

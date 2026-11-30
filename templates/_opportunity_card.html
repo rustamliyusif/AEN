@@ -1,0 +1,27 @@
+{% load i18n %}
+<article class="flex flex-col rounded-3xl border border-line/10 bg-surface p-6 md:p-7">
+  <p class="text-sm font-semibold text-teal dark:text-sand">{{ opportunity.get_category_display }}</p>
+  <h3 class="mt-2 text-lg font-semibold leading-snug">{{ opportunity.title }}</h3>
+  {% if opportunity.organizer or opportunity.location %}
+    <p class="mt-2 text-sm text-muted">{{ opportunity.organizer }}{% if opportunity.organizer and opportunity.location %}, {% endif %}{{ opportunity.location }}</p>
+  {% endif %}
+  {% if opportunity.summary %}
+    <p class="mt-4 text-[0.95rem] leading-relaxed text-muted">{{ opportunity.summary|truncatechars:220 }}</p>
+  {% endif %}
+  <div class="min-h-6 flex-1" aria-hidden="true"></div>
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-sand-light pt-5">
+    <p class="text-sm">
+      {% with days=opportunity.days_left %}
+        {% if days is None %}
+          <span class="text-muted">{% trans "No deadline" %}</span>
+        {% else %}
+          <span class="font-semibold">{{ opportunity.deadline|date:"d.m.Y" }}</span>
+          <span class="{% if days <= 7 %}text-red-700 dark:text-red-300{% else %}text-muted{% endif %}">
+            {% if days == 0 %}{% trans "ends today" %}{% else %}{% blocktrans count days=days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktrans %}{% endif %}
+          </span>
+        {% endif %}
+      {% endwith %}
+    </p>
+    <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" class="btn-pine !px-5 !py-2.5 text-sm">{% trans "Apply" %}</a>
+  </div>
+</article>

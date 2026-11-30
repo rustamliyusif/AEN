@@ -36,17 +36,17 @@
 
   <header class="sticky top-0 z-50 border-b border-line/10 bg-surface/90 backdrop-blur-md">
     <nav class="mx-auto flex max-w-page items-center justify-between gap-4 px-5 py-3 md:px-8" aria-label="Main">
-      <a href="#top" class="flex items-center gap-2.5" aria-label="AEN">
+      <a href="{% url 'core:home' %}" class="flex items-center gap-2.5" aria-label="AEN">
         <img src="{% static 'images/logo.png' %}" alt="" width="44" height="44" class="h-11 w-11 dark:hidden" />
         <img src="{% static 'images/logo-light.png' %}" alt="" width="44" height="44" class="hidden h-11 w-11 dark:block" />
         <span class="font-display text-lg font-bold tracking-tight text-brand">AEN</span>
       </a>
 
       <div class="hidden items-center gap-1 md:flex">
-        <a class="nav-link" href="#opportunities">{% trans "Opportunities" %}</a>
-        <a class="nav-link" href="#why-aen">{% trans "Why AEN" %}</a>
-        <a class="nav-link" href="#join">{% trans "Join" %}</a>
-        <a class="nav-link" href="#feedback">{% trans "Contact" %}</a>
+        <a class="nav-link" href="{% url 'core:opportunities' %}">{% trans "Opportunities" %}</a>
+        <a class="nav-link" href="{% url 'core:home' %}#why-aen">{% trans "Why AEN" %}</a>
+        <a class="nav-link" href="{% url 'core:home' %}#join">{% trans "Join" %}</a>
+        <a class="nav-link" href="{% url 'core:home' %}#feedback">{% trans "Contact" %}</a>
       </div>
 
       <div class="flex items-center gap-2 md:gap-3">
@@ -90,10 +90,10 @@
 
     <div id="mobile-menu" class="hidden border-t border-line/10 bg-surface md:hidden">
       <div class="flex flex-col px-5 pb-6 pt-2">
-        <a class="border-b border-line/10 py-4 text-lg font-medium" href="#opportunities">{% trans "Opportunities" %}</a>
-        <a class="border-b border-line/10 py-4 text-lg font-medium" href="#why-aen">{% trans "Why AEN" %}</a>
-        <a class="border-b border-line/10 py-4 text-lg font-medium" href="#join">{% trans "Join" %}</a>
-        <a class="py-4 text-lg font-medium" href="#feedback">{% trans "Contact" %}</a>
+        <a class="border-b border-line/10 py-4 text-lg font-medium" href="{% url 'core:opportunities' %}">{% trans "Opportunities" %}</a>
+        <a class="border-b border-line/10 py-4 text-lg font-medium" href="{% url 'core:home' %}#why-aen">{% trans "Why AEN" %}</a>
+        <a class="border-b border-line/10 py-4 text-lg font-medium" href="{% url 'core:home' %}#join">{% trans "Join" %}</a>
+        <a class="py-4 text-lg font-medium" href="{% url 'core:home' %}#feedback">{% trans "Contact" %}</a>
         <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-2">{% trans "Join WhatsApp" %}</a>
         {% if SOCIAL_LINKS %}
           <div class="mt-5 flex items-center gap-4">
@@ -133,7 +133,7 @@
         {% for link in SOCIAL_LINKS %}
           <a class="hover:text-white" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
         {% endfor %}
-        <a class="hover:text-white" href="#feedback">{% trans "Contact" %}</a>
+        <a class="hover:text-white" href="{% url 'core:home' %}#feedback">{% trans "Contact" %}</a>
       </div>
     </div>
   </footer>

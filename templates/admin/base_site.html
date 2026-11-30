@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrahead %}
+  <link rel="icon" href="{% static 'images/favicon.ico' %}" sizes="any" />
+  <style>
+    :root, html[data-theme="light"] {
+      --primary: #2F4542;
+      --secondary: #48625F;
+      --accent: #B29D7E;
+      --primary-fg: #fff;
+      --header-color: #E8DFD0;
+      --header-branding-color: #fff;
+      --header-bg: #243634;
+      --header-link-color: #E8DFD0;
+      --breadcrumbs-bg: #48625F;
+      --breadcrumbs-link-fg: #E8DFD0;
+      --link-fg: #2F4542;
+      --link-hover-color: #48625F;
+      --link-selected-fg: #48625F;
+      --button-bg: #2F4542;
+      --button-hover-bg: #48625F;
+      --default-button-bg: #48625F;
+      --default-button-hover-bg: #2F4542;
+      --selected-row: #F5F1EA;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --link-fg: #D9CDB8; --link-hover-color: #E8DFD0; --selected-row: #2a3a37; }
+    }
+    html[data-theme="dark"] { --link-fg: #D9CDB8; --link-hover-color: #E8DFD0; --selected-row: #2a3a37; --header-bg: #172321; --breadcrumbs-bg: #2F4542; }
+    #branding h1 { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    #branding h1 img { width: 34px; height: 34px; }
+  </style>
+{% endblock %}
+
+{% block branding %}
+  <h1 id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'images/logo-light.png' %}" alt="" />{{ site_header|default:_('Django administration') }}</a></h1>
+  {% if user.is_anonymous %}
+    {% include "admin/color_theme_toggle.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

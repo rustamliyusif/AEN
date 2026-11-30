@@ -209,3 +209,133 @@ msgstr ""
 
 msgid "Dark mode"
 msgstr "Qaranlıq rejim"
+
+msgid "No deadline"
+msgstr "Son tarix yoxdur"
+
+msgid "ends today"
+msgstr "bu gün bitir"
+
+msgid "Apply"
+msgstr "Müraciət et"
+
+msgid "Open opportunities"
+msgstr "Açıq fürsətlər"
+
+msgid ""
+"Calls that are still open, sorted by deadline. Expired ones are removed "
+"automatically."
+msgstr ""
+"Hələ açıq olan elanlar, son tarixə görə sıralanıb. Vaxtı keçənlər avtomatik "
+"silinir."
+
+msgid "Category"
+msgstr "Kateqoriya"
+
+msgid "All"
+msgstr "Hamısı"
+
+msgid "No open opportunities here right now"
+msgstr "Hazırda burada açıq fürsət yoxdur"
+
+msgid ""
+"New calls are posted to the WhatsApp channel first. Join it to see them as "
+"soon as they come out."
+msgstr ""
+"Yeni elanlar ilk olaraq WhatsApp kanalında paylaşılır. Onları ilk görmək "
+"üçün kanala qoşul."
+
+msgid "Open right now"
+msgstr "Hazırda açıq olanlar"
+
+msgid "See all opportunities"
+msgstr "Bütün fürsətlərə bax"
+
+msgid "Other"
+msgstr "Digər"
+
+msgid "Title"
+msgstr "Başlıq"
+
+msgid "Organizer"
+msgstr "Təşkilatçı"
+
+msgid "Location"
+msgstr "Yer"
+
+msgid "Country, city or “Online”."
+msgstr "Ölkə, şəhər və ya “Onlayn”."
+
+msgid "Short description"
+msgstr "Qısa təsvir"
+
+msgid "Deadline"
+msgstr "Son tarix"
+
+msgid ""
+"Leave empty if there is no deadline. Expired opportunities are hidden "
+"automatically."
+msgstr ""
+"Son tarix yoxdursa, boş burax. Vaxtı keçmiş fürsətlər avtomatik gizlədilir."
+
+msgid "Application link"
+msgstr "Müraciət linki"
+
+msgid "Published"
+msgstr "Dərc olunub"
+
+msgid "Featured on home page"
+msgstr "Ana səhifədə göstər"
+
+msgid "Added"
+msgstr "Əlavə olunub"
+
+msgid "Opportunity"
+msgstr "Fürsət"
+
+msgid "AEN admin"
+msgstr "AEN admin paneli"
+
+msgid "Manage the site"
+msgstr "Saytın idarə olunması"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Ends within 7 days"
+msgstr "7 gün ərzində bitənlər"
+
+msgid "Expired"
+msgstr "Vaxtı keçib"
+
+msgid "Details"
+msgstr "Ətraflı"
+
+msgid "Visibility"
+msgstr "Görünmə"
+
+msgid "expired"
+msgstr "vaxtı keçib"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Publish selected"
+msgstr "Seçilənləri dərc et"
+
+msgid "Unpublish selected"
+msgstr "Seçilənləri gizlət"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "%(days)s gün qalıb"
+msgstr[1] "%(days)s gün qalıb"
+
+msgid "Site content"
+msgstr "Sayt məzmunu"
