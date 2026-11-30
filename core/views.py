@@ -1,13 +1,18 @@
+import hmac
 import logging
 
 import resend
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.models import Group
+from django.core.cache import cache
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.utils.html import escape, linebreaks
 from django.utils.translation import gettext as _
 
-from .forms import FeedbackForm
+from .forms import AdminSignupForm, FeedbackForm
 from .models import Opportunity
 
 logger = logging.getLogger(__name__)
@@ -66,3 +71,44 @@ def opportunities(request):
         'categories': Opportunity.Category.choices,
         'active_category': category,
     })
+
+
+EDITOR_GROUP = 'Editors'
+SIGNUP_MAX_ATTEMPTS = 5
+SIGNUP_WINDOW_SECONDS = 60 * 60
+
+
+def _client_ip(request):
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    return forwarded.split(',')[0].strip() or request.META.get('REMOTE_ADDR', '')
+
+
+def admin_signup(request):
+    code = settings.ADMIN_INVITE_CODE
+    if not code:
+        raise Http404
+
+    attempts_key = f'admin-signup-attempts:{_client_ip(request)}'
+    attempts = cache.get(attempts_key, 0)
+    blocked = attempts >= SIGNUP_MAX_ATTEMPTS
+
+    if request.method == 'POST' and not blocked:
+        form = AdminSignupForm(request.POST)
+        if form.is_valid():
+            if hmac.compare_digest(form.cleaned_data['invite_code'].strip(), code):
+                user = form.save(commit=False)
+                user.email = form.cleaned_data['email']
+                user.is_staff = True
+                user.save()
+                group = Group.objects.filter(name=EDITOR_GROUP).first()
+                if group:
+                    user.groups.add(group)
+                cache.delete(attempts_key)
+                login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+                return redirect('admin:index')
+            cache.set(attempts_key, attempts + 1, SIGNUP_WINDOW_SECONDS)
+            form.add_error('invite_code', _('This invite code is not valid.'))
+    else:
+        form = AdminSignupForm()
+
+    return render(request, 'admin_signup.html', {'form': form, 'blocked': blocked})

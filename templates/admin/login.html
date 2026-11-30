@@ -1,0 +1,9 @@
+{% extends "admin/login.html" %}
+{% load i18n %}
+
+{% block content %}
+  {{ block.super }}
+  {% if ADMIN_SIGNUP_ENABLED %}
+    <p style="text-align:center;margin-top:18px;">{% trans "Have an invite code?" %} <a href="{% url 'core:admin_signup' %}">{% trans "Create an account" %}</a></p>
+  {% endif %}
+{% endblock %}

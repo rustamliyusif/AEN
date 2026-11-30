@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
 from django.utils.translation import gettext_lazy as _
 
 from .models import Feedback
@@ -34,3 +35,19 @@ class FeedbackForm(forms.ModelForm):
             'email': '',
             'message': '',
         }
+
+
+class AdminSignupForm(UserCreationForm):
+    email = forms.EmailField(label=_('Email'))
+    invite_code = forms.CharField(label=_('Invite code'), widget=forms.PasswordInput(render_value=True))
+
+    class Meta(UserCreationForm.Meta):
+        fields = ('username', 'email')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'field'
+        self.fields['username'].widget.attrs['autocomplete'] = 'username'
+        self.fields['email'].widget.attrs['autocomplete'] = 'email'
+        self.fields['invite_code'].widget.attrs['autocomplete'] = 'off'

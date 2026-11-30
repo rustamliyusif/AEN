@@ -339,3 +339,40 @@ msgstr[1] "%(days)s gün qalıb"
 
 msgid "Site content"
 msgstr "Sayt məzmunu"
+
+msgid "Invite code"
+msgstr "Dəvət kodu"
+
+msgid "This invite code is not valid."
+msgstr "Bu dəvət kodu yanlışdır."
+
+msgid "Create an admin account"
+msgstr "Admin hesabı yarat"
+
+msgid ""
+"Enter the invite code you received from the AEN team. Your account will be "
+"able to add and edit opportunities."
+msgstr ""
+"AEN komandasından aldığın dəvət kodunu daxil et. Hesabınla fürsətləri əlavə "
+"edib redaktə edə biləcəksən."
+
+msgid "Too many wrong attempts. Try again in an hour."
+msgstr "Çox sayda yanlış cəhd oldu. Bir saatdan sonra yenidən yoxla."
+
+msgid "At least 8 characters, not only numbers."
+msgstr "Ən azı 8 simvol, yalnız rəqəmlərdən ibarət olmasın."
+
+msgid "Create account"
+msgstr "Hesab yarat"
+
+msgid "Already have an account?"
+msgstr "Artıq hesabın var?"
+
+msgid "Log in"
+msgstr "Daxil ol"
+
+msgid "Have an invite code?"
+msgstr "Dəvət kodun var?"
+
+msgid "Create an account"
+msgstr "Hesab yarat"

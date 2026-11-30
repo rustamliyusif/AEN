@@ -8,6 +8,7 @@ def site_links(request):
         ('Telegram', getattr(settings, 'TELEGRAM_URL', ''), ''),
     ]
     return {
+        'ADMIN_SIGNUP_ENABLED': bool(getattr(settings, 'ADMIN_INVITE_CODE', '')),
         'WHATSAPP_CHANNEL_URL': getattr(settings, 'WHATSAPP_CHANNEL_URL', ''),
         'SOCIAL_LINKS': [
             {'name': name, 'url': url, 'icon': icon}

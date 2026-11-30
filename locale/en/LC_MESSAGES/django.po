@@ -343,3 +343,40 @@ msgstr[1] "%(days)s days left"
 
 msgid "Site content"
 msgstr "Site content"
+
+msgid "Invite code"
+msgstr "Invite code"
+
+msgid "This invite code is not valid."
+msgstr "This invite code is not valid."
+
+msgid "Create an admin account"
+msgstr "Create an admin account"
+
+msgid ""
+"Enter the invite code you received from the AEN team. Your account will be "
+"able to add and edit opportunities."
+msgstr ""
+"Enter the invite code you received from the AEN team. Your account will be "
+"able to add and edit opportunities."
+
+msgid "Too many wrong attempts. Try again in an hour."
+msgstr "Too many wrong attempts. Try again in an hour."
+
+msgid "At least 8 characters, not only numbers."
+msgstr "At least 8 characters, not only numbers."
+
+msgid "Create account"
+msgstr "Create account"
+
+msgid "Already have an account?"
+msgstr "Already have an account?"
+
+msgid "Log in"
+msgstr "Log in"
+
+msgid "Have an invite code?"
+msgstr "Have an invite code?"
+
+msgid "Create an account"
+msgstr "Create an account"
