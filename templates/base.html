@@ -85,6 +85,13 @@
         <a class="border-b border-line/10 py-4 text-lg font-medium" href="#join">{% trans "Join" %}</a>
         <a class="py-4 text-lg font-medium" href="#feedback">{% trans "Contact" %}</a>
         <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-2">{% trans "Join WhatsApp" %}</a>
+        {% if SOCIAL_LINKS %}
+          <div class="mt-5 flex gap-6 text-sm font-semibold text-muted">
+            {% for name, url in SOCIAL_LINKS %}
+              <a class="hover:text-ink" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
     </div>
   </header>
@@ -111,6 +118,9 @@
       </div>
       <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
         <a class="hover:text-white" href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        {% for name, url in SOCIAL_LINKS %}
+          <a class="hover:text-white" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>
+        {% endfor %}
         <a class="hover:text-white" href="#feedback">{% trans "Contact" %}</a>
       </div>
     </div>

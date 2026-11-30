@@ -91,7 +91,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
-                "core.context_processors.whatsapp_link",
+                "core.context_processors.site_links",
             ],
         },
     },
@@ -183,3 +183,6 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', '')
 # Project specific
 FEEDBACK_RECEIVER_EMAIL = os.environ.get('FEEDBACK_RECEIVER_EMAIL', 'academicexchangenetwork@gmail.com')
 WHATSAPP_CHANNEL_URL = os.environ.get('WHATSAPP_CHANNEL_URL', 'https://whatsapp.com/channel/0029Vb76VSzEFeXkl3Eyyq26')
+INSTAGRAM_URL = os.environ.get('INSTAGRAM_URL', 'https://www.instagram.com/aen.global/')
+LINKEDIN_URL = os.environ.get('LINKEDIN_URL', 'https://www.linkedin.com/company/aen-academic-exchance-program/')
+TELEGRAM_URL = os.environ.get('TELEGRAM_URL', '')
