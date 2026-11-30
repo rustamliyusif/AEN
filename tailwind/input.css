@@ -1,48 +1,120 @@
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('../fonts/unbounded-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('../fonts/unbounded-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/onest-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/onest-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: theme('colors.surface');
-      color: #111827;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white font-body text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 3px solid theme('colors.sand.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
     }
+  }
+}
 
-    h1, h2, h3, h4, h5, h6, .font-headline {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.02em;
-    }
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3 font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-sand text-pine-deep hover:bg-sand-light;
+  }
+  .btn-pine {
+    @apply btn bg-pine text-white hover:bg-teal;
+  }
+  .btn-ghost {
+    @apply btn border border-white/40 text-white hover:bg-white/10;
+  }
 
-    .glass-panel {
-      background: rgba(250, 249, 252, 0.8);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-    }
+  .nav-link {
+    @apply rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-muted transition-colors hover:bg-mist hover:text-ink;
+  }
 
-    .text-gradient-primary {
-      background: linear-gradient(135deg, theme('colors.primary'), theme('colors.primary-container'));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+  .field {
+    @apply block w-full rounded-2xl border border-pine/15 bg-white px-5 py-3.5 text-ink placeholder:text-muted/70 focus:border-teal focus:ring-2 focus:ring-teal/20;
+  }
+  .feedback-form p { @apply mb-3; }
 
-    .bg-gradient-primary {
-      background: linear-gradient(135deg, theme('colors.primary'), theme('colors.primary-container'));
+  .hero-brain {
+    background-image: url('../images/brain-line.png');
+    background-repeat: no-repeat;
+    background-size: auto 68%;
+    background-position: 50% 12%;
+  }
+  @media (min-width: 1024px) {
+    .hero-brain {
+      background-size: auto 92%;
+      background-position: 0 50%;
     }
+  }
 
-    .ambient-shadow {
-      box-shadow: 0px 20px 40px rgba(3, 36, 72, 0.05);
-    }
+  .hero-headline {
+    font-size: clamp(2.1rem, 1.1rem + 3.6vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
 
-    .ghost-border:focus-within {
-      outline: 2px solid rgba(3, 36, 72, 0.4);
-      outline-offset: -2px;
-    }
+  .reveal {
+    animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .reveal-late {
+    animation: reveal 0.9s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
 
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}

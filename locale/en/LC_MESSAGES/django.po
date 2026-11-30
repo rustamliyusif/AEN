@@ -322,3 +322,11 @@ msgstr "Leave your feedback below."
 #: .\templates\home.html:275
 msgid "Send Feedback"
 msgstr "Send Feedback"
+
+#: templates/base.html
+msgid "Skip to content"
+msgstr "Skip to content"
+
+#: templates/base.html
+msgid "Menu"
+msgstr "Menu"

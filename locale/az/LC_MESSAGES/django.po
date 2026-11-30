@@ -323,3 +323,11 @@ msgstr "Aşağıda rəyinizi qeyd edin."
 #: .\templates\home.html:275
 msgid "Send Feedback"
 msgstr "Rəyinizi Göndərin"
+
+#: templates/base.html
+msgid "Skip to content"
+msgstr "Məzmuna keç"
+
+#: templates/base.html
+msgid "Menu"
+msgstr "Menyu"
