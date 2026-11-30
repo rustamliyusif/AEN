@@ -376,3 +376,90 @@ msgstr "Dəvət kodun var?"
 
 msgid "Create an account"
 msgstr "Hesab yarat"
+
+msgid "Link name"
+msgstr "Link adı"
+
+msgid "Filled in automatically from the title."
+msgstr "Başlıqdan avtomatik yaradılır."
+
+msgid "One or two sentences. Shown on cards and in link previews."
+msgstr "Bir-iki cümlə. Kartlarda və link önizləməsində görünür."
+
+msgid "Full description"
+msgstr "Tam təsvir"
+
+msgid ""
+"Eligibility, what is covered, how to apply. Shown on the opportunity page. "
+"Leave a blank line between paragraphs."
+msgstr ""
+"Kimlər müraciət edə bilər, nələr qarşılanır, necə müraciət etmək olar. "
+"Fürsət səhifəsində görünür. Abzaslar arasında boş sətir burax."
+
+msgid "Instagram post"
+msgstr "Instagram postu"
+
+msgid "Preview"
+msgstr "Önizləmə"
+
+msgid "Save the opportunity first. The post image will appear here."
+msgstr "Əvvəlcə fürsəti yadda saxla. Post şəkli burada görünəcək."
+
+msgid "Download (AZ)"
+msgstr "Yüklə (AZ)"
+
+msgid "Download (EN)"
+msgstr "Yüklə (EN)"
+
+msgid "Share on WhatsApp"
+msgstr "WhatsApp-da paylaş"
+
+msgid "Link copied"
+msgstr "Link kopyalandı"
+
+msgid "Copy link"
+msgstr "Linki kopyala"
+
+msgid "All opportunities"
+msgstr "Bütün fürsətlər"
+
+msgid "Applications for this opportunity have closed."
+msgstr "Bu fürsət üçün müraciət müddəti bitib."
+
+msgid "Full details and requirements are on the organizer’s page."
+msgstr "Ətraflı məlumat və tələblər təşkilatçının səhifəsindədir."
+
+msgid "Apply on the organizer’s site"
+msgstr "Təşkilatçının saytında müraciət et"
+
+msgid "Know someone who should apply?"
+msgstr "Müraciət etməli olan birini tanıyırsan?"
+
+msgid "More like this"
+msgstr "Oxşar fürsətlər"
+
+msgid "Search opportunities"
+msgstr "Fürsətlərdə axtar"
+
+msgid "Search by title, organizer or country"
+msgstr "Başlıq, təşkilatçı və ya ölkə üzrə axtar"
+
+msgid "Search"
+msgstr "Axtar"
+
+msgid "Ending this week"
+msgstr "Bu həftə bitənlər"
+
+msgid "Nothing matches these filters"
+msgstr "Bu filtrlərə uyğun nəticə yoxdur"
+
+msgid "Try another word or category, or see all open opportunities."
+msgstr "Başqa söz və ya kateqoriya yoxla, ya da bütün açıq fürsətlərə bax."
+
+msgid "Clear filters"
+msgstr "Filtrləri təmizlə"
+
+msgid "%(counter)s opportunity found"
+msgid_plural "%(counter)s opportunities found"
+msgstr[0] "%(counter)s fürsət tapıldı"
+msgstr[1] "%(counter)s fürsət tapıldı"

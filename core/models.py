@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -34,10 +35,12 @@ class Opportunity(models.Model):
         OTHER = 'other', _('Other')
 
     title = models.CharField(_("Title"), max_length=200)
+    slug = models.SlugField(_("Link name"), max_length=80, unique=True, blank=True, help_text=_("Filled in automatically from the title."))
     category = models.CharField(_("Category"), max_length=20, choices=Category.choices, default=Category.SCHOLARSHIP)
     organizer = models.CharField(_("Organizer"), max_length=150, blank=True)
     location = models.CharField(_("Location"), max_length=120, blank=True, help_text=_("Country, city or “Online”."))
-    summary = models.TextField(_("Short description"), max_length=600, blank=True)
+    summary = models.TextField(_("Short description"), max_length=600, blank=True, help_text=_("One or two sentences. Shown on cards and in link previews."))
+    description = models.TextField(_("Full description"), blank=True, help_text=_("Eligibility, what is covered, how to apply. Shown on the opportunity page. Leave a blank line between paragraphs."))
     deadline = models.DateField(_("Deadline"), null=True, blank=True, help_text=_("Leave empty if there is no deadline. Expired opportunities are hidden automatically."))
     url = models.URLField(_("Application link"), max_length=500)
     is_published = models.BooleanField(_("Published"), default=True)
@@ -54,6 +57,15 @@ class Opportunity(models.Model):
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            from .utils import unique_slug
+            self.slug = unique_slug(Opportunity, self.title, self.pk)
+        super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse('core:opportunity_detail', args=[self.slug])
 
     @property
     def is_expired(self):

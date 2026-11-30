@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
@@ -34,18 +35,50 @@ class DeadlineStatusFilter(admin.SimpleListFilter):
 
 @admin.register(Opportunity)
 class OpportunityAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'deadline_display', 'is_published', 'is_featured', 'link')
+    list_display = ('title', 'category', 'deadline_display', 'is_published', 'is_featured', 'link', 'post_links')
     list_editable = ('is_published', 'is_featured')
     list_filter = (DeadlineStatusFilter, 'category', 'is_published', 'is_featured')
     search_fields = ('title', 'organizer', 'location', 'summary')
     date_hierarchy = 'deadline'
     list_per_page = 50
     actions = ('publish', 'unpublish')
+    readonly_fields = ('post_preview',)
     fieldsets = (
         (None, {'fields': ('title', 'category', 'url', 'deadline')}),
-        (_("Details"), {'fields': ('organizer', 'location', 'summary')}),
-        (_("Visibility"), {'fields': ('is_published', 'is_featured')}),
+        (_("Details"), {'fields': ('organizer', 'location', 'summary', 'description')}),
+        (_("Visibility"), {'fields': ('is_published', 'is_featured', 'slug')}),
+        (_("Instagram post"), {'fields': ('post_preview',)}),
     )
+
+    def get_urls(self):
+        from .views import opportunity_post_image
+        custom = [
+            path('<int:pk>/post.png', self.admin_site.admin_view(opportunity_post_image), name='core_opportunity_post'),
+        ]
+        return custom + super().get_urls()
+
+    def _post_url(self, obj, lang, download=False):
+        url = reverse('admin:core_opportunity_post', args=[obj.pk]) + f'?lang={lang}'
+        return url + '&download=1' if download else url
+
+    @admin.display(description=_("Instagram post"))
+    def post_links(self, obj):
+        return format_html(
+            '<a href="{}">AZ</a> · <a href="{}">EN</a>',
+            self._post_url(obj, 'az', True), self._post_url(obj, 'en', True),
+        )
+
+    @admin.display(description=_("Preview"))
+    def post_preview(self, obj):
+        if not obj or not obj.pk:
+            return _("Save the opportunity first. The post image will appear here.")
+        return format_html(
+            '<img src="{}" alt="" style="width:320px;height:320px;border-radius:12px;display:block;margin-bottom:10px">'
+            '<a class="button" href="{}">{}</a> <a class="button" href="{}">{}</a>',
+            self._post_url(obj, 'az') + f'&v={int(obj.updated_at.timestamp())}',
+            self._post_url(obj, 'az', True), _("Download (AZ)"),
+            self._post_url(obj, 'en', True), _("Download (EN)"),
+        )
 
     @admin.display(description=_("Deadline"), ordering='deadline')
     def deadline_display(self, obj):

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ opportunity.title }} | AEN{% endblock %}
+
+{% block meta %}
+  <meta name="description" content="{{ opportunity.summary|default:opportunity.title|truncatechars:160 }}" />
+  <meta property="og:title" content="{{ opportunity.title }}" />
+  <meta property="og:description" content="{{ opportunity.summary|default:opportunity.get_category_display|truncatechars:200 }}" />
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% url 'core:opportunity_og_image' opportunity.slug %}?v={{ opportunity.updated_at|date:'U' }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+{% endblock %}
+
+{% block content %}
+  <article>
+    <header class="bg-mist">
+      <div class="mx-auto max-w-page px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14">
+        <a href="{% url 'core:opportunities' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-ink">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          {% trans "All opportunities" %}
+        </a>
+        <p class="mt-8 text-sm font-semibold text-teal dark:text-sand">{{ opportunity.get_category_display }}</p>
+        <h1 class="mt-3 max-w-4xl text-3xl font-bold leading-tight md:text-5xl">{{ opportunity.title }}</h1>
+        {% if opportunity.organizer or opportunity.location %}
+          <p class="mt-4 text-lg text-muted">{{ opportunity.organizer }}{% if opportunity.organizer and opportunity.location %}, {% endif %}{{ opportunity.location }}</p>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-page gap-10 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
+      <div class="max-w-2xl">
+        {% if opportunity.is_expired %}
+          <p class="mb-8 rounded-2xl bg-red-50 px-5 py-4 font-medium text-red-800 dark:bg-red-950/50 dark:text-red-200">{% trans "Applications for this opportunity have closed." %}</p>
+        {% endif %}
+        {% if opportunity.summary %}
+          <p class="text-xl leading-relaxed">{{ opportunity.summary }}</p>
+        {% endif %}
+        {% if opportunity.description %}
+          <div class="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-muted [&_p]:max-w-prose">{{ opportunity.description|linebreaks|urlize }}</div>
+        {% endif %}
+        {% if not opportunity.summary and not opportunity.description %}
+          <p class="text-muted">{% trans "Full details and requirements are on the organizer’s page." %}</p>
+        {% endif %}
+      </div>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <div class="rounded-3xl border border-line/10 bg-surface p-6 md:p-7">
+          <p class="text-sm font-semibold text-muted">{% trans "Deadline" %}</p>
+          {% with days=opportunity.days_left %}
+            {% if days is None %}
+              <p class="mt-1 font-display text-2xl font-bold">{% trans "No deadline" %}</p>
+            {% else %}
+              <p class="mt-1 font-display text-2xl font-bold">{{ opportunity.deadline|date:"d.m.Y" }}</p>
+              {% if not opportunity.is_expired %}
+                <p class="mt-1 text-sm {% if days <= 7 %}text-red-700 dark:text-red-300{% else %}text-muted{% endif %}">
+                  {% if days == 0 %}{% trans "ends today" %}{% else %}{% blocktrans count days=days %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktrans %}{% endif %}
+                </p>
+              {% endif %}
+            {% endif %}
+          {% endwith %}
+          {% if not opportunity.is_expired %}
+            <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-6 w-full !py-3.5">{% trans "Apply on the organizer’s site" %}</a>
+          {% endif %}
+          <div class="mt-6 border-t border-sand-light pt-6">
+            <p class="mb-3 text-sm font-semibold text-muted">{% trans "Know someone who should apply?" %}</p>
+            {% with share_text=opportunity.title %}{% include '_share.html' %}{% endwith %}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {% if related %}
+      <section class="bg-sand-pale">
+        <div class="mx-auto max-w-page px-5 py-16 md:px-8 md:py-20">
+          <h2 class="text-2xl font-bold md:text-3xl">{% trans "More like this" %}</h2>
+          <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {% for opportunity in related %}
+              {% include '_opportunity_card.html' %}
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  </article>
+{% endblock %}

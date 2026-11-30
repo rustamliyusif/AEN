@@ -7,13 +7,19 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from django.core.cache import cache
-from django.http import Http404
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from django.utils.translation import get_language
+from django.views.decorators.cache import cache_page
 from django.shortcuts import redirect, render
 from django.utils.html import escape, linebreaks
 from django.utils.translation import gettext as _
 
 from .forms import AdminSignupForm, FeedbackForm
+from .images import render_og, render_post, to_png
 from .models import Opportunity
+from .utils import az_fold
 
 logger = logging.getLogger(__name__)
 
@@ -60,17 +66,69 @@ def home(request):
 
 def opportunities(request):
     category = request.GET.get('category', '')
+    query = request.GET.get('q', '').strip()
+    ending = request.GET.get('ending', '')
     valid = dict(Opportunity.Category.choices)
+
     items = Opportunity.objects.visible()
     if category in valid:
         items = items.filter(category=category)
     else:
         category = ''
+    if ending == 'week':
+        today = timezone.localdate()
+        items = items.filter(deadline__gte=today, deadline__lte=today + timezone.timedelta(days=7))
+    else:
+        ending = ''
+
+    items = list(items)
+    if query:
+        needle = az_fold(query)
+        items = [
+            o for o in items
+            if needle in az_fold(' '.join([o.title, o.organizer, o.location, o.summary, o.description]))
+        ]
+
     return render(request, 'opportunities.html', {
         'opportunities': items,
         'categories': Opportunity.Category.choices,
         'active_category': category,
+        'query': query,
+        'ending': ending,
+        'has_filters': bool(category or query or ending),
     })
+
+
+def opportunity_detail(request, slug):
+    opportunity = get_object_or_404(Opportunity, slug=slug, is_published=True)
+    related = Opportunity.objects.visible().filter(category=opportunity.category).exclude(pk=opportunity.pk)[:3]
+    return render(request, 'opportunity_detail.html', {
+        'opportunity': opportunity,
+        'related': related,
+        'share_url': request.build_absolute_uri(opportunity.get_absolute_url()),
+    })
+
+
+def _image_response(img, filename=None):
+    response = HttpResponse(to_png(img), content_type='image/png')
+    if filename:
+        response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    return response
+
+
+@cache_page(60 * 60)
+def opportunity_og_image(request, slug):
+    opportunity = get_object_or_404(Opportunity, slug=slug, is_published=True)
+    return _image_response(render_og(opportunity, request.get_host(), get_language() or 'az'))
+
+
+def opportunity_post_image(request, pk):
+    opportunity = get_object_or_404(Opportunity, pk=pk)
+    lang = request.GET.get('lang', 'az')
+    if lang not in ('az', 'en'):
+        lang = 'az'
+    filename = f'aen-{opportunity.slug}-{lang}.png' if request.GET.get('download') else None
+    return _image_response(render_post(opportunity, request.get_host(), lang), filename)
 
 
 EDITOR_GROUP = 'Editors'

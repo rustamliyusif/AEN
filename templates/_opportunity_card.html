@@ -1,7 +1,9 @@
 {% load i18n %}
-<article class="flex flex-col rounded-3xl border border-line/10 bg-surface p-6 md:p-7">
+<article class="relative flex flex-col rounded-3xl border border-line/10 bg-surface p-6 transition-colors hover:border-line/25 md:p-7">
   <p class="text-sm font-semibold text-teal dark:text-sand">{{ opportunity.get_category_display }}</p>
-  <h3 class="mt-2 text-lg font-semibold leading-snug">{{ opportunity.title }}</h3>
+  <h3 class="mt-2 text-lg font-semibold leading-snug">
+    <a href="{{ opportunity.get_absolute_url }}" class="after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:underline hover:decoration-sand hover:decoration-2 hover:underline-offset-4">{{ opportunity.title }}</a>
+  </h3>
   {% if opportunity.organizer or opportunity.location %}
     <p class="mt-2 text-sm text-muted">{{ opportunity.organizer }}{% if opportunity.organizer and opportunity.location %}, {% endif %}{{ opportunity.location }}</p>
   {% endif %}
@@ -9,7 +11,7 @@
     <p class="mt-4 text-[0.95rem] leading-relaxed text-muted">{{ opportunity.summary|truncatechars:220 }}</p>
   {% endif %}
   <div class="min-h-6 flex-1" aria-hidden="true"></div>
-  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-sand-light pt-5">
+  <div class="border-t border-sand-light pt-5">
     <p class="text-sm">
       {% with days=opportunity.days_left %}
         {% if days is None %}
@@ -22,6 +24,12 @@
         {% endif %}
       {% endwith %}
     </p>
-    <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" class="btn-pine !px-5 !py-2.5 text-sm">{% trans "Apply" %}</a>
+    <div class="relative z-10 mt-4 flex items-center justify-between gap-2">
+      <button type="button" class="share-button rounded-full p-2.5 text-muted transition-colors hover:bg-mist hover:text-ink" data-url="{{ request.scheme }}://{{ request.get_host }}{{ opportunity.get_absolute_url }}" data-title="{{ opportunity.title }}" data-copied="{% trans "Link copied" %}" aria-label="{% trans "Copy link" %}" title="{% trans "Copy link" %}">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+        <span class="sr-only">{% trans "Copy link" %}</span>
+      </button>
+      <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" class="btn-pine !px-5 !py-2.5 text-sm">{% trans "Apply" %}</a>
+    </div>
   </div>
 </article>

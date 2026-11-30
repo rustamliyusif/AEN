@@ -9,17 +9,36 @@
       <h1 class="text-3xl font-bold leading-tight md:text-5xl">{% trans "Open opportunities" %}</h1>
       <p class="mt-4 max-w-xl text-lg text-muted">{% trans "Calls that are still open, sorted by deadline. Expired ones are removed automatically." %}</p>
 
-      <nav class="mt-8 flex flex-wrap gap-2" aria-label="{% trans "Category" %}">
-        <a href="{% url 'core:opportunities' %}" class="rounded-full px-4 py-2 text-sm font-semibold transition-colors {% if not active_category %}bg-pine text-white dark:bg-sand dark:text-pine-deep{% else %}bg-surface text-muted hover:text-ink{% endif %}" {% if not active_category %}aria-current="page"{% endif %}>{% trans "All" %}</a>
+      <form method="get" action="{% url 'core:opportunities' %}" class="mt-8 max-w-xl" role="search">
+        {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}" />{% endif %}
+        {% if ending %}<input type="hidden" name="ending" value="{{ ending }}" />{% endif %}
+        <label for="opp-search" class="sr-only">{% trans "Search opportunities" %}</label>
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="opp-search" type="search" name="q" value="{{ query }}" placeholder="{% trans "Search by title, organizer or country" %}" class="field !rounded-full !pl-14 !pr-28" />
+          <button type="submit" class="btn-pine absolute right-1.5 top-1/2 -translate-y-1/2 !px-5 !py-2 text-sm">{% trans "Search" %}</button>
+        </div>
+      </form>
+
+      <nav class="mt-6 flex flex-wrap gap-2" aria-label="{% trans "Category" %}">
+        {% with q=query|urlencode %}
+        <a href="?{% if query %}q={{ q }}&amp;{% endif %}{% if ending %}ending={{ ending }}{% endif %}" class="rounded-full px-4 py-2 text-sm font-semibold transition-colors {% if not active_category %}bg-pine text-white dark:bg-sand dark:text-pine-deep{% else %}bg-surface text-muted hover:text-ink{% endif %}" {% if not active_category %}aria-current="page"{% endif %}>{% trans "All" %}</a>
         {% for value, label in categories %}
-          <a href="?category={{ value }}" class="rounded-full px-4 py-2 text-sm font-semibold transition-colors {% if active_category == value %}bg-pine text-white dark:bg-sand dark:text-pine-deep{% else %}bg-surface text-muted hover:text-ink{% endif %}" {% if active_category == value %}aria-current="page"{% endif %}>{{ label }}</a>
+          <a href="?category={{ value }}{% if query %}&amp;q={{ q }}{% endif %}{% if ending %}&amp;ending={{ ending }}{% endif %}" class="rounded-full px-4 py-2 text-sm font-semibold transition-colors {% if active_category == value %}bg-pine text-white dark:bg-sand dark:text-pine-deep{% else %}bg-surface text-muted hover:text-ink{% endif %}" {% if active_category == value %}aria-current="page"{% endif %}>{{ label }}</a>
         {% endfor %}
+        <span class="mx-1 hidden w-px self-stretch bg-line/15 sm:block" aria-hidden="true"></span>
+        <a href="?{% if active_category %}category={{ active_category }}&amp;{% endif %}{% if query %}q={{ q }}&amp;{% endif %}{% if not ending %}ending=week{% endif %}" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors {% if ending %}bg-red-700 text-white dark:bg-red-300 dark:text-pine-deep{% else %}bg-surface text-muted hover:text-ink{% endif %}" {% if ending %}aria-current="page"{% endif %}>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 3h5"/></svg>
+          {% trans "Ending this week" %}
+        </a>
+        {% endwith %}
       </nav>
     </div>
   </section>
 
   <section class="mx-auto max-w-page px-5 py-12 md:px-8 md:py-16">
     {% if opportunities %}
+      {% if has_filters %}<p class="mb-6 text-sm font-semibold text-muted">{% blocktrans count counter=opportunities|length %}{{ counter }} opportunity found{% plural %}{{ counter }} opportunities found{% endblocktrans %}</p>{% endif %}
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {% for opportunity in opportunities %}
           {% include '_opportunity_card.html' %}
@@ -27,9 +46,15 @@
       </div>
     {% else %}
       <div class="max-w-xl rounded-3xl border border-line/10 bg-surface p-8">
-        <h2 class="text-xl font-semibold">{% trans "No open opportunities here right now" %}</h2>
-        <p class="mt-3 text-muted">{% trans "New calls are posted to the WhatsApp channel first. Join it to see them as soon as they come out." %}</p>
-        <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-6">{% trans "Join the WhatsApp channel" %}</a>
+        {% if has_filters %}
+          <h2 class="text-xl font-semibold">{% trans "Nothing matches these filters" %}</h2>
+          <p class="mt-3 text-muted">{% trans "Try another word or category, or see all open opportunities." %}</p>
+          <a href="{% url 'core:opportunities' %}" class="btn-pine mt-6">{% trans "Clear filters" %}</a>
+        {% else %}
+          <h2 class="text-xl font-semibold">{% trans "No open opportunities here right now" %}</h2>
+          <p class="mt-3 text-muted">{% trans "New calls are posted to the WhatsApp channel first. Join it to see them as soon as they come out." %}</p>
+          <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-6">{% trans "Join the WhatsApp channel" %}</a>
+        {% endif %}
       </div>
     {% endif %}
   </section>

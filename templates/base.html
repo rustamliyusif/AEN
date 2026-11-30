@@ -5,12 +5,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}{% trans "AEN: scholarships, exchanges and opportunities for young people" %}{% endblock %}</title>
+  {% block meta %}
   <meta name="description" content="{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}" />
-  <meta name="theme-color" content="#2F4542" />
   <meta property="og:title" content="{% trans "AEN: scholarships, exchanges and opportunities for young people" %}" />
   <meta property="og:description" content="{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}" />
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}" />
+  {% endblock %}
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ request.build_absolute_uri }}" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="{% static 'images/favicon.ico' %}" sizes="any" />
   <link rel="icon" type="image/png" href="{% static 'images/favicon-32.png' %}" sizes="32x32" />
@@ -138,7 +141,38 @@
     </div>
   </footer>
 
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-page opacity-0 shadow-lg transition-opacity" role="status" aria-live="polite"></div>
+
   <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var timer;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.remove('opacity-0');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.add('opacity-0'); }, 2200);
+      }
+      function copy(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        var area = document.createElement('textarea');
+        area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0';
+        document.body.appendChild(area); area.select();
+        try { document.execCommand('copy'); } finally { document.body.removeChild(area); }
+        return Promise.resolve();
+      }
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest('.share-button');
+        if (!button) return;
+        var url = button.dataset.url;
+        var touch = window.matchMedia('(pointer: coarse)').matches;
+        if (touch && navigator.share) {
+          navigator.share({ title: button.dataset.title, url: url }).catch(function () {});
+          return;
+        }
+        copy(url).then(function () { showToast(button.dataset.copied); });
+      });
+    })();
     (function () {
       var button = document.getElementById('theme-toggle');
       if (!button) return;

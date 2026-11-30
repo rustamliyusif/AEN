@@ -380,3 +380,90 @@ msgstr "Have an invite code?"
 
 msgid "Create an account"
 msgstr "Create an account"
+
+msgid "Link name"
+msgstr "Link name"
+
+msgid "Filled in automatically from the title."
+msgstr "Filled in automatically from the title."
+
+msgid "One or two sentences. Shown on cards and in link previews."
+msgstr "One or two sentences. Shown on cards and in link previews."
+
+msgid "Full description"
+msgstr "Full description"
+
+msgid ""
+"Eligibility, what is covered, how to apply. Shown on the opportunity page. "
+"Leave a blank line between paragraphs."
+msgstr ""
+"Eligibility, what is covered, how to apply. Shown on the opportunity page. "
+"Leave a blank line between paragraphs."
+
+msgid "Instagram post"
+msgstr "Instagram post"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Save the opportunity first. The post image will appear here."
+msgstr "Save the opportunity first. The post image will appear here."
+
+msgid "Download (AZ)"
+msgstr "Download (AZ)"
+
+msgid "Download (EN)"
+msgstr "Download (EN)"
+
+msgid "Share on WhatsApp"
+msgstr "Share on WhatsApp"
+
+msgid "Link copied"
+msgstr "Link copied"
+
+msgid "Copy link"
+msgstr "Copy link"
+
+msgid "All opportunities"
+msgstr "All opportunities"
+
+msgid "Applications for this opportunity have closed."
+msgstr "Applications for this opportunity have closed."
+
+msgid "Full details and requirements are on the organizer’s page."
+msgstr "Full details and requirements are on the organizer’s page."
+
+msgid "Apply on the organizer’s site"
+msgstr "Apply on the organizer’s site"
+
+msgid "Know someone who should apply?"
+msgstr "Know someone who should apply?"
+
+msgid "More like this"
+msgstr "More like this"
+
+msgid "Search opportunities"
+msgstr "Search opportunities"
+
+msgid "Search by title, organizer or country"
+msgstr "Search by title, organizer or country"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Ending this week"
+msgstr "Ending this week"
+
+msgid "Nothing matches these filters"
+msgstr "Nothing matches these filters"
+
+msgid "Try another word or category, or see all open opportunities."
+msgstr "Try another word or category, or see all open opportunities."
+
+msgid "Clear filters"
+msgstr "Clear filters"
+
+msgid "%(counter)s opportunity found"
+msgid_plural "%(counter)s opportunities found"
+msgstr[0] "%(counter)s opportunity found"
+msgstr[1] "%(counter)s opportunities found"
