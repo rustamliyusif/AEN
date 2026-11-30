@@ -3,11 +3,14 @@ from django.conf import settings
 
 def site_links(request):
     social = [
-        ('Instagram', getattr(settings, 'INSTAGRAM_URL', '')),
-        ('LinkedIn', getattr(settings, 'LINKEDIN_URL', '')),
-        ('Telegram', getattr(settings, 'TELEGRAM_URL', '')),
+        ('Instagram', getattr(settings, 'INSTAGRAM_URL', ''), 'images/icon-instagram.png'),
+        ('LinkedIn', getattr(settings, 'LINKEDIN_URL', ''), 'images/icon-linkedin.png'),
+        ('Telegram', getattr(settings, 'TELEGRAM_URL', ''), ''),
     ]
     return {
         'WHATSAPP_CHANNEL_URL': getattr(settings, 'WHATSAPP_CHANNEL_URL', ''),
-        'SOCIAL_LINKS': [(name, url) for name, url in social if url],
+        'SOCIAL_LINKS': [
+            {'name': name, 'url': url, 'icon': icon}
+            for name, url, icon in social if url
+        ],
     }
