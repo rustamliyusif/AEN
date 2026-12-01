@@ -589,3 +589,34 @@ msgstr[1] "%(days)s gün"
 
 msgid "%(shares)s shares"
 msgstr "%(shares)s paylaşma"
+
+msgid "Admin access code"
+msgstr "Admin giriş kodu"
+
+msgid "Access code"
+msgstr "Giriş kodu"
+
+msgid "New access code"
+msgstr "Yeni giriş kodu"
+
+msgid ""
+"At least 10 characters. Leave empty to keep the current code. Everyone who "
+"knows the old code loses access when you change it."
+msgstr ""
+"Ən azı 10 simvol. Hazırkı kodu saxlamaq üçün boş burax. Kodu dəyişəndə köhnə"
+" kodu bilən hər kəs girişini itirir."
+
+msgid "This access code is not valid."
+msgstr "Bu giriş kodu yanlışdır."
+
+msgid "Log in with code"
+msgstr "Kodla daxil ol"
+
+msgid "Log in with username and password"
+msgstr "İstifadəçi adı və parolla daxil ol"
+
+msgid "A code is set. Last changed: %(date)s"
+msgstr "Kod təyin olunub. Son dəyişiklik: %(date)s"
+
+msgid "No code is set yet. Logging in with a code is turned off."
+msgstr "Hələ kod təyin olunmayıb. Kodla giriş söndürülüb."

@@ -2,8 +2,23 @@
 {% load i18n %}
 
 {% block content %}
-  {{ block.super }}
-  {% if ADMIN_SIGNUP_ENABLED %}
-    <p style="text-align:center;margin-top:18px;">{% trans "Have an invite code?" %} <a href="{% url 'core:admin_signup' %}">{% trans "Create an account" %}</a></p>
+  {% if ADMIN_CODE_ENABLED %}
+    <form action="{% url 'core:admin_code_login' %}" method="post" class="aen-code-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="form-row">
+        <label class="required" for="id_code">{% translate "Access code" %}:</label>
+        <input type="password" name="code" id="id_code" autocomplete="off" required autofocus>
+      </div>
+      <div class="submit-row">
+        <input type="submit" value="{% translate "Log in with code" %}">
+      </div>
+    </form>
+    <details class="aen-password-login">
+      <summary>{% translate "Log in with username and password" %}</summary>
+      {{ block.super }}
+    </details>
+  {% else %}
+    {{ block.super }}
   {% endif %}
 {% endblock %}

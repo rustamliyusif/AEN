@@ -4,7 +4,8 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from .models import Feedback, Opportunity
+from .forms import AccessCodeAdminForm
+from .models import AccessCode, Feedback, Opportunity
 
 admin.site.site_header = _("AEN admin")
 admin.site.site_title = _("AEN admin")
@@ -114,6 +115,39 @@ class FeedbackAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+
+@admin.register(AccessCode)
+class AccessCodeAdmin(admin.ModelAdmin):
+    form = AccessCodeAdminForm
+    fields = ('status', 'new_code')
+    readonly_fields = ('status',)
+
+    @admin.display(description=_("Status"))
+    def status(self, obj):
+        if obj and obj.code_hash:
+            return _("A code is set. Last changed: %(date)s") % {'date': timezone.localtime(obj.updated_at).strftime('%d.%m.%Y %H:%M')}
+        return _("No code is set yet. Logging in with a code is turned off.")
+
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        from django.shortcuts import redirect
+        obj = AccessCode.current()
+        return redirect('admin:core_accesscode_change', obj.pk)
 
 
 _original_get_urls = admin.site.get_urls

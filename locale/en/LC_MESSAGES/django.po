@@ -593,3 +593,34 @@ msgstr[1] "%(days)s days"
 
 msgid "%(shares)s shares"
 msgstr "%(shares)s shares"
+
+msgid "Admin access code"
+msgstr "Admin access code"
+
+msgid "Access code"
+msgstr "Access code"
+
+msgid "New access code"
+msgstr "New access code"
+
+msgid ""
+"At least 10 characters. Leave empty to keep the current code. Everyone who "
+"knows the old code loses access when you change it."
+msgstr ""
+"At least 10 characters. Leave empty to keep the current code. Everyone who "
+"knows the old code loses access when you change it."
+
+msgid "This access code is not valid."
+msgstr "This access code is not valid."
+
+msgid "Log in with code"
+msgstr "Log in with code"
+
+msgid "Log in with username and password"
+msgstr "Log in with username and password"
+
+msgid "A code is set. Last changed: %(date)s"
+msgstr "A code is set. Last changed: %(date)s"
+
+msgid "No code is set yet. Logging in with a code is turned off."
+msgstr "No code is set yet. Logging in with a code is turned off."

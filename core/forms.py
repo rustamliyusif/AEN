@@ -1,8 +1,7 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
 from django.utils.translation import gettext_lazy as _
 
-from .models import Feedback
+from .models import AccessCode, Feedback
 
 
 class FeedbackForm(forms.ModelForm):
@@ -37,17 +36,31 @@ class FeedbackForm(forms.ModelForm):
         }
 
 
-class AdminSignupForm(UserCreationForm):
-    email = forms.EmailField(label=_('Email'))
-    invite_code = forms.CharField(label=_('Invite code'), widget=forms.PasswordInput(render_value=True))
 
-    class Meta(UserCreationForm.Meta):
-        fields = ('username', 'email')
+class AccessCodeForm(forms.Form):
+    code = forms.CharField(
+        label=_('Access code'),
+        widget=forms.PasswordInput(attrs={'autocomplete': 'off', 'autofocus': True}),
+    )
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.widget.attrs['class'] = 'field'
-        self.fields['username'].widget.attrs['autocomplete'] = 'username'
-        self.fields['email'].widget.attrs['autocomplete'] = 'email'
-        self.fields['invite_code'].widget.attrs['autocomplete'] = 'off'
+
+class AccessCodeAdminForm(forms.ModelForm):
+    new_code = forms.CharField(
+        label=_('New access code'),
+        required=False,
+        min_length=10,
+        widget=forms.PasswordInput(attrs={'autocomplete': 'new-password'}),
+        help_text=_('At least 10 characters. Leave empty to keep the current code. Everyone who knows the old code loses access when you change it.'),
+    )
+
+    class Meta:
+        model = AccessCode
+        fields = []
+
+    def save(self, commit=True):
+        obj = super().save(commit=False)
+        if self.cleaned_data.get('new_code'):
+            obj.set_code(self.cleaned_data['new_code'])
+        if commit:
+            obj.save()
+        return obj

@@ -188,5 +188,3 @@ INSTAGRAM_URL = os.environ.get('INSTAGRAM_URL', 'https://www.instagram.com/aen.g
 LINKEDIN_URL = os.environ.get('LINKEDIN_URL', 'https://www.linkedin.com/company/aen-academic-exchance-program/')
 TELEGRAM_URL = os.environ.get('TELEGRAM_URL', '')
 
-# Invite code for creating editor accounts at /admin-signup/ (empty disables signup)
-ADMIN_INVITE_CODE = os.environ.get('ADMIN_INVITE_CODE', '')

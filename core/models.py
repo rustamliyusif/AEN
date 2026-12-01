@@ -117,3 +117,28 @@ class Click(models.Model):
     class Meta:
         verbose_name = _("Click")
         verbose_name_plural = _("Clicks")
+
+
+class AccessCode(models.Model):
+    code_hash = models.CharField(max_length=256, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Admin access code")
+        verbose_name_plural = _("Admin access code")
+
+    def __str__(self):
+        return str(_("Admin access code"))
+
+    @classmethod
+    def current(cls):
+        obj, _created = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def set_code(self, raw):
+        from django.contrib.auth.hashers import make_password
+        self.code_hash = make_password(raw)
+
+    def check_code(self, raw):
+        from django.contrib.auth.hashers import check_password
+        return bool(self.code_hash) and check_password(raw, self.code_hash)

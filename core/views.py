@@ -1,16 +1,17 @@
-import hmac
 import logging
 
 import resend
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import get_user_model, login
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.http import Http404, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.shortcuts import get_object_or_404
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from django.utils.translation import get_language
 from django.views.decorators.cache import cache_page
@@ -18,10 +19,10 @@ from django.shortcuts import redirect, render
 from django.utils.html import escape, linebreaks
 from django.utils.translation import gettext as _
 
-from .forms import AdminSignupForm, FeedbackForm
+from .forms import AccessCodeForm, FeedbackForm
 from .analytics import record_click, visitor_id
 from .images import render_og, render_post, to_png
-from .models import Opportunity
+from .models import AccessCode, Opportunity
 from .utils import az_fold
 
 logger = logging.getLogger(__name__)
@@ -135,8 +136,9 @@ def opportunity_post_image(request, pk):
 
 
 EDITOR_GROUP = 'Editors'
-SIGNUP_MAX_ATTEMPTS = 5
-SIGNUP_WINDOW_SECONDS = 60 * 60
+CODE_USERNAME = 'aen-editor'
+CODE_MAX_ATTEMPTS = 5
+CODE_WINDOW_SECONDS = 60 * 60
 
 
 def _client_ip(request):
@@ -144,35 +146,42 @@ def _client_ip(request):
     return forwarded.split(',')[0].strip() or request.META.get('REMOTE_ADDR', '')
 
 
-def admin_signup(request):
-    code = settings.ADMIN_INVITE_CODE
-    if not code:
-        raise Http404
+def _code_user():
+    User = get_user_model()
+    user, created = User.objects.get_or_create(username=CODE_USERNAME, defaults={'is_staff': True, 'first_name': 'AEN'})
+    if created:
+        user.set_unusable_password()
+    user.is_staff = True
+    user.is_superuser = False
+    user.is_active = True
+    user.save()
+    group = Group.objects.filter(name=EDITOR_GROUP).first()
+    if group:
+        user.groups.add(group)
+    return user
 
-    attempts_key = f'admin-signup-attempts:{_client_ip(request)}'
+
+@require_POST
+def admin_code_login(request):
+    attempts_key = f'admin-code-attempts:{_client_ip(request)}'
     attempts = cache.get(attempts_key, 0)
-    blocked = attempts >= SIGNUP_MAX_ATTEMPTS
+    if attempts >= CODE_MAX_ATTEMPTS:
+        messages.error(request, _('Too many wrong attempts. Try again in an hour.'))
+        return redirect('admin:login')
 
-    if request.method == 'POST' and not blocked:
-        form = AdminSignupForm(request.POST)
-        if form.is_valid():
-            if hmac.compare_digest(form.cleaned_data['invite_code'].strip(), code):
-                user = form.save(commit=False)
-                user.email = form.cleaned_data['email']
-                user.is_staff = True
-                user.save()
-                group = Group.objects.filter(name=EDITOR_GROUP).first()
-                if group:
-                    user.groups.add(group)
-                cache.delete(attempts_key)
-                login(request, user, backend='django.contrib.auth.backends.ModelBackend')
-                return redirect('admin:index')
-            cache.set(attempts_key, attempts + 1, SIGNUP_WINDOW_SECONDS)
-            form.add_error('invite_code', _('This invite code is not valid.'))
-    else:
-        form = AdminSignupForm()
+    form = AccessCodeForm(request.POST)
+    access = AccessCode.objects.filter(pk=1).first()
+    if form.is_valid() and access and access.check_code(form.cleaned_data['code'].strip()):
+        cache.delete(attempts_key)
+        login(request, _code_user(), backend='django.contrib.auth.backends.ModelBackend')
+        next_url = request.POST.get('next', '')
+        if not url_has_allowed_host_and_scheme(next_url, {request.get_host()}, require_https=request.is_secure()):
+            next_url = reverse('admin:index')
+        return redirect(next_url)
 
-    return render(request, 'admin_signup.html', {'form': form, 'blocked': blocked})
+    cache.set(attempts_key, attempts + 1, CODE_WINDOW_SECONDS)
+    messages.error(request, _('This access code is not valid.'))
+    return redirect('admin:login')
 
 
 @csrf_exempt
