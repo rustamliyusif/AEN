@@ -689,10 +689,10 @@ msgid "Shown after the game ends. Optional."
 msgstr "Oyun bitəndən sonra göstərilir. İstəyə bağlı."
 
 msgid "Word of the day"
-msgstr "Gündün sözü"
+msgstr "Günün sözü"
 
 msgid "Words of the day"
-msgstr "Gündün sözləri"
+msgstr "Günün sözləri"
 
 msgid "Use exactly 5 letters of the Azerbaijani alphabet."
 msgstr "Azərbaycan əlifbasından düz 5 hərf istifadə et."
