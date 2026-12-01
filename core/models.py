@@ -144,3 +144,37 @@ class AccessCode(models.Model):
     def check_code(self, raw):
         from django.contrib.auth.hashers import check_password
         return bool(self.code_hash) and check_password(raw, self.code_hash)
+
+
+class DailyWord(models.Model):
+    day = models.DateField(_("Date"), unique=True)
+    word = models.CharField(_("Word"), max_length=5, help_text=_("Exactly 5 Azerbaijani letters."))
+    meaning = models.CharField(_("Meaning"), max_length=200, blank=True, help_text=_("Shown after the game ends. Optional."))
+
+    class Meta:
+        verbose_name = _("Word of the day")
+        verbose_name_plural = _("Words of the day")
+        ordering = ['-day']
+
+    def __str__(self):
+        return f'{self.day:%d.%m.%Y} — {self.word.upper()}'
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        from .wordgame import is_valid_word, normalize
+        self.word = normalize(self.word)
+        if not is_valid_word(self.word):
+            raise ValidationError({'word': _('Use exactly 5 letters of the Azerbaijani alphabet.')})
+
+
+class WordPlay(models.Model):
+    day = models.DateField(db_index=True)
+    visitor = models.CharField(max_length=16)
+    solved = models.BooleanField(default=False)
+    tries = models.PositiveSmallIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [('day', 'visitor')]
+        verbose_name = _("Word game result")
+        verbose_name_plural = _("Word game results")

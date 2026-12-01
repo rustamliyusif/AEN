@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .forms import AccessCodeAdminForm, OpportunityAdminForm
 from .telegram import TelegramError, is_configured as telegram_configured, send_opportunity
-from .models import AccessCode, Feedback, Opportunity
+from .models import AccessCode, DailyWord, Feedback, Opportunity
 
 admin.site.site_header = _("AEN admin")
 admin.site.site_title = _("AEN admin")
@@ -194,6 +194,27 @@ class AccessCodeAdmin(admin.ModelAdmin):
         from django.shortcuts import redirect
         obj = AccessCode.current()
         return redirect('admin:core_accesscode_change', obj.pk)
+
+
+@admin.register(DailyWord)
+class DailyWordAdmin(admin.ModelAdmin):
+    list_display = ('day', 'word_upper', 'meaning')
+    date_hierarchy = 'day'
+
+    @admin.display(description=_("Word"), ordering='word')
+    def word_upper(self, obj):
+        return obj.word.upper()
+
+    def changelist_view(self, request, extra_context=None):
+        from .wordgame import builtin_word
+        today = timezone.localdate()
+        upcoming = []
+        for n in range(7):
+            day = today + timezone.timedelta(days=n)
+            custom = DailyWord.objects.filter(day=day).first()
+            upcoming.append((day, (custom.word if custom else builtin_word(day)).upper(), bool(custom)))
+        extra_context = {**(extra_context or {}), 'upcoming_words': upcoming}
+        return super().changelist_view(request, extra_context)
 
 
 _original_get_urls = admin.site.get_urls

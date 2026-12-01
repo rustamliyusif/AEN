@@ -22,8 +22,9 @@ from django.utils.translation import gettext as _
 from .forms import AccessCodeForm, FeedbackForm
 from .analytics import record_click, visitor_id
 from .images import render_og, render_post, to_png
-from .models import AccessCode, Opportunity
+from .models import AccessCode, Opportunity, WordPlay
 from .utils import az_fold
+from . import wordgame
 
 logger = logging.getLogger(__name__)
 
@@ -193,3 +194,48 @@ def track_click(request):
         cache.set(key, count + 1, 60 * 60)
         record_click(request, request.POST.get('kind', ''), request.POST.get('opportunity', ''), request.POST.get('path', ''))
     return HttpResponse(status=204)
+
+
+def word_game(request):
+    today = timezone.localdate()
+    return render(request, 'word_game.html', {
+        'puzzle': wordgame.puzzle_number(today),
+        'game_day': today.isoformat(),
+        'length': wordgame.LENGTH,
+        'max_tries': wordgame.MAX_TRIES,
+    })
+
+
+@require_POST
+def word_check(request):
+    import json
+    from django.http import JsonResponse
+    try:
+        data = json.loads(request.body or '{}')
+    except ValueError:
+        return JsonResponse({'error': 'bad_request'}, status=400)
+    today = timezone.localdate()
+    if data.get('day') != today.isoformat():
+        return JsonResponse({'error': 'new_day'}, status=409)
+    guess = wordgame.normalize(data.get('guess', ''))
+    if not wordgame.is_valid_word(guess):
+        return JsonResponse({'error': 'invalid'}, status=400)
+    try:
+        attempt = max(1, min(wordgame.MAX_TRIES, int(data.get('attempt', 1))))
+    except (TypeError, ValueError):
+        attempt = 1
+    answer, meaning = wordgame.word_for(today)
+    result = wordgame.evaluate(guess, answer)
+    solved = all(r == 'correct' for r in result)
+    finished = solved or attempt >= wordgame.MAX_TRIES
+    payload = {'result': result, 'solved': solved, 'finished': finished}
+    if finished:
+        payload['answer'] = answer
+        payload['meaning'] = meaning
+        from .analytics import is_bot
+        if not is_bot(request):
+            WordPlay.objects.get_or_create(
+                day=today, visitor=visitor_id(request),
+                defaults={'solved': solved, 'tries': attempt},
+            )
+    return JsonResponse(payload)

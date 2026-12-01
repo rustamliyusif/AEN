@@ -138,7 +138,23 @@
     </div>
   </section>
 
-  <section id="join" class="mx-auto max-w-page px-5 py-20 md:px-8 md:py-28">
+  <section class="mx-auto max-w-page px-5 pt-20 md:px-8 md:pt-28">
+    <div class="flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-line/10 bg-surface p-7 sm:p-10 md:flex-row md:items-center">
+      <div class="flex items-center gap-5">
+        <div class="hidden shrink-0 grid-cols-3 gap-1 sm:grid" aria-hidden="true">
+          <span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-sand"></span><span class="h-7 w-7 rounded-md bg-muted/40"></span>
+          <span class="h-7 w-7 rounded-md bg-muted/40"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-sand"></span>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold leading-tight md:text-3xl">{% trans "Word of the day" %}</h2>
+          <p class="mt-2 max-w-lg text-muted">{% trans "Guess the Azerbaijani word of the day in six tries. A new word every day." %}</p>
+        </div>
+      </div>
+      <a href="{% url 'core:word_game' %}" class="btn-pine shrink-0 !px-7 !py-3.5">{% trans "Play today’s word" %}</a>
+    </div>
+  </section>
+
+  <section id="join" class="mx-auto max-w-page px-5 py-16 md:px-8 md:py-20">
     <div class="relative overflow-hidden rounded-[2rem] bg-pine px-7 dark:ring-1 dark:ring-white/10 py-14 text-white sm:px-12 md:px-16 md:py-20">
       <img src="{% static 'images/logo-light.png' %}" alt="" aria-hidden="true" class="pointer-events-none absolute -right-16 top-1/2 hidden w-[26rem] -translate-y-1/2 opacity-[0.12] md:block" />
       <div class="relative max-w-xl">

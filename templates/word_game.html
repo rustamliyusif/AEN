@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Word of the day" %} | AEN{% endblock %}
+
+{% block meta %}
+  <meta name="description" content="{% trans "Guess the Azerbaijani word of the day in six tries. A new word every day." %}" />
+  <meta property="og:title" content="{% trans "Word of the day" %} #{{ puzzle }} | AEN" />
+  <meta property="og:description" content="{% trans "Guess the Azerbaijani word of the day in six tries. A new word every day." %}" />
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'images/og-image.png' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-page px-5 pb-16 pt-8 md:px-8 md:pt-12">
+  <div class="mx-auto max-w-md">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold leading-tight md:text-3xl">{% trans "Word of the day" %}</h1>
+        <p class="mt-1 text-muted">#{{ puzzle }} · {% trans "Guess the 5-letter word in 6 tries" %}</p>
+      </div>
+      <button type="button" id="wg-help-open" class="rounded-full border border-line/15 px-4 py-2 text-sm font-semibold text-muted hover:bg-mist hover:text-ink">{% trans "How to play" %}</button>
+    </div>
+
+    <div id="wg-board" lang="az" class="mx-auto mt-7 grid max-w-[330px] gap-1.5" style="grid-template-rows: repeat({{ max_tries }}, 1fr);" aria-label="{% trans "Game board" %}" role="grid"></div>
+    <p id="wg-live" class="sr-only" aria-live="polite"></p>
+  </div>
+
+  <div id="wg-keyboard" lang="az" class="mx-auto mt-7 max-w-xl select-none" aria-label="{% trans "Keyboard" %}"></div>
+
+  <div id="wg-result" class="mx-auto mt-8 hidden max-w-md rounded-3xl border border-line/10 bg-surface p-6 text-center md:p-7">
+    <p id="wg-result-title" class="font-display text-xl font-bold"></p>
+    <p id="wg-result-word" lang="az" class="mt-3 font-display text-3xl font-bold tracking-[0.18em] text-brand"></p>
+    <p id="wg-result-meaning" class="mt-2 text-muted"></p>
+    <dl class="mt-6 grid grid-cols-3 gap-2 border-t border-sand-light pt-5 text-center">
+      <div><dt class="text-xs text-muted">{% trans "Played" %}</dt><dd id="wg-stat-played" class="font-display text-xl font-bold">0</dd></div>
+      <div><dt class="text-xs text-muted">{% trans "Solved" %}</dt><dd id="wg-stat-rate" class="font-display text-xl font-bold">0%</dd></div>
+      <div><dt class="text-xs text-muted">{% trans "Streak" %}</dt><dd id="wg-stat-streak" class="font-display text-xl font-bold">0</dd></div>
+    </dl>
+    <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
+      <button type="button" id="wg-share" class="btn-pine">{% trans "Share result" %}</button>
+      <a href="{% url 'core:opportunities' %}" class="btn border border-line/15 text-ink hover:bg-mist">{% trans "See opportunities" %}</a>
+    </div>
+    <p class="mt-5 text-sm text-muted">{% trans "Next word in" %} <span id="wg-countdown" class="font-semibold tabular-nums text-ink">--:--:--</span></p>
+  </div>
+</section>
+
+<div id="wg-help" class="fixed inset-0 z-[65] hidden items-center justify-center bg-ink/50 p-5" role="dialog" aria-modal="true" aria-labelledby="wg-help-title">
+  <div class="max-w-md rounded-3xl bg-surface p-7 shadow-xl">
+    <h2 id="wg-help-title" class="text-xl font-bold">{% trans "How to play" %}</h2>
+    <ul class="mt-4 space-y-2 text-muted">
+      <li>{% trans "Guess the Azerbaijani word in 6 tries. Each guess must have 5 letters." %}</li>
+      <li>{% trans "After each guess, the colors show how close you are:" %}</li>
+    </ul>
+    <div class="mt-4 space-y-3 text-sm">
+      <div class="flex items-center gap-3"><span lang="az" class="wg-tile wg-correct !h-10 !w-10 !text-base">K</span>{% trans "The letter is in the word and in the right place." %}</div>
+      <div class="flex items-center gap-3"><span class="wg-tile wg-present !h-10 !w-10 !text-base">A</span>{% trans "The letter is in the word but in another place." %}</div>
+      <div class="flex items-center gap-3"><span class="wg-tile wg-absent !h-10 !w-10 !text-base">B</span>{% trans "The letter is not in the word." %}</div>
+    </div>
+    <p class="mt-4 text-sm text-muted">{% trans "Everyone gets the same word. A new one comes out every day at midnight, Baku time." %}</p>
+    <button type="button" id="wg-help-close" class="btn-pine mt-6 w-full">{% trans "Start playing" %}</button>
+  </div>
+</div>
+
+<style>
+  .wg-row { display: grid; grid-template-columns: repeat({{ length }}, 1fr); gap: 6px; }
+  .wg-tile { display: inline-flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 2px solid rgb(var(--c-line) / .18); border-radius: 10px; font-family: Unbounded, system-ui, sans-serif; font-weight: 700; font-size: clamp(1.25rem, 6vw, 1.75rem); text-transform: uppercase; color: rgb(var(--c-ink)); background: rgb(var(--c-surface)); }
+  .wg-tile.wg-filled { border-color: rgb(var(--c-line) / .5); }
+  .wg-correct { background: #3F6F61; border-color: #3F6F61; color: #fff; }
+  .wg-present { background: #B29D7E; border-color: #B29D7E; color: #1C2826; }
+  .wg-absent { background: rgb(var(--c-muted) / .55); border-color: transparent; color: #fff; }
+  .dark .wg-absent { background: #56625F; border-color: #56625F; color: #E8EEEC; }
+  .dark .wg-tile { border-color: rgb(var(--c-line) / .14); }
+  .dark .wg-tile.wg-filled { border-color: rgb(var(--c-line) / .45); }
+  .wg-flip { animation: wg-flip .5s ease both; }
+  .wg-shake { animation: wg-shake .4s ease; }
+  .wg-pop { animation: wg-pop .12s ease; }
+  @keyframes wg-flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+  @keyframes wg-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  @keyframes wg-pop { 50% { transform: scale(1.08); } }
+  .wg-keys { display: flex; justify-content: center; gap: 5px; margin-bottom: 6px; }
+  .wg-key { flex: 1 1 0; max-width: 46px; height: 54px; border-radius: 10px; background: rgb(var(--c-mist)); color: rgb(var(--c-ink)); font-weight: 700; font-size: 1rem; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; transition: background-color .15s; }
+  .wg-key:hover { filter: brightness(0.96); }
+  .wg-key.wg-wide { max-width: 76px; flex-grow: 1.6; font-size: .75rem; text-transform: none; }
+  .wg-key.wg-correct, .wg-key.wg-present, .wg-key.wg-absent { border: 0; }
+  @media (max-width: 420px) { .wg-keys { gap: 3px; } .wg-key { height: 50px; font-size: .9rem; border-radius: 7px; } .wg-key.wg-wide { font-size: .65rem; } }
+</style>
+
+<script>
+(function () {
+  var DAY = '{{ game_day }}', PUZZLE = {{ puzzle }}, LEN = {{ length }}, TRIES = {{ max_tries }};
+  var CHECK_URL = '{% url "core:word_check" %}';
+  var CSRF = '{{ csrf_token }}';
+  var ALPHABET = 'abcçdeəfgğhxıijkqlmnoöprsştuüvyz';
+  var T = {
+    short: '{% trans "Not enough letters" %}',
+    win: ['{% trans "Brilliant!" %}', '{% trans "Excellent!" %}', '{% trans "Great!" %}', '{% trans "Well done!" %}', '{% trans "Nice!" %}', '{% trans "Phew, just in time!" %}'],
+    lose: '{% trans "Not this time" %}',
+    copied: '{% trans "Result copied" %}',
+    error: '{% trans "Could not check the word. Check your connection and try again." %}',
+    newDay: '{% trans "A new word is out. Reload the page." %}',
+    enter: '{% trans "Enter" %}',
+    del: '{% trans "Delete" %}'
+  };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var storeKey = 'aen-wordgame';
+  function load() { try { return JSON.parse(localStorage.getItem(storeKey)) || {}; } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(storeKey, JSON.stringify(s)); } catch (e) {} }
+  var store = load();
+  if (!store.history) store.history = {};
+  var today = store.history[DAY] || { guesses: [], results: [], done: false, solved: false, answer: '', meaning: '' };
+
+  var board = document.getElementById('wg-board');
+  var rows = [];
+  for (var r = 0; r < TRIES; r++) {
+    var row = document.createElement('div'); row.className = 'wg-row'; row.setAttribute('role', 'row');
+    var cells = [];
+    for (var c = 0; c < LEN; c++) { var t = document.createElement('div'); t.className = 'wg-tile'; t.setAttribute('role', 'gridcell'); row.appendChild(t); cells.push(t); }
+    board.appendChild(row); rows.push({ el: row, cells: cells });
+  }
+
+  var layout = [['q','ü','e','r','t','y','u','i','o','p','ö','ğ'], ['a','s','d','f','g','h','j','k','l','ı','ə'], ['enter','z','x','c','v','b','n','m','ç','ş','back']];
+  var keyEls = {};
+  var kb = document.getElementById('wg-keyboard');
+  layout.forEach(function (line) {
+    var div = document.createElement('div'); div.className = 'wg-keys';
+    line.forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'wg-key';
+      if (k === 'enter') { b.textContent = T.enter; b.classList.add('wg-wide'); }
+      else if (k === 'back') { b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M13 10l4 4M17 10l-4 4"/></svg>'; b.setAttribute('aria-label', T.del); b.classList.add('wg-wide'); }
+      else { b.textContent = k; keyEls[k] = b; }
+      b.addEventListener('click', function () { press(k); b.blur(); });
+      div.appendChild(b);
+    });
+    kb.appendChild(div);
+  });
+
+  var current = '';
+  var busy = false;
+  var rank = { absent: 1, present: 2, correct: 3 };
+  var keyState = {};
+
+  function paintKey(letter, state) {
+    if (!keyEls[letter]) return;
+    if ((rank[state] || 0) <= (rank[keyState[letter]] || 0)) return;
+    keyState[letter] = state;
+    keyEls[letter].classList.remove('wg-absent', 'wg-present', 'wg-correct');
+    keyEls[letter].classList.add('wg-' + state);
+  }
+
+  function paintRow(i, guess, result, animate) {
+    var cells = rows[i].cells;
+    for (var c = 0; c < LEN; c++) {
+      (function (c) {
+        var tile = cells[c];
+        tile.textContent = guess[c];
+        tile.classList.add('wg-filled');
+        var apply = function () { tile.classList.add('wg-' + result[c]); paintKey(guess[c], result[c]); };
+        if (animate && !reduce) {
+          setTimeout(function () { tile.classList.add('wg-flip'); setTimeout(apply, 250); }, c * 220);
+        } else { apply(); }
+      })(c);
+    }
+    var label = guess.toLocaleUpperCase('az') + ': ' + result.map(function (r) { return { correct: '✓', present: '~', absent: '·' }[r]; }).join(' ');
+    rows[i].el.setAttribute('aria-label', label);
+  }
+
+  function drawCurrent() {
+    var i = today.guesses.length;
+    if (i >= TRIES) return;
+    rows[i].cells.forEach(function (tile, c) {
+      tile.textContent = current[c] || '';
+      tile.classList.toggle('wg-filled', !!current[c]);
+    });
+  }
+
+  function toast(text) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = text; el.classList.remove('opacity-0');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.add('opacity-0'); }, 2000);
+    document.getElementById('wg-live').textContent = text;
+  }
+
+  function shake() {
+    var row = rows[today.guesses.length].el;
+    if (reduce) return;
+    row.classList.remove('wg-shake'); void row.offsetWidth; row.classList.add('wg-shake');
+  }
+
+  function press(k) {
+    if (today.done || busy) return;
+    if (k === 'enter') return submit();
+    if (k === 'back') { current = current.slice(0, -1); drawCurrent(); return; }
+    if (ALPHABET.indexOf(k) === -1 || current.length >= LEN) return;
+    current += k; drawCurrent();
+    var tile = rows[today.guesses.length].cells[current.length - 1];
+    if (!reduce) { tile.classList.remove('wg-pop'); void tile.offsetWidth; tile.classList.add('wg-pop'); }
+  }
+
+  function submit() {
+    if (current.length < LEN) { shake(); toast(T.short); return; }
+    busy = true;
+    var attempt = today.guesses.length + 1;
+    fetch(CHECK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+      body: JSON.stringify({ day: DAY, guess: current, attempt: attempt })
+    }).then(function (r) {
+      if (r.status === 409) { toast(T.newDay); throw new Error('day'); }
+      if (!r.ok) throw new Error('bad');
+      return r.json();
+    }).then(function (data) {
+      var i = today.guesses.length;
+      today.guesses.push(current); today.results.push(data.result);
+      paintRow(i, current, data.result, true);
+      current = '';
+      if (data.finished) {
+        today.done = true; today.solved = data.solved; today.answer = data.answer; today.meaning = data.meaning || '';
+        recordStats(data.solved);
+      }
+      store.history[DAY] = today; save(store);
+      var wait = reduce ? 0 : LEN * 220 + 300;
+      setTimeout(function () {
+        busy = false;
+        if (today.done) { toast(today.solved ? T.win[today.guesses.length - 1] : T.lose); showResult(); }
+      }, wait);
+    }).catch(function (e) { busy = false; if (e.message !== 'day') toast(T.error); });
+  }
+
+  function recordStats(solved) {
+    var s = store.stats || { played: 0, won: 0, streak: 0, best: 0, last: '' };
+    s.played += 1;
+    if (solved) {
+      var y = new Date(DAY + 'T00:00:00'); y.setDate(y.getDate() - 1);
+      var yd = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+      s.streak = s.last === yd ? s.streak + 1 : 1;
+      s.won += 1; s.last = DAY; s.best = Math.max(s.best, s.streak);
+    } else { s.streak = 0; }
+    store.stats = s;
+  }
+
+  function showResult() {
+    var s = store.stats || { played: 0, won: 0, streak: 0 };
+    document.getElementById('wg-result-title').textContent = today.solved ? T.win[today.guesses.length - 1] : T.lose;
+    document.getElementById('wg-result-word').textContent = (today.answer || '').toLocaleUpperCase('az');
+    document.getElementById('wg-result-meaning').textContent = today.meaning || '';
+    document.getElementById('wg-stat-played').textContent = s.played;
+    document.getElementById('wg-stat-rate').textContent = (s.played ? Math.round(100 * s.won / s.played) : 0) + '%';
+    document.getElementById('wg-stat-streak').textContent = s.streak;
+    var box = document.getElementById('wg-result');
+    box.classList.remove('hidden');
+    document.getElementById('wg-keyboard').classList.add('hidden');
+    box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    tick(); setInterval(tick, 1000);
+  }
+
+  function tick() {
+    var now = new Date();
+    var baku = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Baku' }));
+    var next = new Date(baku); next.setHours(24, 0, 0, 0);
+    var sec = Math.max(0, Math.floor((next - baku) / 1000));
+    var h = String(Math.floor(sec / 3600)).padStart(2, '0'), m = String(Math.floor(sec % 3600 / 60)).padStart(2, '0'), ss = String(sec % 60).padStart(2, '0');
+    document.getElementById('wg-countdown').textContent = h + ':' + m + ':' + ss;
+  }
+
+  document.getElementById('wg-share').addEventListener('click', function () {
+    var grid = today.results.map(function (r) { return r.map(function (x) { return { correct: '🟩', present: '🟨', absent: '⬜' }[x]; }).join(''); }).join('\n');
+    var score = today.solved ? today.guesses.length : 'X';
+    var text = 'AEN · {% trans "Word of the day" %} #' + PUZZLE + ' ' + score + '/' + TRIES + '\n\n' + grid + '\n\n' + location.origin + location.pathname;
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { navigator.share({ text: text }).catch(function () {}); return; }
+    var done = function () { toast(T.copied); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+    else { var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } finally { document.body.removeChild(a); } done(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!document.getElementById('wg-help').classList.contains('hidden')) { if (e.key === 'Escape') closeHelp(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); press('enter'); return; }
+    if (e.key === 'Backspace') { press('back'); return; }
+    if (e.key.length !== 1) return;
+    var k = e.key === 'I' ? 'ı' : e.key === 'İ' ? 'i' : e.key.toLocaleLowerCase('az');
+    if (ALPHABET.indexOf(k) !== -1) press(k);
+  });
+
+  var help = document.getElementById('wg-help');
+  function openHelp() { help.classList.remove('hidden'); help.classList.add('flex'); document.getElementById('wg-help-close').focus(); }
+  function closeHelp() { help.classList.add('hidden'); help.classList.remove('flex'); store.seenHelp = true; save(store); }
+  document.getElementById('wg-help-open').addEventListener('click', openHelp);
+  document.getElementById('wg-help-close').addEventListener('click', closeHelp);
+  help.addEventListener('click', function (e) { if (e.target === help) closeHelp(); });
+
+  today.guesses.forEach(function (g, i) { paintRow(i, g, today.results[i], false); });
+  if (today.done) showResult();
+  else if (!store.seenHelp) openHelp();
+})();
+</script>
+{% endblock %}

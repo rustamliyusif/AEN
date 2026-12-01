@@ -676,3 +676,155 @@ msgstr "Could not reach Telegram. Try again in a minute."
 
 msgid "Telegram refused the post: %(reason)s"
 msgstr "Telegram refused the post: %(reason)s"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Word"
+msgstr "Word"
+
+msgid "Exactly 5 Azerbaijani letters."
+msgstr "Exactly 5 Azerbaijani letters."
+
+msgid "Meaning"
+msgstr "Meaning"
+
+msgid "Shown after the game ends. Optional."
+msgstr "Shown after the game ends. Optional."
+
+msgid "Word of the day"
+msgstr "Word of the day"
+
+msgid "Words of the day"
+msgstr "Words of the day"
+
+msgid "Use exactly 5 letters of the Azerbaijani alphabet."
+msgstr "Use exactly 5 letters of the Azerbaijani alphabet."
+
+msgid "Word game result"
+msgstr "Word game result"
+
+msgid "Word game results"
+msgstr "Word game results"
+
+msgid "Next 7 days"
+msgstr "Next 7 days"
+
+msgid ""
+"If no word is set for a day, one is picked automatically from the built-in "
+"list. Add a word below to replace it."
+msgstr ""
+"If no word is set for a day, one is picked automatically from the built-in "
+"list. Add a word below to replace it."
+
+msgid "Set by you"
+msgstr "Set by you"
+
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid ""
+"Guess the Azerbaijani word of the day in six tries. A new word every day."
+msgstr ""
+"Guess the Azerbaijani word of the day in six tries. A new word every day."
+
+msgid "Guess the 5-letter word in 6 tries"
+msgstr "Guess the 5-letter word in 6 tries"
+
+msgid "How to play"
+msgstr "How to play"
+
+msgid "Game board"
+msgstr "Game board"
+
+msgid "Keyboard"
+msgstr "Keyboard"
+
+msgid "Played"
+msgstr "Played"
+
+msgid "Solved"
+msgstr "Solved"
+
+msgid "Streak"
+msgstr "Streak"
+
+msgid "Share result"
+msgstr "Share result"
+
+msgid "See opportunities"
+msgstr "See opportunities"
+
+msgid "Next word in"
+msgstr "Next word in"
+
+msgid "Guess the Azerbaijani word in 6 tries. Each guess must have 5 letters."
+msgstr ""
+"Guess the Azerbaijani word in 6 tries. Each guess must have 5 letters."
+
+msgid "After each guess, the colors show how close you are:"
+msgstr "After each guess, the colors show how close you are:"
+
+msgid "The letter is in the word and in the right place."
+msgstr "The letter is in the word and in the right place."
+
+msgid "The letter is in the word but in another place."
+msgstr "The letter is in the word but in another place."
+
+msgid "The letter is not in the word."
+msgstr "The letter is not in the word."
+
+msgid ""
+"Everyone gets the same word. A new one comes out every day at midnight, Baku"
+" time."
+msgstr ""
+"Everyone gets the same word. A new one comes out every day at midnight, Baku"
+" time."
+
+msgid "Start playing"
+msgstr "Start playing"
+
+msgid "Not enough letters"
+msgstr "Not enough letters"
+
+msgid "Brilliant!"
+msgstr "Brilliant!"
+
+msgid "Excellent!"
+msgstr "Excellent!"
+
+msgid "Great!"
+msgstr "Great!"
+
+msgid "Well done!"
+msgstr "Well done!"
+
+msgid "Nice!"
+msgstr "Nice!"
+
+msgid "Phew, just in time!"
+msgstr "Phew, just in time!"
+
+msgid "Not this time"
+msgstr "Not this time"
+
+msgid "Result copied"
+msgstr "Result copied"
+
+msgid "Could not check the word. Check your connection and try again."
+msgstr "Could not check the word. Check your connection and try again."
+
+msgid "A new word is out. Reload the page."
+msgstr "A new word is out. Reload the page."
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Word game"
+msgstr "Word game"
+
+msgid "Play today’s word"
+msgstr "Play today’s word"

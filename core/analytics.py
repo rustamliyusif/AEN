@@ -11,7 +11,7 @@ from .models import Click, Opportunity, Visit
 BOT_RE = re.compile(r'bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|headless|lighthouse', re.I)
 MOBILE_RE = re.compile(r'Mobi|Android|iPhone|iPad', re.I)
 SKIP_PREFIXES = ('/static/', '/media/', '/favicon')
-TRACKED_VIEWS = {'home', 'opportunities', 'opportunity_detail'}
+TRACKED_VIEWS = {'home', 'opportunities', 'opportunity_detail', 'word_game'}
 
 SOURCES = [
     ('instagram', ('instagram.', 'l.instagram.')),

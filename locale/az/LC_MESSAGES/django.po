@@ -672,3 +672,154 @@ msgstr "Telegram-a qoşulmaq alınmadı. Bir dəqiqədən sonra yenidən yoxla."
 
 msgid "Telegram refused the post: %(reason)s"
 msgstr "Telegram postu qəbul etmədi: %(reason)s"
+
+msgid "Date"
+msgstr "Tarix"
+
+msgid "Word"
+msgstr "Söz"
+
+msgid "Exactly 5 Azerbaijani letters."
+msgstr "Düz 5 Azərbaycan hərfi."
+
+msgid "Meaning"
+msgstr "Mənası"
+
+msgid "Shown after the game ends. Optional."
+msgstr "Oyun bitəndən sonra göstərilir. İstəyə bağlı."
+
+msgid "Word of the day"
+msgstr "Gündün sözü"
+
+msgid "Words of the day"
+msgstr "Gündün sözləri"
+
+msgid "Use exactly 5 letters of the Azerbaijani alphabet."
+msgstr "Azərbaycan əlifbasından düz 5 hərf istifadə et."
+
+msgid "Word game result"
+msgstr "Söz oyunu nəticəsi"
+
+msgid "Word game results"
+msgstr "Söz oyunu nəticələri"
+
+msgid "Next 7 days"
+msgstr "Növbəti 7 gün"
+
+msgid ""
+"If no word is set for a day, one is picked automatically from the built-in "
+"list. Add a word below to replace it."
+msgstr ""
+"Gün üçün söz təyin olunmayıbsa, hazır siyahıdan avtomatik seçilir. Onu əvəz "
+"etmək üçün aşağıdan söz əlavə et."
+
+msgid "Set by you"
+msgstr "Sən təyin etmisən"
+
+msgid "Automatic"
+msgstr "Avtomatik"
+
+msgid ""
+"Guess the Azerbaijani word of the day in six tries. A new word every day."
+msgstr "Günün Azərbaycan sözünü altı cəhddə tap. Hər gün yeni söz."
+
+msgid "Guess the 5-letter word in 6 tries"
+msgstr "5 hərfli sözü 6 cəhddə tap"
+
+msgid "How to play"
+msgstr "Necə oynanılır"
+
+msgid "Game board"
+msgstr "Oyun lövhəsi"
+
+msgid "Keyboard"
+msgstr "Klaviatura"
+
+msgid "Played"
+msgstr "Oynanılıb"
+
+msgid "Solved"
+msgstr "Tapılıb"
+
+msgid "Streak"
+msgstr "Ardıcıl"
+
+msgid "Share result"
+msgstr "Nəticəni paylaş"
+
+msgid "See opportunities"
+msgstr "Fürsətlərə bax"
+
+msgid "Next word in"
+msgstr "Növbəti söz"
+
+msgid "Guess the Azerbaijani word in 6 tries. Each guess must have 5 letters."
+msgstr ""
+"Azərbaycan sözünü 6 cəhddə tap. Hər təxmin 5 hərfdən ibarət olmalıdır."
+
+msgid "After each guess, the colors show how close you are:"
+msgstr "Hər təxmindən sonra rənglər nə qədər yaxın olduğunu göstərir:"
+
+msgid "The letter is in the word and in the right place."
+msgstr "Hərf sözdə var və düzgün yerdədir."
+
+msgid "The letter is in the word but in another place."
+msgstr "Hərf sözdə var, amma başqa yerdədir."
+
+msgid "The letter is not in the word."
+msgstr "Hərf sözdə yoxdur."
+
+msgid ""
+"Everyone gets the same word. A new one comes out every day at midnight, Baku"
+" time."
+msgstr ""
+"Hamı üçün söz eynidir. Yeni söz hər gün gecə saat 00:00-da (Bakı vaxtı) "
+"çıxır."
+
+msgid "Start playing"
+msgstr "Oynamağa başla"
+
+msgid "Not enough letters"
+msgstr "Hərf azdır"
+
+msgid "Brilliant!"
+msgstr "Möhtəşəm!"
+
+msgid "Excellent!"
+msgstr "Əla!"
+
+msgid "Great!"
+msgstr "Çox yaxşı!"
+
+msgid "Well done!"
+msgstr "Afərin!"
+
+msgid "Nice!"
+msgstr "Yaxşı!"
+
+msgid "Phew, just in time!"
+msgstr "Son anda tapdın!"
+
+msgid "Not this time"
+msgstr "Bu dəfə alınmadı"
+
+msgid "Result copied"
+msgstr "Nəticə kopyalandı"
+
+msgid "Could not check the word. Check your connection and try again."
+msgstr "Sözü yoxlamaq alınmadı. İnterneti yoxla və yenidən cəhd et."
+
+msgid "A new word is out. Reload the page."
+msgstr "Yeni söz çıxıb. Səhifəni yenilə."
+
+msgid "Enter"
+msgstr "Yoxla"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Word game"
+msgstr "Söz oyunu"
+
+msgid "Play today’s word"
+msgstr "Bugünkü sözü tap"

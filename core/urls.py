@@ -10,4 +10,6 @@ urlpatterns = [
     path('opportunities/<slug:slug>/preview.png', views.opportunity_og_image, name='opportunity_og_image'),
     path('admin-code/', views.admin_code_login, name='admin_code_login'),
     path('t/', views.track_click, name='track_click'),
+    path('game/', views.word_game, name='word_game'),
+    path('game/check/', views.word_check, name='word_check'),
 ]
