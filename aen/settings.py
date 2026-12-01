@@ -93,6 +93,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
                 "core.context_processors.site_links",
+                "core.seo.seo_context",
             ],
         },
     },
@@ -187,4 +188,11 @@ WHATSAPP_CHANNEL_URL = os.environ.get('WHATSAPP_CHANNEL_URL', 'https://whatsapp.
 INSTAGRAM_URL = os.environ.get('INSTAGRAM_URL', 'https://www.instagram.com/aen.global/')
 LINKEDIN_URL = os.environ.get('LINKEDIN_URL', 'https://www.linkedin.com/company/aen-academic-exchance-program/')
 TELEGRAM_URL = os.environ.get('TELEGRAM_URL', '')
+
+# Public address used in sitemap, canonical links and Telegram posts
+SITE_URL = os.environ.get('SITE_URL', 'https://site.aenetwork.tech').rstrip('/')
+
+# Telegram auto-posting (leave empty to turn off)
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '')
 

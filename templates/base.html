@@ -9,10 +9,16 @@
   <meta name="description" content="{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}" />
   <meta property="og:title" content="{% trans "AEN: scholarships, exchanges and opportunities for young people" %}" />
   <meta property="og:description" content="{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}" />
-  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}" />
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'images/og-image.png' %}" />
   {% endblock %}
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="{{ request.build_absolute_uri }}" />
+  <meta property="og:url" content="{{ CANONICAL_URL }}" />
+  <meta property="og:site_name" content="AEN" />
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'az' %}az_AZ{% else %}en_US{% endif %}" />
+  {% block robots %}{% endblock %}
+  <link rel="canonical" href="{{ CANONICAL_URL }}" />
+  {% for code, url in ALTERNATE_URLS %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}" />
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ DEFAULT_URL }}" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="{% static 'images/favicon.ico' %}" sizes="any" />

@@ -1,6 +1,23 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
+{% block meta %}
+  {{ block.super }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AEN – Academic Exchange Network",
+    "alternateName": "AEN",
+    "url": "{{ SITE_URL }}",
+    "logo": "{{ SITE_URL }}{% static 'images/logo.png' %}",
+    "description": "{% trans "AEN finds scholarships, exchange programs, hackathons and volunteering calls and shares them in one WhatsApp channel." %}",
+    "areaServed": "AZ",
+    "sameAs": [{% for link in SOCIAL_LINKS %}"{{ link.url }}"{% if not forloop.last %}, {% endif %}{% endfor %}]
+  }
+  </script>
+{% endblock %}
+
 {% block content %}
   <section id="top" class="grid lg:min-h-[calc(100vh-4.25rem)] lg:grid-cols-2">
     <div class="flex flex-col justify-center bg-pine px-5 py-16 text-white sm:px-10 md:py-20 lg:py-24 lg:pl-[max(2rem,calc((100vw-78rem)/2+2rem))] lg:pr-14">

@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import AccessCode, Feedback
+from .models import AccessCode, Feedback, Opportunity
 
 
 class FeedbackForm(forms.ModelForm):
@@ -64,3 +64,16 @@ class AccessCodeAdminForm(forms.ModelForm):
         if commit:
             obj.save()
         return obj
+
+
+class OpportunityAdminForm(forms.ModelForm):
+    post_to_telegram = forms.BooleanField(
+        label=_('Post to the Telegram channel when saved'),
+        required=False,
+        initial=True,
+        help_text=_('Sent once, with the Instagram image. Only published opportunities with an open deadline are sent.'),
+    )
+
+    class Meta:
+        model = Opportunity
+        fields = '__all__'

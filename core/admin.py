@@ -1,10 +1,11 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from .forms import AccessCodeAdminForm
+from .forms import AccessCodeAdminForm, OpportunityAdminForm
+from .telegram import TelegramError, is_configured as telegram_configured, send_opportunity
 from .models import AccessCode, Feedback, Opportunity
 
 admin.site.site_header = _("AEN admin")
@@ -36,20 +37,65 @@ class DeadlineStatusFilter(admin.SimpleListFilter):
 
 @admin.register(Opportunity)
 class OpportunityAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'deadline_display', 'is_published', 'is_featured', 'link', 'post_links')
+    form = OpportunityAdminForm
+    list_display = ('title', 'category', 'deadline_display', 'is_published', 'is_featured', 'telegram_done', 'link', 'post_links')
     list_editable = ('is_published', 'is_featured')
     list_filter = (DeadlineStatusFilter, 'category', 'is_published', 'is_featured')
     search_fields = ('title', 'organizer', 'location', 'summary')
     date_hierarchy = 'deadline'
     list_per_page = 50
-    actions = ('publish', 'unpublish')
-    readonly_fields = ('post_preview',)
+    actions = ('publish', 'unpublish', 'post_telegram')
+    readonly_fields = ('post_preview', 'telegram_status')
     fieldsets = (
         (None, {'fields': ('title', 'category', 'url', 'deadline')}),
         (_("Details"), {'fields': ('organizer', 'location', 'summary', 'description')}),
         (_("Visibility"), {'fields': ('is_published', 'is_featured', 'slug')}),
         (_("Instagram post"), {'fields': ('post_preview',)}),
+        ('Telegram', {'fields': ('telegram_status', 'post_to_telegram')}),
     )
+
+    def get_fieldsets(self, request, obj=None):
+        sets = super().get_fieldsets(request, obj)
+        if obj and obj.telegram_message_id:
+            sets = [(name, {**opts, 'fields': tuple(f for f in opts['fields'] if f != 'post_to_telegram')}) for name, opts in sets]
+        return sets
+
+    @admin.display(description=_("Status"))
+    def telegram_status(self, obj):
+        if obj and obj.telegram_message_id:
+            return _("Posted on %(date)s") % {'date': timezone.localtime(obj.telegram_posted_at).strftime('%d.%m.%Y %H:%M')}
+        if not telegram_configured():
+            return _("Telegram is not set up yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Railway.")
+        return _("Not posted yet")
+
+    @admin.display(description='Telegram', boolean=True)
+    def telegram_done(self, obj):
+        return bool(obj.telegram_message_id)
+
+    def _send(self, request, obj):
+        if obj.telegram_message_id or not obj.is_published or obj.is_expired:
+            return False
+        try:
+            send_opportunity(obj)
+        except TelegramError as exc:
+            self.message_user(request, str(exc), messages.WARNING)
+            return False
+        return True
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if form.cleaned_data.get('post_to_telegram') and telegram_configured():
+            if self._send(request, obj):
+                self.message_user(request, _("Posted to the Telegram channel."), messages.SUCCESS)
+
+    @admin.action(description=_("Post selected to Telegram"))
+    def post_telegram(self, request, queryset):
+        if not telegram_configured():
+            self.message_user(request, _("Telegram is not set up yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Railway."), messages.WARNING)
+            return
+        sent = sum(1 for obj in queryset if self._send(request, obj))
+        skipped = queryset.count() - sent
+        self.message_user(request, _("Posted: %(sent)s. Skipped (already posted, unpublished or expired): %(skipped)s.") % {'sent': sent, 'skipped': skipped}, messages.INFO)
 
     def get_urls(self):
         from .views import opportunity_post_image

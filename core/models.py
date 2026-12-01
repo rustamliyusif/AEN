@@ -47,6 +47,8 @@ class Opportunity(models.Model):
     is_featured = models.BooleanField(_("Featured on home page"), default=False)
     created_at = models.DateTimeField(_("Added"), auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    telegram_message_id = models.BigIntegerField(null=True, blank=True, editable=False)
+    telegram_posted_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     objects = OpportunityQuerySet.as_manager()
 

@@ -620,3 +620,55 @@ msgstr "Kod təyin olunub. Son dəyişiklik: %(date)s"
 
 msgid "No code is set yet. Logging in with a code is turned off."
 msgstr "Hələ kod təyin olunmayıb. Kodla giriş söndürülüb."
+
+msgid "Post to the Telegram channel when saved"
+msgstr "Yadda saxlayanda Telegram kanalına göndər"
+
+msgid ""
+"Sent once, with the Instagram image. Only published opportunities with an "
+"open deadline are sent."
+msgstr ""
+"Bir dəfə, Instagram şəkli ilə göndərilir. Yalnız dərc olunmuş və son tarixi "
+"keçməmiş fürsətlər göndərilir."
+
+msgid "Posted on %(date)s"
+msgstr "Göndərilib: %(date)s"
+
+msgid ""
+"Telegram is not set up yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in "
+"Railway."
+msgstr ""
+"Telegram hələ qoşulmayıb. Railway-də TELEGRAM_BOT_TOKEN və TELEGRAM_CHAT_ID "
+"əlavə et."
+
+msgid "Not posted yet"
+msgstr "Hələ göndərilməyib"
+
+msgid "Posted to the Telegram channel."
+msgstr "Telegram kanalına göndərildi."
+
+msgid "Post selected to Telegram"
+msgstr "Seçilənləri Telegram-a göndər"
+
+msgid ""
+"Posted: %(sent)s. Skipped (already posted, unpublished or expired): "
+"%(skipped)s."
+msgstr ""
+"Göndərildi: %(sent)s. Ötürüldü (artıq göndərilib, dərc olunmayıb və ya vaxtı"
+" keçib): %(skipped)s."
+
+msgid "Details and how to apply"
+msgstr "Ətraflı və müraciət"
+
+msgid ""
+"Telegram is not set up. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in "
+"Railway."
+msgstr ""
+"Telegram qoşulmayıb. Railway-də TELEGRAM_BOT_TOKEN və TELEGRAM_CHAT_ID əlavə"
+" et."
+
+msgid "Could not reach Telegram. Try again in a minute."
+msgstr "Telegram-a qoşulmaq alınmadı. Bir dəqiqədən sonra yenidən yoxla."
+
+msgid "Telegram refused the post: %(reason)s"
+msgstr "Telegram postu qəbul etmədi: %(reason)s"

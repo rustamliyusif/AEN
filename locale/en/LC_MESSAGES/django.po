@@ -624,3 +624,55 @@ msgstr "A code is set. Last changed: %(date)s"
 
 msgid "No code is set yet. Logging in with a code is turned off."
 msgstr "No code is set yet. Logging in with a code is turned off."
+
+msgid "Post to the Telegram channel when saved"
+msgstr "Post to the Telegram channel when saved"
+
+msgid ""
+"Sent once, with the Instagram image. Only published opportunities with an "
+"open deadline are sent."
+msgstr ""
+"Sent once, with the Instagram image. Only published opportunities with an "
+"open deadline are sent."
+
+msgid "Posted on %(date)s"
+msgstr "Posted on %(date)s"
+
+msgid ""
+"Telegram is not set up yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in "
+"Railway."
+msgstr ""
+"Telegram is not set up yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in "
+"Railway."
+
+msgid "Not posted yet"
+msgstr "Not posted yet"
+
+msgid "Posted to the Telegram channel."
+msgstr "Posted to the Telegram channel."
+
+msgid "Post selected to Telegram"
+msgstr "Post selected to Telegram"
+
+msgid ""
+"Posted: %(sent)s. Skipped (already posted, unpublished or expired): "
+"%(skipped)s."
+msgstr ""
+"Posted: %(sent)s. Skipped (already posted, unpublished or expired): "
+"%(skipped)s."
+
+msgid "Details and how to apply"
+msgstr "Details and how to apply"
+
+msgid ""
+"Telegram is not set up. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in "
+"Railway."
+msgstr ""
+"Telegram is not set up. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in "
+"Railway."
+
+msgid "Could not reach Telegram. Try again in a minute."
+msgstr "Could not reach Telegram. Try again in a minute."
+
+msgid "Telegram refused the post: %(reason)s"
+msgstr "Telegram refused the post: %(reason)s"
