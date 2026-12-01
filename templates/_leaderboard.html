@@ -1,0 +1,89 @@
+{% load i18n %}
+<section id="lb" class="mx-auto mt-8 max-w-md rounded-3xl border border-line/10 bg-surface p-6 md:p-7" aria-labelledby="lb-title">
+  <div class="flex items-baseline justify-between gap-3">
+    <h2 id="lb-title" class="text-lg font-bold">{% trans "Leaders of the week" %}</h2>
+    <p id="lb-range" class="text-sm text-muted"></p>
+  </div>
+  <p class="mt-1 text-sm text-muted">{% trans "Points from both games: word of the day 1–6 (fewer tries, more points), quiz 1 per correct answer." %}</p>
+
+  <form id="lb-join" class="mt-5 hidden rounded-2xl bg-mist p-4" novalidate>
+    <label for="lb-nick" class="text-sm font-semibold">{% trans "Add your result to the leaderboard" %}</label>
+    <div class="mt-2 flex gap-2">
+      <input id="lb-nick" class="field !rounded-full !py-2.5" maxlength="20" autocomplete="nickname" placeholder="{% trans "Your nickname" %}" required>
+      <button type="submit" class="btn-pine shrink-0 !py-2.5">{% trans "Join" %}</button>
+    </div>
+    <p id="lb-error" class="mt-2 hidden text-sm text-red-700 dark:text-red-300">{% trans "Use 2–20 letters, numbers or spaces. No links." %}</p>
+    <p class="mt-2 text-xs text-muted">{% trans "Shown publicly. Saved in this browser, so use the same device to keep collecting points." %}</p>
+  </form>
+
+  <ol id="lb-list" class="mt-5 divide-y divide-line/10"></ol>
+  <p id="lb-empty" class="mt-5 hidden text-sm text-muted">{% trans "No one has joined this week yet. Finish today’s game and be the first." %}</p>
+  <p id="lb-me" class="mt-3 hidden text-sm font-semibold"></p>
+</section>
+
+<script>
+(function () {
+  var JOIN = '{% url "core:games_join" %}', BOARD = '{% url "core:games_board" %}', CSRF = '{{ csrf_token }}';
+  var T = { pts: '{% trans "pts" %}', you: '{% trans "you" %}', yourRank: '{% trans "Your place this week" %}' };
+  var KEY = 'aen-player';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
+  function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  function token() {
+    var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  var player = load();
+
+  function render(board) {
+    document.getElementById('lb-range').textContent = board.start + ' – ' + board.end;
+    var list = document.getElementById('lb-list'); list.innerHTML = '';
+    board.rows.forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'flex items-center gap-3 py-2.5' + (r.me ? ' font-semibold' : '');
+      li.innerHTML = '<span class="w-7 text-right tabular-nums text-muted"></span><span class="min-w-0 flex-1 truncate"></span><span class="tabular-nums"></span>';
+      li.children[0].textContent = r.rank + '.';
+      li.children[1].textContent = r.nickname + (r.me ? ' (' + T.you + ')' : '');
+      li.children[2].textContent = r.points + ' ' + T.pts;
+      if (r.rank <= 3) li.children[0].innerHTML = ['🥇', '🥈', '🥉'][r.rank - 1];
+      list.appendChild(li);
+    });
+    document.getElementById('lb-empty').classList.toggle('hidden', board.rows.length > 0);
+    var me = document.getElementById('lb-me');
+    if (board.me && !board.rows.some(function (r) { return r.me; })) {
+      me.textContent = T.yourRank + ': ' + board.me.rank + ' · ' + board.me.points + ' ' + T.pts;
+      me.classList.remove('hidden');
+    } else { me.classList.add('hidden'); }
+  }
+
+  function post(body) {
+    return fetch(JOIN, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); });
+  }
+
+  function refresh() {
+    fetch(BOARD + (player ? '?token=' + encodeURIComponent(player.token) : ''))
+      .then(function (r) { return r.json(); }).then(function (d) { render(d.board); }).catch(function () {});
+  }
+
+  window.AEN_BOARD = {
+    gameFinished: function () {
+      if (player) { post({ token: player.token }).then(function (res) { if (res.ok) render(res.data.board); }); }
+      else { document.getElementById('lb-join').classList.remove('hidden'); }
+    }
+  };
+
+  document.getElementById('lb-join').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nick = document.getElementById('lb-nick').value;
+    var p = { token: token(), nickname: nick.trim() };
+    post({ token: p.token, nickname: p.nickname }).then(function (res) {
+      if (!res.ok) { document.getElementById('lb-error').classList.remove('hidden'); return; }
+      p.nickname = res.data.nickname; player = p; save(p);
+      document.getElementById('lb-join').classList.add('hidden');
+      render(res.data.board);
+    });
+  });
+
+  refresh();
+})();
+</script>

@@ -19,7 +19,7 @@ def _url(name, lang, *args):
 def robots_txt(request):
     lines = ['User-agent: *', 'Allow: /']
     for lang in LANGS:
-        lines += [f'Disallow: /{lang}/admin/', f'Disallow: /{lang}/admin-code/', f'Disallow: /{lang}/t/']
+        lines += [f'Disallow: /{lang}/admin/', f'Disallow: /{lang}/admin-code/', f'Disallow: /{lang}/t/', f'Disallow: /{lang}/saved/', f'Disallow: /{lang}/games/']
     lines += ['', f'Sitemap: {settings.SITE_URL}/sitemap.xml', '']
     return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
 

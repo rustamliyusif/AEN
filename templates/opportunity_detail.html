@@ -62,9 +62,26 @@
             {% endif %}
           {% endwith %}
           {% if not opportunity.is_expired %}
+            {% if opportunity.deadline %}
+              <details class="group relative mt-5">
+                <summary class="btn w-full cursor-pointer list-none border border-line/15 !py-3 text-ink hover:bg-mist [&::-webkit-details-marker]:hidden">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                  {% trans "Add deadline to calendar" %}
+                </summary>
+                <div class="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-2xl border border-line/10 bg-surface shadow-lg">
+                  <a href="{{ opportunity.google_calendar_url }}" target="_blank" rel="noopener noreferrer" class="block px-5 py-3.5 font-medium hover:bg-mist">Google Calendar</a>
+                  <a href="{% url 'core:opportunity_calendar' opportunity.slug %}" class="block border-t border-line/10 px-5 py-3.5 font-medium hover:bg-mist">{% trans "Apple Calendar, Outlook (.ics file)" %}</a>
+                </div>
+              </details>
+              <p class="mt-2 text-xs text-muted">{% trans "The .ics file reminds you 3 days and 1 day before." %}</p>
+            {% endif %}
             <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" data-track="apply" data-opportunity="{{ opportunity.pk }}" class="btn-pine mt-6 w-full !py-3.5">{% trans "Apply on the organizer’s site" %}</a>
           {% endif %}
           <div class="mt-6 border-t border-sand-light pt-6">
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold text-muted">{% trans "Save it for later" %}</p>
+              {% include '_save_button.html' %}
+            </div>
             <p class="mb-3 text-sm font-semibold text-muted">{% trans "Know someone who should apply?" %}</p>
             {% with share_text=opportunity.title %}{% include '_share.html' %}{% endwith %}
           </div>

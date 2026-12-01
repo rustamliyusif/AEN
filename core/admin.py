@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .forms import AccessCodeAdminForm, OpportunityAdminForm
 from .telegram import TelegramError, is_configured as telegram_configured, send_opportunity
-from .models import AccessCode, DailyQuiz, DailyWord, Feedback, Opportunity, QuizQuestion
+from .models import AccessCode, DailyQuiz, DailyWord, Feedback, Opportunity, Player, QuizQuestion
 
 admin.site.site_header = _("AEN admin")
 admin.site.site_title = _("AEN admin")
@@ -237,6 +237,19 @@ class DailyQuizAdmin(admin.ModelAdmin):
     def changelist_view(self, request, extra_context=None):
         extra_context = {**(extra_context or {}), 'quiz_note': True}
         return super().changelist_view(request, extra_context)
+
+
+@admin.register(Player)
+class PlayerAdmin(admin.ModelAdmin):
+    list_display = ('nickname', 'hidden', 'created_at')
+    list_editable = ('hidden',)
+    list_filter = ('hidden',)
+    search_fields = ('nickname',)
+    fields = ('nickname', 'hidden', 'created_at')
+    readonly_fields = ('created_at',)
+
+    def has_add_permission(self, request):
+        return False
 
 
 _original_get_urls = admin.site.get_urls

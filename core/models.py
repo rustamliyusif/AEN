@@ -74,6 +74,26 @@ class Opportunity(models.Model):
         return self.deadline is not None and self.deadline < timezone.localdate()
 
     @property
+    def google_calendar_url(self):
+        from datetime import timedelta
+        from urllib.parse import urlencode
+        from django.conf import settings
+        from django.utils.translation import gettext as _
+        if not self.deadline:
+            return ''
+        start = self.deadline.strftime('%Y%m%d')
+        end = (self.deadline + timedelta(days=1)).strftime('%Y%m%d')
+        url = settings.SITE_URL + self.get_absolute_url()
+        query = urlencode({
+            'action': 'TEMPLATE',
+            'text': f"{_('Deadline')}: {self.title}",
+            'dates': f'{start}/{end}',
+            'details': f'{self.summary}\n\n{url}'.strip(),
+            'location': self.location,
+        })
+        return f'https://calendar.google.com/calendar/render?{query}'
+
+    @property
     def days_left(self):
         if self.deadline is None:
             return None
@@ -167,11 +187,27 @@ class DailyWord(models.Model):
             raise ValidationError({'word': _('Use exactly 5 letters of the Azerbaijani alphabet.')})
 
 
+class Player(models.Model):
+    token_hash = models.CharField(max_length=64, unique=True)
+    nickname = models.CharField(_("Nickname"), max_length=20)
+    hidden = models.BooleanField(_("Hidden from the leaderboard"), default=False)
+    created_at = models.DateTimeField(_("Joined"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Player")
+        verbose_name_plural = _("Players")
+        ordering = ['nickname']
+
+    def __str__(self):
+        return self.nickname
+
+
 class WordPlay(models.Model):
     day = models.DateField(db_index=True)
     visitor = models.CharField(max_length=16)
     solved = models.BooleanField(default=False)
     tries = models.PositiveSmallIntegerField()
+    player = models.ForeignKey(Player, null=True, blank=True, on_delete=models.SET_NULL, related_name='word_plays')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -223,6 +259,7 @@ class QuizPlay(models.Model):
     visitor = models.CharField(max_length=16)
     score = models.PositiveSmallIntegerField()
     total = models.PositiveSmallIntegerField()
+    player = models.ForeignKey(Player, null=True, blank=True, on_delete=models.SET_NULL, related_name='quiz_plays')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

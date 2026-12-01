@@ -933,3 +933,98 @@ msgid "%(n)s question about IT, AI and studying abroad"
 msgid_plural "%(n)s questions about IT, AI and studying abroad"
 msgstr[0] "%(n)s question about IT, AI and studying abroad"
 msgstr[1] "%(n)s questions about IT, AI and studying abroad"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Saved"
+msgstr "Saved"
+
+msgid "Saved opportunities"
+msgstr "Saved opportunities"
+
+msgid ""
+"Opportunities you marked with a heart. They are kept in this browser only. "
+"Expired ones are removed automatically."
+msgstr ""
+"Opportunities you marked with a heart. They are kept in this browser only. "
+"Expired ones are removed automatically."
+
+msgid "Nothing saved yet"
+msgstr "Nothing saved yet"
+
+msgid ""
+"Tap the heart on any opportunity to keep it here and come back before the "
+"deadline."
+msgstr ""
+"Tap the heart on any opportunity to keep it here and come back before the "
+"deadline."
+
+msgid "Browse opportunities"
+msgstr "Browse opportunities"
+
+msgid "Add deadline to calendar"
+msgstr "Add deadline to calendar"
+
+msgid "Apple Calendar, Outlook (.ics file)"
+msgstr "Apple Calendar, Outlook (.ics file)"
+
+msgid "The .ics file reminds you 3 days and 1 day before."
+msgstr "The .ics file reminds you 3 days and 1 day before."
+
+msgid "Save it for later"
+msgstr "Save it for later"
+
+msgid "Nickname"
+msgstr "Nickname"
+
+msgid "Hidden from the leaderboard"
+msgstr "Hidden from the leaderboard"
+
+msgid "Joined"
+msgstr "Joined"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Players"
+msgstr "Players"
+
+msgid "Leaders of the week"
+msgstr "Leaders of the week"
+
+msgid ""
+"Points from both games: word of the day 1–6 (fewer tries, more points), quiz"
+" 1 per correct answer."
+msgstr ""
+"Points from both games: word of the day 1–6 (fewer tries, more points), quiz"
+" 1 per correct answer."
+
+msgid "Add your result to the leaderboard"
+msgstr "Add your result to the leaderboard"
+
+msgid "Your nickname"
+msgstr "Your nickname"
+
+msgid "Use 2–20 letters, numbers or spaces. No links."
+msgstr "Use 2–20 letters, numbers or spaces. No links."
+
+msgid ""
+"Shown publicly. Saved in this browser, so use the same device to keep "
+"collecting points."
+msgstr ""
+"Shown publicly. Saved in this browser, so use the same device to keep "
+"collecting points."
+
+msgid "No one has joined this week yet. Finish today’s game and be the first."
+msgstr ""
+"No one has joined this week yet. Finish today’s game and be the first."
+
+msgid "pts"
+msgstr "pts"
+
+msgid "you"
+msgstr "you"
+
+msgid "Your place this week"
+msgstr "Your place this week"

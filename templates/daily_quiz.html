@@ -41,6 +41,7 @@
       <p class="mt-5 text-sm text-muted">{% trans "Next quiz in" %} <span id="qz-countdown" class="font-semibold tabular-nums text-ink">--:--:--</span></p>
     </div>
   </div>
+  {% include '_leaderboard.html' %}
 </section>
 
 {{ questions|json_script:"qz-data" }}
@@ -174,6 +175,7 @@
     document.getElementById('qz-message').textContent = T.msgs[Math.round(score / Q.length * 5)];
     document.getElementById('qz-result').classList.remove('hidden');
     paintProgress(); tick(); setInterval(tick, 1000);
+    if (window.AEN_BOARD) window.AEN_BOARD.gameFinished();
   }
 
   function squares() { return state.answers.map(function (a) { return a.correct ? '🟩' : '🟥'; }).join(''); }

@@ -22,7 +22,7 @@ from django.utils.translation import gettext as _
 from .forms import AccessCodeForm, FeedbackForm
 from .analytics import record_click, visitor_id
 from .images import render_og, render_post, to_png
-from .models import AccessCode, Opportunity, QuizPlay, WordPlay
+from .models import AccessCode, Opportunity, Player, QuizPlay, WordPlay
 from .utils import az_fold
 from . import quiz as quizgame, wordgame
 
@@ -285,3 +285,113 @@ def quiz_answer(request):
                 defaults={'score': sum(1 for v in answers.values() if v), 'total': len(questions)},
             )
     return JsonResponse({'correct': correct, 'answer': question['answer'], 'explanation': question['explanation'], 'finished': finished})
+
+
+def opportunity_calendar(request, slug):
+    from datetime import timedelta
+    opportunity = get_object_or_404(Opportunity, slug=slug, is_published=True)
+    if not opportunity.deadline:
+        raise Http404
+
+    def esc(value):
+        return str(value).replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
+
+    url = settings.SITE_URL + opportunity.get_absolute_url()
+    start = opportunity.deadline.strftime('%Y%m%d')
+    end = (opportunity.deadline + timedelta(days=1)).strftime('%Y%m%d')
+    stamp = timezone.now().strftime('%Y%m%dT%H%M%SZ')
+    summary = f"{_('Deadline')}: {opportunity.title}"
+    description = f"{opportunity.summary}\n\n{url}".strip()
+    lines = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AEN//Opportunities//AZ', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        f'UID:aen-{opportunity.pk}-{start}@aenetwork.tech',
+        f'DTSTAMP:{stamp}',
+        f'DTSTART;VALUE=DATE:{start}',
+        f'DTEND;VALUE=DATE:{end}',
+        f'SUMMARY:{esc(summary)}',
+        f'DESCRIPTION:{esc(description)}',
+        f'URL:{url}',
+    ]
+    if opportunity.location:
+        lines.append(f'LOCATION:{esc(opportunity.location)}')
+    for days in (3, 1):
+        lines += ['BEGIN:VALARM', 'ACTION:DISPLAY', f'DESCRIPTION:{esc(summary)}', f'TRIGGER:-P{days}D', 'END:VALARM']
+    lines += ['END:VEVENT', 'END:VCALENDAR']
+    def fold(line):
+        out, current = [], ''
+        for ch in line:
+            if len((current + ch).encode()) > 74:
+                out.append(current)
+                current = ' ' + ch
+            else:
+                current += ch
+        out.append(current)
+        return '\r\n'.join(out)
+
+    response = HttpResponse('\r\n'.join(fold(l) for l in lines) + '\r\n', content_type='text/calendar; charset=utf-8')
+    response['Content-Disposition'] = f'attachment; filename="aen-{opportunity.slug[:40]}.ics"'
+    return response
+
+
+def opportunity_cards(request):
+    ids = [int(x) for x in request.GET.get('ids', '').split(',') if x.strip().isdigit()][:60]
+    items = Opportunity.objects.visible().filter(pk__in=ids) if ids else Opportunity.objects.none()
+    return render(request, '_opportunity_cards.html', {'opportunities': items})
+
+
+def saved_opportunities(request):
+    return render(request, 'saved.html')
+
+
+def _player_from(request, data):
+    from .leaderboard import token_hash
+    token = str(data.get('token', ''))
+    if not 16 <= len(token) <= 64:
+        return None
+    return Player.objects.filter(token_hash=token_hash(token)).first()
+
+
+@require_POST
+def games_join(request):
+    import json
+    from django.http import JsonResponse
+    from .leaderboard import clean_nickname, token_hash, weekly_board
+    try:
+        data = json.loads(request.body or '{}')
+    except ValueError:
+        return JsonResponse({'error': 'bad_request'}, status=400)
+    token = str(data.get('token', ''))
+    if not 16 <= len(token) <= 64:
+        return JsonResponse({'error': 'bad_request'}, status=400)
+
+    rate_key = f'games-join:{visitor_id(request)}'
+    if cache.get(rate_key, 0) >= 30:
+        return JsonResponse({'error': 'slow_down'}, status=429)
+    cache.set(rate_key, cache.get(rate_key, 0) + 1, 60 * 60)
+
+    player = Player.objects.filter(token_hash=token_hash(token)).first()
+    if 'nickname' in data:
+        nickname = clean_nickname(data.get('nickname'))
+        if not nickname:
+            return JsonResponse({'error': 'nickname'}, status=400)
+        if player is None:
+            player = Player.objects.create(token_hash=token_hash(token), nickname=nickname)
+        elif player.nickname != nickname:
+            player.nickname = nickname
+            player.save(update_fields=['nickname'])
+    if player is None:
+        return JsonResponse({'error': 'unknown_player'}, status=404)
+
+    today = timezone.localdate()
+    visitor = visitor_id(request)
+    WordPlay.objects.filter(day=today, visitor=visitor, player__isnull=True).update(player=player)
+    QuizPlay.objects.filter(day=today, visitor=visitor, player__isnull=True).update(player=player)
+    return JsonResponse({'nickname': player.nickname, 'board': weekly_board(me=player)})
+
+
+def games_board(request):
+    from django.http import JsonResponse
+    from .leaderboard import weekly_board
+    player = _player_from(request, request.GET)
+    return JsonResponse({'board': weekly_board(me=player)})

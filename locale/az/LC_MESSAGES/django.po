@@ -927,3 +927,97 @@ msgid "%(n)s question about IT, AI and studying abroad"
 msgid_plural "%(n)s questions about IT, AI and studying abroad"
 msgstr[0] "%(n)s sual: IT, AI və xaricdə təhsil"
 msgstr[1] "%(n)s sual: IT, AI və xaricdə təhsil"
+
+msgid "Save"
+msgstr "Yadda saxla"
+
+msgid "Saved"
+msgstr "Yadda saxlanılıb"
+
+msgid "Saved opportunities"
+msgstr "Seçdiyim fürsətlər"
+
+msgid ""
+"Opportunities you marked with a heart. They are kept in this browser only. "
+"Expired ones are removed automatically."
+msgstr ""
+"Ürəklə işarələdiyin fürsətlər. Yalnız bu brauzerdə saxlanılır. Vaxtı "
+"keçənlər avtomatik silinir."
+
+msgid "Nothing saved yet"
+msgstr "Hələ heç nə saxlanmayıb"
+
+msgid ""
+"Tap the heart on any opportunity to keep it here and come back before the "
+"deadline."
+msgstr ""
+"İstənilən fürsətdə ürəyə bas, o burada qalacaq və son tarixdən əvvəl qayıda "
+"biləcəksən."
+
+msgid "Browse opportunities"
+msgstr "Fürsətlərə bax"
+
+msgid "Add deadline to calendar"
+msgstr "Son tarixi təqvimə əlavə et"
+
+msgid "Apple Calendar, Outlook (.ics file)"
+msgstr "Apple Calendar, Outlook (.ics fayl)"
+
+msgid "The .ics file reminds you 3 days and 1 day before."
+msgstr ".ics faylı son tarixdən 3 gün və 1 gün əvvəl xatırladır."
+
+msgid "Save it for later"
+msgstr "Sonraya saxla"
+
+msgid "Nickname"
+msgstr "Ləqəb"
+
+msgid "Hidden from the leaderboard"
+msgstr "Reytinqdə gizlədilib"
+
+msgid "Joined"
+msgstr "Qoşulub"
+
+msgid "Player"
+msgstr "Oyunçu"
+
+msgid "Players"
+msgstr "Oyunçular"
+
+msgid "Leaders of the week"
+msgstr "Həftənin liderləri"
+
+msgid ""
+"Points from both games: word of the day 1–6 (fewer tries, more points), quiz"
+" 1 per correct answer."
+msgstr ""
+"Hər iki oyunun xalları: günün sözü 1–6 (cəhd az olduqca xal çox), quiz hər "
+"düzgün cavaba 1 xal."
+
+msgid "Add your result to the leaderboard"
+msgstr "Nəticəni reytinqə əlavə et"
+
+msgid "Your nickname"
+msgstr "Ləqəbin"
+
+msgid "Use 2–20 letters, numbers or spaces. No links."
+msgstr "2–20 hərf, rəqəm və ya boşluq istifadə et. Link olmasın."
+
+msgid ""
+"Shown publicly. Saved in this browser, so use the same device to keep "
+"collecting points."
+msgstr ""
+"Hamıya görünür. Bu brauzerdə saxlanılır, xal toplamağa davam etmək üçün eyni"
+" cihazdan oyna."
+
+msgid "No one has joined this week yet. Finish today’s game and be the first."
+msgstr "Bu həftə hələ heç kim qoşulmayıb. Bugünkü oyunu bitir və birinci ol."
+
+msgid "pts"
+msgstr "xal"
+
+msgid "you"
+msgstr "sən"
+
+msgid "Your place this week"
+msgstr "Bu həftəki yerin"
