@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Quiz of the day" %} | AEN{% endblock %}
+
+{% block meta %}
+  <meta name="description" content="{% trans "Five questions a day about IT, AI and studying abroad. Test yourself and share your score." %}" />
+  <meta property="og:title" content="{% trans "Quiz of the day" %} #{{ puzzle }} | AEN" />
+  <meta property="og:description" content="{% trans "Five questions a day about IT, AI and studying abroad. Test yourself and share your score." %}" />
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'images/og-image.png' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-page px-5 pb-16 pt-8 md:px-8 md:pt-12">
+  <div class="mx-auto max-w-xl">
+    <h1 class="text-2xl font-bold leading-tight md:text-3xl">{% trans "Quiz of the day" %}</h1>
+    <p class="mt-1 text-muted">#{{ puzzle }} · {% blocktrans count n=questions|length %}{{ n }} question about IT, AI and studying abroad{% plural %}{{ n }} questions about IT, AI and studying abroad{% endblocktrans %}</p>
+
+    <ol id="qz-progress" class="mt-6 flex gap-1.5" aria-label="{% trans "Progress" %}"></ol>
+
+    <div id="qz-card" class="mt-6 rounded-3xl border border-line/10 bg-surface p-6 md:p-8">
+      <p id="qz-count" class="text-sm font-semibold text-teal dark:text-sand"></p>
+      <h2 id="qz-question" class="mt-2 font-body text-xl font-semibold leading-snug md:text-2xl" style="letter-spacing: -0.01em;"></h2>
+      <div id="qz-options" class="mt-6 grid gap-2.5" role="group"></div>
+      <div id="qz-feedback" class="mt-5 hidden rounded-2xl px-5 py-4" aria-live="polite">
+        <p id="qz-verdict" class="font-semibold"></p>
+        <p id="qz-explanation" class="mt-1 text-[0.95rem]"></p>
+      </div>
+      <button type="button" id="qz-next" class="btn-pine mt-6 hidden w-full !py-3.5 sm:w-auto sm:!px-10"></button>
+    </div>
+
+    <div id="qz-result" class="mt-6 hidden rounded-3xl border border-line/10 bg-surface p-6 text-center md:p-8">
+      <p class="text-sm font-semibold text-muted">{% trans "Your score" %}</p>
+      <p id="qz-score" class="mt-1 font-display text-5xl font-bold text-brand"></p>
+      <p id="qz-squares" class="mt-3 text-2xl tracking-[0.2em]" aria-hidden="true"></p>
+      <p id="qz-message" class="mt-3 text-muted"></p>
+      <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
+        <button type="button" id="qz-share" class="btn-pine">{% trans "Share result" %}</button>
+        <a href="{% url 'core:word_game' %}" class="btn border border-line/15 text-ink hover:bg-mist">{% trans "Play the word of the day" %}</a>
+      </div>
+      <p class="mt-5 text-sm text-muted">{% trans "Next quiz in" %} <span id="qz-countdown" class="font-semibold tabular-nums text-ink">--:--:--</span></p>
+    </div>
+  </div>
+</section>
+
+{{ questions|json_script:"qz-data" }}
+
+<style>
+  .qz-option { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1.5px solid rgb(var(--c-line) / .14); background: rgb(var(--c-page)); color: rgb(var(--c-ink)); font-weight: 500; transition: border-color .15s, background-color .15s; }
+  .qz-option:hover:not([disabled]) { border-color: rgb(var(--c-line) / .45); }
+  .qz-letter { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: rgb(var(--c-mist)); font-weight: 700; font-size: .9rem; }
+  .qz-option[disabled] { cursor: default; }
+  .qz-option.qz-right { border-color: #3F6F61; background: rgb(63 111 97 / .12); }
+  .qz-option.qz-right .qz-letter { background: #3F6F61; color: #fff; }
+  .qz-option.qz-wrong { border-color: #B4483C; background: rgb(180 72 60 / .1); }
+  .qz-option.qz-wrong .qz-letter { background: #B4483C; color: #fff; }
+  .qz-option.qz-dim { opacity: .55; }
+  .qz-dot { flex: 1; height: 6px; border-radius: 3px; background: rgb(var(--c-line) / .12); }
+  .qz-dot.qz-current { background: rgb(var(--c-line) / .4); }
+  .qz-dot.qz-ok { background: #3F6F61; }
+  .qz-dot.qz-no { background: #B4483C; }
+  .qz-good { background: rgb(63 111 97 / .12); color: rgb(var(--c-ink)); }
+  .qz-bad { background: rgb(180 72 60 / .1); color: rgb(var(--c-ink)); }
+</style>
+
+<script>
+(function () {
+  var DAY = '{{ game_day }}', PUZZLE = {{ puzzle }};
+  var URL = '{% url "core:quiz_answer" %}', CSRF = '{{ csrf_token }}';
+  var Q = JSON.parse(document.getElementById('qz-data').textContent);
+  var T = {
+    count: '{% trans "Question" %} %(n)s / %(total)s',
+    right: '{% trans "Correct!" %}',
+    wrong: '{% trans "Not quite." %}',
+    next: '{% trans "Next question" %}',
+    finish: '{% trans "See my score" %}',
+    copied: '{% trans "Result copied" %}',
+    error: '{% trans "Could not check the answer. Check your connection and try again." %}',
+    newDay: '{% trans "A new quiz is out. Reload the page." %}',
+    msgs: ['{% trans "Tomorrow is a new chance." %}', '{% trans "A start. Try again tomorrow." %}', '{% trans "Not bad!" %}', '{% trans "Good result!" %}', '{% trans "Very good!" %}', '{% trans "Perfect score!" %}'],
+    title: '{% trans "Quiz of the day" %}'
+  };
+  var key = 'aen-quiz';
+  function load() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {} }
+  var store = load();
+  if (!store.history) store.history = {};
+  var state = store.history[DAY] || { answers: [] };
+  var busy = false;
+
+  var progress = document.getElementById('qz-progress');
+  Q.forEach(function () { var li = document.createElement('li'); li.className = 'qz-dot'; progress.appendChild(li); });
+
+  function toast(text) {
+    var el = document.getElementById('toast'); if (!el) return;
+    el.textContent = text; el.classList.remove('opacity-0');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.add('opacity-0'); }, 2000);
+  }
+
+  function paintProgress() {
+    Array.prototype.forEach.call(progress.children, function (li, i) {
+      var a = state.answers[i];
+      li.className = 'qz-dot' + (a ? (a.correct ? ' qz-ok' : ' qz-no') : (i === state.answers.length ? ' qz-current' : ''));
+    });
+  }
+
+  function render(i) {
+    var q = Q[i];
+    document.getElementById('qz-count').textContent = T.count.replace('%(n)s', i + 1).replace('%(total)s', Q.length);
+    document.getElementById('qz-question').textContent = q.text;
+    var box = document.getElementById('qz-options'); box.innerHTML = '';
+    q.options.forEach(function (opt, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'qz-option';
+      b.innerHTML = '<span class="qz-letter">' + 'ABCD'[k] + '</span><span></span>';
+      b.lastChild.textContent = opt;
+      b.addEventListener('click', function () { choose(i, k); });
+      box.appendChild(b);
+    });
+    document.getElementById('qz-feedback').classList.add('hidden');
+    document.getElementById('qz-next').classList.add('hidden');
+    paintProgress();
+    var a = state.answers[i];
+    if (a) reveal(i, a);
+  }
+
+  function reveal(i, a) {
+    var buttons = document.getElementById('qz-options').children;
+    Array.prototype.forEach.call(buttons, function (b, k) {
+      b.disabled = true;
+      if (k === a.answer) b.classList.add('qz-right');
+      else if (k === a.choice) b.classList.add('qz-wrong');
+      else b.classList.add('qz-dim');
+    });
+    var fb = document.getElementById('qz-feedback');
+    fb.className = 'mt-5 rounded-2xl px-5 py-4 ' + (a.correct ? 'qz-good' : 'qz-bad');
+    document.getElementById('qz-verdict').textContent = a.correct ? T.right : T.wrong;
+    document.getElementById('qz-explanation').textContent = a.explanation || '';
+    document.getElementById('qz-explanation').classList.toggle('hidden', !a.explanation);
+    var next = document.getElementById('qz-next');
+    next.textContent = i === Q.length - 1 ? T.finish : T.next;
+    next.classList.remove('hidden');
+    next.focus({ preventScroll: true });
+    paintProgress();
+  }
+
+  function choose(i, k) {
+    if (busy || state.answers[i]) return;
+    busy = true;
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF }, body: JSON.stringify({ day: DAY, index: i, choice: k }) })
+      .then(function (r) { if (r.status === 409) { toast(T.newDay); throw new Error('day'); } if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (d) {
+        var a = { choice: k, answer: d.answer, correct: d.correct, explanation: d.explanation };
+        state.answers[i] = a; store.history[DAY] = state; save(store);
+        busy = false; reveal(i, a);
+      })
+      .catch(function (e) { busy = false; if (e.message !== 'day') toast(T.error); });
+  }
+
+  document.getElementById('qz-next').addEventListener('click', function () {
+    var i = state.answers.length;
+    if (i >= Q.length) finish(); else render(i);
+  });
+
+  function finish() {
+    var score = state.answers.filter(function (a) { return a.correct; }).length;
+    if (!state.counted) {
+      var s = store.stats || { played: 0, total: 0 };
+      s.played += 1; s.total += score; store.stats = s; state.counted = true;
+      store.history[DAY] = state; save(store);
+    }
+    document.getElementById('qz-card').classList.add('hidden');
+    document.getElementById('qz-score').textContent = score + '/' + Q.length;
+    document.getElementById('qz-squares').textContent = squares();
+    document.getElementById('qz-message').textContent = T.msgs[Math.round(score / Q.length * 5)];
+    document.getElementById('qz-result').classList.remove('hidden');
+    paintProgress(); tick(); setInterval(tick, 1000);
+  }
+
+  function squares() { return state.answers.map(function (a) { return a.correct ? '🟩' : '🟥'; }).join(''); }
+
+  function tick() {
+    var baku = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Baku' }));
+    var next = new Date(baku); next.setHours(24, 0, 0, 0);
+    var sec = Math.max(0, Math.floor((next - baku) / 1000));
+    document.getElementById('qz-countdown').textContent = [Math.floor(sec / 3600), Math.floor(sec % 3600 / 60), sec % 60].map(function (n) { return String(n).padStart(2, '0'); }).join(':');
+  }
+
+  document.getElementById('qz-share').addEventListener('click', function () {
+    var score = state.answers.filter(function (a) { return a.correct; }).length;
+    var text = 'AEN · ' + T.title + ' #' + PUZZLE + ' ' + score + '/' + Q.length + '\n\n' + squares() + '\n\n' + location.origin + location.pathname;
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { navigator.share({ text: text }).catch(function () {}); return; }
+    var done = function () { toast(T.copied); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+    else { var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } finally { document.body.removeChild(a); } done(); }
+  });
+
+  if (state.answers.length >= Q.length) finish();
+  else render(Math.min(state.answers.length, Q.length - 1));
+})();
+</script>
+{% endblock %}

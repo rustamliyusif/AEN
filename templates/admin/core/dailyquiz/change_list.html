@@ -1,0 +1,9 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block content %}
+  <div class="module" style="margin-bottom: 20px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--hairline-color);">
+    <p style="margin: 0; color: var(--body-quiet-color);">{% translate "Add a quiz for a date with 5 questions. On days without a quiz, 5 questions are picked automatically from the built-in bank of IT, AI and scholarship questions." %}</p>
+  </div>
+  {{ block.super }}
+{% endblock %}

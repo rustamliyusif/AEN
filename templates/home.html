@@ -139,18 +139,26 @@
   </section>
 
   <section class="mx-auto max-w-page px-5 pt-20 md:px-8 md:pt-28">
-    <div class="flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-line/10 bg-surface p-7 sm:p-10 md:flex-row md:items-center">
-      <div class="flex items-center gap-5">
-        <div class="hidden shrink-0 grid-cols-3 gap-1 sm:grid" aria-hidden="true">
-          <span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-sand"></span><span class="h-7 w-7 rounded-md bg-muted/40"></span>
-          <span class="h-7 w-7 rounded-md bg-muted/40"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-sand"></span>
+    <h2 class="text-3xl font-bold leading-tight md:text-[2.5rem]">{% trans "Daily games" %}</h2>
+    <p class="mt-4 max-w-lg text-lg text-muted">{% trans "A new word and a new quiz every day. Play, then share your score." %}</p>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <a href="{% url 'core:word_game' %}" class="group flex flex-col rounded-[2rem] border border-line/10 bg-surface p-7 transition-colors hover:border-line/30 sm:p-9">
+        <div class="grid w-max grid-cols-5 gap-1" aria-hidden="true">
+          <span class="h-7 w-7 rounded-md bg-muted/40"></span><span class="h-7 w-7 rounded-md bg-sand"></span><span class="h-7 w-7 rounded-md bg-muted/40"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-muted/40"></span>
+          <span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span><span class="h-7 w-7 rounded-md bg-[#3F6F61]"></span>
         </div>
-        <div>
-          <h2 class="text-2xl font-bold leading-tight md:text-3xl">{% trans "Word of the day" %}</h2>
-          <p class="mt-2 max-w-lg text-muted">{% trans "Guess the Azerbaijani word of the day in six tries. A new word every day." %}</p>
+        <h3 class="mt-6 text-2xl font-bold">{% trans "Word of the day" %}</h3>
+        <p class="mt-2 text-muted">{% trans "Guess the Azerbaijani word of the day in six tries. A new word every day." %}</p>
+        <span class="mt-6 font-semibold text-brand underline decoration-sand decoration-2 underline-offset-4 group-hover:decoration-teal">{% trans "Play today’s word" %}</span>
+      </a>
+      <a href="{% url 'core:daily_quiz' %}" class="group flex flex-col rounded-[2rem] border border-line/10 bg-surface p-7 transition-colors hover:border-line/30 sm:p-9">
+        <div class="flex h-[60px] items-center gap-1.5" aria-hidden="true">
+          <span class="h-2 w-12 rounded-full bg-[#3F6F61]"></span><span class="h-2 w-12 rounded-full bg-[#3F6F61]"></span><span class="h-2 w-12 rounded-full bg-[#B4483C]"></span><span class="h-2 w-12 rounded-full bg-[#3F6F61]"></span><span class="h-2 w-12 rounded-full bg-line/15"></span>
         </div>
-      </div>
-      <a href="{% url 'core:word_game' %}" class="btn-pine shrink-0 !px-7 !py-3.5">{% trans "Play today’s word" %}</a>
+        <h3 class="mt-6 text-2xl font-bold">{% trans "Quiz of the day" %}</h3>
+        <p class="mt-2 text-muted">{% trans "Five questions a day about IT, AI and studying abroad. Test yourself and share your score." %}</p>
+        <span class="mt-6 font-semibold text-brand underline decoration-sand decoration-2 underline-offset-4 group-hover:decoration-teal">{% trans "Take today’s quiz" %}</span>
+      </a>
     </div>
   </section>
 

@@ -178,3 +178,52 @@ class WordPlay(models.Model):
         unique_together = [('day', 'visitor')]
         verbose_name = _("Word game result")
         verbose_name_plural = _("Word game results")
+
+
+class DailyQuiz(models.Model):
+    day = models.DateField(_("Date"), unique=True)
+
+    class Meta:
+        verbose_name = _("Quiz of the day")
+        verbose_name_plural = _("Quizzes of the day")
+        ordering = ['-day']
+
+    def __str__(self):
+        return f'{self.day:%d.%m.%Y}'
+
+
+class QuizQuestion(models.Model):
+    class Choice(models.TextChoices):
+        A = 'a', 'A'
+        B = 'b', 'B'
+        C = 'c', 'C'
+        D = 'd', 'D'
+
+    quiz = models.ForeignKey(DailyQuiz, on_delete=models.CASCADE, related_name='questions')
+    order = models.PositiveSmallIntegerField(_("Order"), default=0)
+    text = models.CharField(_("Question"), max_length=300)
+    option_a = models.CharField('A', max_length=150)
+    option_b = models.CharField('B', max_length=150)
+    option_c = models.CharField('C', max_length=150)
+    option_d = models.CharField('D', max_length=150)
+    correct = models.CharField(_("Correct answer"), max_length=1, choices=Choice.choices)
+    explanation = models.CharField(_("Explanation"), max_length=300, blank=True, help_text=_("Shown after answering. Optional."))
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = _("Question")
+        verbose_name_plural = _("Questions")
+
+    def __str__(self):
+        return self.text
+
+
+class QuizPlay(models.Model):
+    day = models.DateField(db_index=True)
+    visitor = models.CharField(max_length=16)
+    score = models.PositiveSmallIntegerField()
+    total = models.PositiveSmallIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [('day', 'visitor')]

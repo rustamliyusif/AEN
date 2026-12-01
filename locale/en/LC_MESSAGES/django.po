@@ -828,3 +828,108 @@ msgstr "Word game"
 
 msgid "Play today’s word"
 msgstr "Play today’s word"
+
+msgid "Quiz of the day"
+msgstr "Quiz of the day"
+
+msgid "Quizzes of the day"
+msgstr "Quizzes of the day"
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Correct answer"
+msgstr "Correct answer"
+
+msgid "Explanation"
+msgstr "Explanation"
+
+msgid "Shown after answering. Optional."
+msgstr "Shown after answering. Optional."
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid ""
+"Add a quiz for a date with 5 questions. On days without a quiz, 5 questions "
+"are picked automatically from the built-in bank of IT, AI and scholarship "
+"questions."
+msgstr ""
+"Add a quiz for a date with 5 questions. On days without a quiz, 5 questions "
+"are picked automatically from the built-in bank of IT, AI and scholarship "
+"questions."
+
+msgid ""
+"Five questions a day about IT, AI and studying abroad. Test yourself and "
+"share your score."
+msgstr ""
+"Five questions a day about IT, AI and studying abroad. Test yourself and "
+"share your score."
+
+msgid "Progress"
+msgstr "Progress"
+
+msgid "Your score"
+msgstr "Your score"
+
+msgid "Play the word of the day"
+msgstr "Play the word of the day"
+
+msgid "Next quiz in"
+msgstr "Next quiz in"
+
+msgid "Correct!"
+msgstr "Correct!"
+
+msgid "Not quite."
+msgstr "Not quite."
+
+msgid "Next question"
+msgstr "Next question"
+
+msgid "See my score"
+msgstr "See my score"
+
+msgid "Could not check the answer. Check your connection and try again."
+msgstr "Could not check the answer. Check your connection and try again."
+
+msgid "A new quiz is out. Reload the page."
+msgstr "A new quiz is out. Reload the page."
+
+msgid "Tomorrow is a new chance."
+msgstr "Tomorrow is a new chance."
+
+msgid "A start. Try again tomorrow."
+msgstr "A start. Try again tomorrow."
+
+msgid "Not bad!"
+msgstr "Not bad!"
+
+msgid "Good result!"
+msgstr "Good result!"
+
+msgid "Very good!"
+msgstr "Very good!"
+
+msgid "Perfect score!"
+msgstr "Perfect score!"
+
+msgid "Quiz"
+msgstr "Quiz"
+
+msgid "Daily games"
+msgstr "Daily games"
+
+msgid "A new word and a new quiz every day. Play, then share your score."
+msgstr "A new word and a new quiz every day. Play, then share your score."
+
+msgid "Take today’s quiz"
+msgstr "Take today’s quiz"
+
+msgid "%(n)s question about IT, AI and studying abroad"
+msgid_plural "%(n)s questions about IT, AI and studying abroad"
+msgstr[0] "%(n)s question about IT, AI and studying abroad"
+msgstr[1] "%(n)s questions about IT, AI and studying abroad"

@@ -823,3 +823,107 @@ msgstr "Söz oyunu"
 
 msgid "Play today’s word"
 msgstr "Bugünkü sözü tap"
+
+msgid "Quiz of the day"
+msgstr "Günün quizi"
+
+msgid "Quizzes of the day"
+msgstr "Günün quizləri"
+
+msgid "Order"
+msgstr "Sıra"
+
+msgid "Question"
+msgstr "Sual"
+
+msgid "Correct answer"
+msgstr "Düzgün cavab"
+
+msgid "Explanation"
+msgstr "İzah"
+
+msgid "Shown after answering. Optional."
+msgstr "Cavabdan sonra göstərilir. İstəyə bağlı."
+
+msgid "Questions"
+msgstr "Suallar"
+
+msgid ""
+"Add a quiz for a date with 5 questions. On days without a quiz, 5 questions "
+"are picked automatically from the built-in bank of IT, AI and scholarship "
+"questions."
+msgstr ""
+"Tarix seç və 5 sual əlavə et. Quiz təyin olunmayan günlərdə IT, AI və "
+"təqaüdlər haqqında hazır sual bankından 5 sual avtomatik seçilir."
+
+msgid ""
+"Five questions a day about IT, AI and studying abroad. Test yourself and "
+"share your score."
+msgstr ""
+"Hər gün IT, AI və xaricdə təhsil haqqında 5 sual. Özünü yoxla və nəticəni "
+"paylaş."
+
+msgid "Progress"
+msgstr "İrəliləyiş"
+
+msgid "Your score"
+msgstr "Nəticən"
+
+msgid "Play the word of the day"
+msgstr "Günün sözünü oyna"
+
+msgid "Next quiz in"
+msgstr "Növbəti quiz"
+
+msgid "Correct!"
+msgstr "Düzdür!"
+
+msgid "Not quite."
+msgstr "Düz deyil."
+
+msgid "Next question"
+msgstr "Növbəti sual"
+
+msgid "See my score"
+msgstr "Nəticəmə bax"
+
+msgid "Could not check the answer. Check your connection and try again."
+msgstr "Cavabı yoxlamaq alınmadı. İnterneti yoxla və yenidən cəhd et."
+
+msgid "A new quiz is out. Reload the page."
+msgstr "Yeni quiz çıxıb. Səhifəni yenilə."
+
+msgid "Tomorrow is a new chance."
+msgstr "Sabah yeni şans var."
+
+msgid "A start. Try again tomorrow."
+msgstr "Başlanğıcdır. Sabah yenə yoxla."
+
+msgid "Not bad!"
+msgstr "Pis deyil!"
+
+msgid "Good result!"
+msgstr "Yaxşı nəticə!"
+
+msgid "Very good!"
+msgstr "Çox yaxşı!"
+
+msgid "Perfect score!"
+msgstr "Tam bal!"
+
+msgid "Quiz"
+msgstr "Quiz"
+
+msgid "Daily games"
+msgstr "Gündəlik oyunlar"
+
+msgid "A new word and a new quiz every day. Play, then share your score."
+msgstr "Hər gün yeni söz və yeni quiz. Oyna və nəticəni paylaş."
+
+msgid "Take today’s quiz"
+msgstr "Bugünkü quizi həll et"
+
+msgid "%(n)s question about IT, AI and studying abroad"
+msgid_plural "%(n)s questions about IT, AI and studying abroad"
+msgstr[0] "%(n)s sual: IT, AI və xaricdə təhsil"
+msgstr[1] "%(n)s sual: IT, AI və xaricdə təhsil"

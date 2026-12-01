@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .forms import AccessCodeAdminForm, OpportunityAdminForm
 from .telegram import TelegramError, is_configured as telegram_configured, send_opportunity
-from .models import AccessCode, DailyWord, Feedback, Opportunity
+from .models import AccessCode, DailyQuiz, DailyWord, Feedback, Opportunity, QuizQuestion
 
 admin.site.site_header = _("AEN admin")
 admin.site.site_title = _("AEN admin")
@@ -214,6 +214,28 @@ class DailyWordAdmin(admin.ModelAdmin):
             custom = DailyWord.objects.filter(day=day).first()
             upcoming.append((day, (custom.word if custom else builtin_word(day)).upper(), bool(custom)))
         extra_context = {**(extra_context or {}), 'upcoming_words': upcoming}
+        return super().changelist_view(request, extra_context)
+
+
+class QuizQuestionInline(admin.StackedInline):
+    model = QuizQuestion
+    extra = 5
+    max_num = 10
+    fields = ('order', 'text', ('option_a', 'option_b'), ('option_c', 'option_d'), 'correct', 'explanation')
+
+
+@admin.register(DailyQuiz)
+class DailyQuizAdmin(admin.ModelAdmin):
+    list_display = ('day', 'question_count')
+    date_hierarchy = 'day'
+    inlines = [QuizQuestionInline]
+
+    @admin.display(description=_("Questions"))
+    def question_count(self, obj):
+        return obj.questions.count()
+
+    def changelist_view(self, request, extra_context=None):
+        extra_context = {**(extra_context or {}), 'quiz_note': True}
         return super().changelist_view(request, extra_context)
 
 

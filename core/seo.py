@@ -29,6 +29,7 @@ def sitemap_xml(request):
     entries = [
         ('core:home', (), None, '1.0'),
         ('core:word_game', (), None, '0.7'),
+        ('core:daily_quiz', (), None, '0.7'),
         ('core:opportunities', (), Opportunity.objects.visible().order_by('-updated_at').values_list('updated_at', flat=True).first(), '0.9'),
     ]
     for opp in Opportunity.objects.visible().order_by('-updated_at'):

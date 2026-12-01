@@ -11,5 +11,7 @@ urlpatterns = [
     path('admin-code/', views.admin_code_login, name='admin_code_login'),
     path('t/', views.track_click, name='track_click'),
     path('game/', views.word_game, name='word_game'),
+    path('quiz/', views.daily_quiz, name='daily_quiz'),
+    path('quiz/answer/', views.quiz_answer, name='quiz_answer'),
     path('game/check/', views.word_check, name='word_check'),
 ]

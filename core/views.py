@@ -22,9 +22,9 @@ from django.utils.translation import gettext as _
 from .forms import AccessCodeForm, FeedbackForm
 from .analytics import record_click, visitor_id
 from .images import render_og, render_post, to_png
-from .models import AccessCode, Opportunity, WordPlay
+from .models import AccessCode, Opportunity, QuizPlay, WordPlay
 from .utils import az_fold
-from . import wordgame
+from . import quiz as quizgame, wordgame
 
 logger = logging.getLogger(__name__)
 
@@ -239,3 +239,49 @@ def word_check(request):
                 defaults={'solved': solved, 'tries': attempt},
             )
     return JsonResponse(payload)
+
+
+def daily_quiz(request):
+    today = timezone.localdate()
+    questions = quizgame.questions_for(today)
+    public = [{'text': q['text'], 'options': q['options']} for q in questions]
+    return render(request, 'daily_quiz.html', {
+        'puzzle': quizgame.puzzle_number(today),
+        'game_day': today.isoformat(),
+        'questions': public,
+    })
+
+
+@require_POST
+def quiz_answer(request):
+    import json
+    from django.http import JsonResponse
+    try:
+        data = json.loads(request.body or '{}')
+        index = int(data.get('index'))
+        choice = int(data.get('choice'))
+    except (ValueError, TypeError):
+        return JsonResponse({'error': 'bad_request'}, status=400)
+    today = timezone.localdate()
+    if data.get('day') != today.isoformat():
+        return JsonResponse({'error': 'new_day'}, status=409)
+    questions = quizgame.questions_for(today)
+    if not 0 <= index < len(questions) or not 0 <= choice < 4:
+        return JsonResponse({'error': 'bad_request'}, status=400)
+    question = questions[index]
+    correct = choice == question['answer']
+
+    key = f'quiz-{today.isoformat()}'
+    answers = request.session.get(key, {})
+    answers.setdefault(str(index), correct)
+    request.session[key] = answers
+
+    finished = len(answers) >= len(questions)
+    if finished:
+        from .analytics import is_bot
+        if not is_bot(request):
+            QuizPlay.objects.get_or_create(
+                day=today, visitor=visitor_id(request),
+                defaults={'score': sum(1 for v in answers.values() if v), 'total': len(questions)},
+            )
+    return JsonResponse({'correct': correct, 'answer': question['answer'], 'explanation': question['explanation'], 'finished': finished})
