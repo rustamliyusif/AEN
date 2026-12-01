@@ -60,7 +60,7 @@
             {% endif %}
           {% endwith %}
           {% if not opportunity.is_expired %}
-            <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-6 w-full !py-3.5">{% trans "Apply on the organizer’s site" %}</a>
+            <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" data-track="apply" data-opportunity="{{ opportunity.pk }}" class="btn-pine mt-6 w-full !py-3.5">{% trans "Apply on the organizer’s site" %}</a>
           {% endif %}
           <div class="mt-6 border-t border-sand-light pt-6">
             <p class="mb-3 text-sm font-semibold text-muted">{% trans "Know someone who should apply?" %}</p>

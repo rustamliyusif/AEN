@@ -1,0 +1,182 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  .st { --st-bar: #48625F; --st-bar-hover: #2F4542; --st-track: rgba(72, 98, 95, .12); max-width: 1180px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .st { --st-bar: #B29D7E; --st-bar-hover: #D9CDB8; --st-track: rgba(178, 157, 126, .16); } }
+  html[data-theme="dark"] .st { --st-bar: #B29D7E; --st-bar-hover: #D9CDB8; --st-track: rgba(178, 157, 126, .16); }
+
+  .st-range { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--darkened-bg); margin-bottom: 22px; }
+  .st-range a { padding: 6px 16px; border-radius: 999px; color: var(--body-quiet-color); font-weight: 600; text-decoration: none; }
+  .st-range a[aria-current] { background: var(--body-bg); color: var(--body-fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+  .st-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .st-tile { border: 1px solid var(--hairline-color); border-radius: 14px; padding: 18px 20px; background: var(--body-bg); }
+  .st-tile p { margin: 0; padding: 0; }
+  .st-label { color: var(--body-quiet-color); font-size: 13px; }
+  .st-value { font-size: 32px; font-weight: 700; line-height: 1.15; margin-top: 6px !important; color: var(--body-fg); font-variant-numeric: tabular-nums; }
+  .st-note { color: var(--body-quiet-color); font-size: 12px; margin-top: 4px !important; }
+
+  .st-card { border: 1px solid var(--hairline-color); border-radius: 14px; padding: 20px 22px; background: var(--body-bg); margin-bottom: 22px; }
+  .st-card h2 { margin: 0 0 4px; padding: 0; font-size: 16px; background: none; color: var(--body-fg); text-transform: none; letter-spacing: 0; }
+  .st-card .st-sub { color: var(--body-quiet-color); font-size: 12px; margin: 0 0 16px; }
+
+  .st-chart { display: flex; align-items: stretch; gap: 2px; height: 220px; border-bottom: 1px solid var(--hairline-color); position: relative; }
+  .st-col { flex: 1 1 0; display: flex; align-items: flex-end; position: relative; cursor: default; }
+  .st-bar { width: 100%; max-width: 28px; margin: 0 auto; background: var(--st-bar); border-radius: 4px 4px 0 0; min-height: 0; }
+  .st-col:hover .st-bar { background: var(--st-bar-hover); }
+  .st-col.zero .st-bar { height: 2px !important; background: var(--hairline-color); border-radius: 0; }
+  .st-tip { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--body-fg); color: var(--body-bg); padding: 6px 10px; border-radius: 8px; font-size: 12px; z-index: 2; pointer-events: none; }
+  .st-col:hover .st-tip, .st-col:focus .st-tip { display: block; }
+  .st-col:focus { outline: none; }
+  .st-axis { display: flex; gap: 2px; margin-top: 6px; }
+  .st-axis span { flex: 1 1 0; text-align: center; font-size: 11px; color: var(--body-quiet-color); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: visible; }
+  .st-peak { position: absolute; top: 0; left: 0; right: 0; border-top: 1px dashed var(--hairline-color); }
+  .st-peak span { position: absolute; top: -9px; right: 0; background: var(--body-bg); padding-left: 6px; font-size: 11px; color: var(--body-quiet-color); }
+
+  .st-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px; align-items: start; }
+  .st-table tr, .st-table tr:nth-child(even) { background: none; }
+  .st-table { width: 100%; border-collapse: collapse; }
+  .st-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--body-quiet-color); background: none; border-bottom: 1px solid var(--hairline-color); padding: 6px 8px; text-transform: none; }
+  .st-table td { padding: 9px 8px; border-bottom: 1px solid var(--hairline-color); vertical-align: middle; font-size: 13px; }
+  .st-table tr:last-child td { border-bottom: 0; }
+  .st-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st-track { height: 6px; border-radius: 3px; background: var(--st-track); margin-top: 6px; }
+  .st-fill { height: 6px; border-radius: 3px; background: var(--st-bar); }
+
+  .st-split { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; margin: 6px 0 10px; }
+  .st-split div:first-child { background: var(--st-bar); }
+  .st-split div:last-child { background: var(--st-track); }
+  .st-legend { display: flex; gap: 18px; font-size: 13px; }
+  .st-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .st-empty { border: 1px dashed var(--hairline-color); border-radius: 14px; padding: 28px; color: var(--body-quiet-color); }
+  .st-empty strong { color: var(--body-fg); display: block; font-size: 15px; margin-bottom: 6px; }
+
+  @media (max-width: 900px) { .st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .st-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Home" %}</a> &rsaquo; {% translate "Statistics" %}</div>
+{% endblock %}
+
+{% block content %}
+<div class="st">
+  <nav class="st-range" aria-label="{% translate "Period" %}">
+    {% for n in ranges %}
+      <a href="?days={{ n }}" {% if n == days %}aria-current="page"{% endif %}>{% blocktranslate count days=n %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="st-tiles">
+    <div class="st-tile">
+      <p class="st-label">{% translate "Page views" %}</p>
+      <p class="st-value">{{ total_views }}</p>
+      <p class="st-note">
+        {% if change is None %}{% translate "No data for the previous period" %}
+        {% elif change >= 0 %}+{{ change }}% {% translate "vs previous period" %}
+        {% else %}{{ change }}% {% translate "vs previous period" %}{% endif %}
+      </p>
+    </div>
+    <div class="st-tile">
+      <p class="st-label">{% translate "Unique visitors" %}</p>
+      <p class="st-value">{{ total_visitors }}</p>
+      <p class="st-note">{% translate "Counted once per day" %}</p>
+    </div>
+    <div class="st-tile">
+      <p class="st-label">{% translate "WhatsApp channel clicks" %}</p>
+      <p class="st-value">{{ whatsapp }}</p>
+      <p class="st-note">{% translate "Join buttons across the site" %}</p>
+    </div>
+    <div class="st-tile">
+      <p class="st-label">{% translate "“Apply” clicks" %}</p>
+      <p class="st-value">{{ applies }}</p>
+      <p class="st-note">{% blocktranslate %}{{ shares }} shares{% endblocktranslate %}</p>
+    </div>
+  </div>
+
+  {% if not total_views and not whatsapp and not applies %}
+    <div class="st-empty">
+      <strong>{% translate "No visits in this period yet" %}</strong>
+      {% translate "Visits appear here as people open the site. Your own visits while logged in to the admin panel are not counted." %}
+    </div>
+  {% else %}
+    <section class="st-card">
+      <h2>{% translate "Page views per day" %}</h2>
+      <p class="st-sub">{{ start_day|date:"d.m.Y" }} – {{ today|date:"d.m.Y" }}. {% translate "Hover a day to see visitors." %}</p>
+      <div class="st-chart" role="img" aria-label="{% translate "Page views per day" %}">
+        {% if peak %}<div class="st-peak"><span>{{ peak }}</span></div>{% endif %}
+        {% for d in daily %}
+          <div class="st-col{% if not d.views %} zero{% endif %}" tabindex="0">
+            <div class="st-bar" style="height: {{ d.height }}%"></div>
+            <div class="st-tip">{{ d.day|date:"d.m.Y" }} · {{ d.views }} {% translate "views" %} · {{ d.visitors }} {% translate "visitors" %}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="st-axis" aria-hidden="true">
+        {% for d in daily %}<span>{% if d.show_label %}{{ d.label }}{% endif %}</span>{% endfor %}
+      </div>
+    </section>
+
+    <div class="st-grid">
+      <section class="st-card">
+        <h2>{% translate "Most viewed opportunities" %}</h2>
+        <p class="st-sub">{% translate "Views of the opportunity page and clicks on “Apply”" %}</p>
+        {% if top %}
+          <table class="st-table">
+            <thead><tr><th>{% translate "Opportunity" %}</th><th class="st-num">{% translate "Views" %}</th><th class="st-num">{% translate "Apply" %}</th><th class="st-num">{% translate "Shares" %}</th></tr></thead>
+            <tbody>
+              {% for o in top %}
+                <tr>
+                  <td>
+                    <a href="{% url 'admin:core_opportunity_change' o.pk %}">{{ o.title|truncatechars:70 }}</a>
+                    <div class="st-track"><div class="st-fill" style="width: {{ o.width }}%"></div></div>
+                  </td>
+                  <td class="st-num">{{ o.views }}</td>
+                  <td class="st-num">{{ o.applies }}</td>
+                  <td class="st-num">{{ o.shares }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="st-sub">{% translate "No opportunity pages were opened in this period." %}</p>
+        {% endif %}
+      </section>
+
+      <div>
+        <section class="st-card">
+          <h2>{% translate "Where visitors come from" %}</h2>
+          <p class="st-sub">{% translate "Based on the referring site" %}</p>
+          <table class="st-table">
+            <tbody>
+              {% for s in sources %}
+                <tr>
+                  <td>{{ s.label }}<div class="st-track"><div class="st-fill" style="width: {{ s.width }}%"></div></div></td>
+                  <td class="st-num">{{ s.n }}</td>
+                  <td class="st-num">{{ s.share }}%</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="st-card">
+          <h2>{% translate "Devices" %}</h2>
+          <div class="st-split" role="img" aria-label="{% translate "Mobile" %} {{ mobile_share }}%, {% translate "Desktop" %} {{ desktop_share }}%">
+            {% if mobile_share %}<div style="width: {{ mobile_share }}%"></div>{% endif %}
+            {% if desktop_share %}<div style="width: {{ desktop_share }}%"></div>{% endif %}
+          </div>
+          <div class="st-legend">
+            <span><i style="background: var(--st-bar)"></i>{% translate "Mobile" %} {{ mobile_share }}%</span>
+            <span><i style="background: var(--st-track)"></i>{% translate "Desktop" %} {{ desktop_share }}%</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

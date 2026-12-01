@@ -8,6 +8,8 @@ from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.http import Http404, HttpResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.translation import get_language
@@ -17,6 +19,7 @@ from django.utils.html import escape, linebreaks
 from django.utils.translation import gettext as _
 
 from .forms import AdminSignupForm, FeedbackForm
+from .analytics import record_click, visitor_id
 from .images import render_og, render_post, to_png
 from .models import Opportunity
 from .utils import az_fold
@@ -170,3 +173,14 @@ def admin_signup(request):
         form = AdminSignupForm()
 
     return render(request, 'admin_signup.html', {'form': form, 'blocked': blocked})
+
+
+@csrf_exempt
+@require_POST
+def track_click(request):
+    key = f'click-rate:{visitor_id(request)}'
+    count = cache.get(key, 0)
+    if count < 120:
+        cache.set(key, count + 1, 60 * 60)
+        record_click(request, request.POST.get('kind', ''), request.POST.get('opportunity', ''), request.POST.get('path', ''))
+    return HttpResponse(status=204)

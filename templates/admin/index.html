@@ -1,0 +1,14 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block content %}
+  {% if perms.core.view_visit %}
+    <div class="module aen-stats-link">
+      <a href="{% url 'admin:stats' %}">
+        <strong>{% translate "Statistics" %}</strong>
+        <span>{% translate "Visits, clicks and the most viewed opportunities" %}</span>
+      </a>
+    </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

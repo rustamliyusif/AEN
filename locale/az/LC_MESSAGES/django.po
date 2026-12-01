@@ -463,3 +463,129 @@ msgid "%(counter)s opportunity found"
 msgid_plural "%(counter)s opportunities found"
 msgstr[0] "%(counter)s fürsət tapıldı"
 msgstr[1] "%(counter)s fürsət tapıldı"
+
+msgid "Direct"
+msgstr "Birbaşa"
+
+msgid "Search engines"
+msgstr "Axtarış sistemləri"
+
+msgid "Other sites"
+msgstr "Digər saytlar"
+
+msgid "Visit"
+msgstr "Ziyarət"
+
+msgid "Visits"
+msgstr "Ziyarətlər"
+
+msgid "WhatsApp channel"
+msgstr "WhatsApp kanalı"
+
+msgid "Share"
+msgstr "Paylaşma"
+
+msgid "Instagram / LinkedIn"
+msgstr "Instagram / LinkedIn"
+
+msgid "Click"
+msgstr "Klik"
+
+msgid "Clicks"
+msgstr "Kliklər"
+
+msgid "Statistics"
+msgstr "Statistika"
+
+msgid "Visits, clicks and the most viewed opportunities"
+msgstr "Ziyarətlər, kliklər və ən çox baxılan fürsətlər"
+
+msgid "Home"
+msgstr "Ana səhifə"
+
+msgid "Period"
+msgstr "Dövr"
+
+msgid "Page views"
+msgstr "Səhifə baxışları"
+
+msgid "No data for the previous period"
+msgstr "Əvvəlki dövr üçün məlumat yoxdur"
+
+msgid "vs previous period"
+msgstr "əvvəlki dövrlə müqayisədə"
+
+msgid "Unique visitors"
+msgstr "Unikal ziyarətçilər"
+
+msgid "Counted once per day"
+msgstr "Gündə bir dəfə sayılır"
+
+msgid "WhatsApp channel clicks"
+msgstr "WhatsApp kanalı klikləri"
+
+msgid "Join buttons across the site"
+msgstr "Saytdakı bütün qoşul düymələri"
+
+msgid "“Apply” clicks"
+msgstr "“Müraciət et” klikləri"
+
+msgid "No visits in this period yet"
+msgstr "Bu dövrdə hələ ziyarət yoxdur"
+
+msgid ""
+"Visits appear here as people open the site. Your own visits while logged in "
+"to the admin panel are not counted."
+msgstr ""
+"İnsanlar saytı açdıqca ziyarətlər burada görünəcək. Admin panelə daxil "
+"olduğun halda etdiyin ziyarətlər sayılmır."
+
+msgid "Page views per day"
+msgstr "Günlük səhifə baxışları"
+
+msgid "Hover a day to see visitors."
+msgstr "Ziyarətçi sayını görmək üçün günün üzərinə gəl."
+
+msgid "views"
+msgstr "baxış"
+
+msgid "visitors"
+msgstr "ziyarətçi"
+
+msgid "Most viewed opportunities"
+msgstr "Ən çox baxılan fürsətlər"
+
+msgid "Views of the opportunity page and clicks on “Apply”"
+msgstr "Fürsət səhifəsinə baxışlar və “Müraciət et” klikləri"
+
+msgid "Views"
+msgstr "Baxış"
+
+msgid "Shares"
+msgstr "Paylaşma"
+
+msgid "No opportunity pages were opened in this period."
+msgstr "Bu dövrdə heç bir fürsət səhifəsi açılmayıb."
+
+msgid "Where visitors come from"
+msgstr "Ziyarətçilər haradan gəlir"
+
+msgid "Based on the referring site"
+msgstr "Keçid edilən sayta əsasən"
+
+msgid "Devices"
+msgstr "Cihazlar"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Desktop"
+msgstr "Kompüter"
+
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s gün"
+msgstr[1] "%(days)s gün"
+
+msgid "%(shares)s shares"
+msgstr "%(shares)s paylaşma"

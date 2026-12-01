@@ -76,3 +76,44 @@ class Opportunity(models.Model):
         if self.deadline is None:
             return None
         return (self.deadline - timezone.localdate()).days
+
+
+class Visit(models.Model):
+    class Source(models.TextChoices):
+        DIRECT = 'direct', _('Direct')
+        INSTAGRAM = 'instagram', 'Instagram'
+        LINKEDIN = 'linkedin', 'LinkedIn'
+        WHATSAPP = 'whatsapp', 'WhatsApp'
+        TELEGRAM = 'telegram', 'Telegram'
+        FACEBOOK = 'facebook', 'Facebook'
+        GOOGLE = 'google', _('Search engines')
+        OTHER = 'other', _('Other sites')
+
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    path = models.CharField(max_length=300)
+    opportunity = models.ForeignKey(Opportunity, null=True, blank=True, on_delete=models.SET_NULL, related_name='visits')
+    source = models.CharField(max_length=20, choices=Source.choices, default=Source.DIRECT)
+    is_mobile = models.BooleanField(default=False)
+    visitor = models.CharField(max_length=16, db_index=True)
+
+    class Meta:
+        verbose_name = _("Visit")
+        verbose_name_plural = _("Visits")
+
+
+class Click(models.Model):
+    class Kind(models.TextChoices):
+        WHATSAPP = 'whatsapp', _('WhatsApp channel')
+        APPLY = 'apply', _('Apply')
+        SHARE = 'share', _('Share')
+        SOCIAL = 'social', _('Instagram / LinkedIn')
+
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    opportunity = models.ForeignKey(Opportunity, null=True, blank=True, on_delete=models.SET_NULL, related_name='clicks')
+    path = models.CharField(max_length=300, blank=True)
+    visitor = models.CharField(max_length=16, db_index=True)
+
+    class Meta:
+        verbose_name = _("Click")
+        verbose_name_plural = _("Clicks")

@@ -467,3 +467,129 @@ msgid "%(counter)s opportunity found"
 msgid_plural "%(counter)s opportunities found"
 msgstr[0] "%(counter)s opportunity found"
 msgstr[1] "%(counter)s opportunities found"
+
+msgid "Direct"
+msgstr "Direct"
+
+msgid "Search engines"
+msgstr "Search engines"
+
+msgid "Other sites"
+msgstr "Other sites"
+
+msgid "Visit"
+msgstr "Visit"
+
+msgid "Visits"
+msgstr "Visits"
+
+msgid "WhatsApp channel"
+msgstr "WhatsApp channel"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Instagram / LinkedIn"
+msgstr "Instagram / LinkedIn"
+
+msgid "Click"
+msgstr "Click"
+
+msgid "Clicks"
+msgstr "Clicks"
+
+msgid "Statistics"
+msgstr "Statistics"
+
+msgid "Visits, clicks and the most viewed opportunities"
+msgstr "Visits, clicks and the most viewed opportunities"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Period"
+msgstr "Period"
+
+msgid "Page views"
+msgstr "Page views"
+
+msgid "No data for the previous period"
+msgstr "No data for the previous period"
+
+msgid "vs previous period"
+msgstr "vs previous period"
+
+msgid "Unique visitors"
+msgstr "Unique visitors"
+
+msgid "Counted once per day"
+msgstr "Counted once per day"
+
+msgid "WhatsApp channel clicks"
+msgstr "WhatsApp channel clicks"
+
+msgid "Join buttons across the site"
+msgstr "Join buttons across the site"
+
+msgid "“Apply” clicks"
+msgstr "“Apply” clicks"
+
+msgid "No visits in this period yet"
+msgstr "No visits in this period yet"
+
+msgid ""
+"Visits appear here as people open the site. Your own visits while logged in "
+"to the admin panel are not counted."
+msgstr ""
+"Visits appear here as people open the site. Your own visits while logged in "
+"to the admin panel are not counted."
+
+msgid "Page views per day"
+msgstr "Page views per day"
+
+msgid "Hover a day to see visitors."
+msgstr "Hover a day to see visitors."
+
+msgid "views"
+msgstr "views"
+
+msgid "visitors"
+msgstr "visitors"
+
+msgid "Most viewed opportunities"
+msgstr "Most viewed opportunities"
+
+msgid "Views of the opportunity page and clicks on “Apply”"
+msgstr "Views of the opportunity page and clicks on “Apply”"
+
+msgid "Views"
+msgstr "Views"
+
+msgid "Shares"
+msgstr "Shares"
+
+msgid "No opportunity pages were opened in this period."
+msgstr "No opportunity pages were opened in this period."
+
+msgid "Where visitors come from"
+msgstr "Where visitors come from"
+
+msgid "Based on the referring site"
+msgstr "Based on the referring site"
+
+msgid "Devices"
+msgstr "Devices"
+
+msgid "Mobile"
+msgstr "Mobile"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s day"
+msgstr[1] "%(days)s days"
+
+msgid "%(shares)s shares"
+msgstr "%(shares)s shares"

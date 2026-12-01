@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 EDITOR_PERMISSIONS = {
     'opportunity': ('add', 'change', 'delete', 'view'),
     'feedback': ('view', 'delete'),
+    'visit': ('view',),
 }
 
 

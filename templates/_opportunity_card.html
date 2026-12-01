@@ -25,11 +25,11 @@
       {% endwith %}
     </p>
     <div class="relative z-10 mt-4 flex items-center justify-between gap-2">
-      <button type="button" class="share-button rounded-full p-2.5 text-muted transition-colors hover:bg-mist hover:text-ink" data-url="{{ request.scheme }}://{{ request.get_host }}{{ opportunity.get_absolute_url }}" data-title="{{ opportunity.title }}" data-copied="{% trans "Link copied" %}" aria-label="{% trans "Copy link" %}" title="{% trans "Copy link" %}">
+      <button type="button" data-track="share" data-opportunity="{{ opportunity.pk }}" class="share-button rounded-full p-2.5 text-muted transition-colors hover:bg-mist hover:text-ink" data-url="{{ request.scheme }}://{{ request.get_host }}{{ opportunity.get_absolute_url }}" data-title="{{ opportunity.title }}" data-copied="{% trans "Link copied" %}" aria-label="{% trans "Copy link" %}" title="{% trans "Copy link" %}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
         <span class="sr-only">{% trans "Copy link" %}</span>
       </button>
-      <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" class="btn-pine !px-5 !py-2.5 text-sm">{% trans "Apply" %}</a>
+      <a href="{{ opportunity.url }}" target="_blank" rel="noopener noreferrer" data-track="apply" data-opportunity="{{ opportunity.pk }}" class="btn-pine !px-5 !py-2.5 text-sm">{% trans "Apply" %}</a>
     </div>
   </div>
 </article>

@@ -114,3 +114,14 @@ class FeedbackAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+
+_original_get_urls = admin.site.get_urls
+
+
+def _get_urls():
+    from .stats import stats_view
+    return [path('stats/', admin.site.admin_view(stats_view), name='stats')] + _original_get_urls()
+
+
+admin.site.get_urls = _get_urls

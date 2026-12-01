@@ -53,7 +53,7 @@
         {% else %}
           <h2 class="text-xl font-semibold">{% trans "No open opportunities here right now" %}</h2>
           <p class="mt-3 text-muted">{% trans "New calls are posted to the WhatsApp channel first. Join it to see them as soon as they come out." %}</p>
-          <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" class="btn-pine mt-6">{% trans "Join the WhatsApp channel" %}</a>
+          <a href="{{ WHATSAPP_CHANNEL_URL }}" target="_blank" rel="noopener noreferrer" data-track="whatsapp" class="btn-pine mt-6">{% trans "Join the WhatsApp channel" %}</a>
         {% endif %}
       </div>
     {% endif %}
